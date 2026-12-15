@@ -204,7 +204,7 @@ describe("guesses", () => {
   });
 
   it("keep a heading over the tickets when the answer comes before a guess", () => {
-    for (const slug of ["monty-hall", "birthday", "sticker-album", "gamblers-ruin", "100-prisoners"]) {
+    for (const slug of PUBLISHED) {
       const [, legend] = read(`${slug}/index.html`).match(/<legend>(.*?)<\/legend>/s);
       assert.deepEqual(
         [...legend.matchAll(/<span class="(\w+)">/g)].map((match) => match[1]),
