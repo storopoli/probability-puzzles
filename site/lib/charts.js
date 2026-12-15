@@ -133,8 +133,14 @@ export function dotRow(caption, field) {
   return field.trials ? `<p>${caption}</p>${dotField(field)}` : "";
 }
 
-/** A stacked fraction, such as 2 over 3, that is read out as "2 in 3". */
-export function fraction({ num, den }, format = String) {
+/**
+ * A stacked fraction, such as 2 over 3, that is read out as "2 in 3". One
+ * without a denominator is a count, such as 1,042, with its unit under it.
+ */
+export function fraction({ num, den, unit }, format = String) {
+  if (!den) {
+    return `<span class="fraction">${format(num)}</span>${unit ? ` <span class="about">${unit}</span>` : ""}`;
+  }
   const [top, bottom] = [format(num), format(den)];
   return `<span class="fraction" role="img" aria-label="${top} in ${bottom}"><span>${top}</span><span>${bottom}</span></span>`;
 }

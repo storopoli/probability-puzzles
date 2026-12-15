@@ -181,6 +181,29 @@ describe("puzzle pages", () => {
   });
 });
 
+describe("guesses", () => {
+  const tickets = (html) =>
+    [...html.matchAll(/name="guess" value="([^"]+)"><span class="option">([^<]+)</g)].map((match) => match.slice(1));
+
+  it("are fractions or counts, with a comma in a long number", () => {
+    assert.deepEqual(tickets(read("monty-hall/index.html")), [["1-3", "1 in 3"], ["1-2", "1 in 2"], ["2-3", "2 in 3"]]);
+    assert.deepEqual(tickets(read("sticker-album/index.html")), [["140", "140"], ["300", "300"], ["1000", "1,000"]]);
+    assert.match(read("index.html"), /href="\.\/sticker-album\/\?guess=1000">1,000</);
+  });
+
+  it("keep a heading over the tickets when the answer comes before a guess", () => {
+    for (const slug of ["monty-hall", "birthday", "sticker-album"]) {
+      const [, legend] = read(`${slug}/index.html`).match(/<legend>(.*?)<\/legend>/s);
+      assert.deepEqual(
+        [...legend.matchAll(/<span class="(\w+)">/g)].map((match) => match[1]),
+        ["call", "called", "passed"],
+      );
+    }
+    const css = readFileSync(new URL("../site/styles.css", import.meta.url), "utf8");
+    assert.match(css, /\.booth:has\(:disabled\):not\(:has\(:checked\)\) \.passed \{\s*display: block;/);
+  });
+});
+
 describe("landing page", () => {
   it("lists the published puzzles, each with its question and a live guess", () => {
     const html = read("index.html");
@@ -204,7 +227,13 @@ describe("size budgets, in bytes as written", () => {
   // Puzzles allowed over the budget, with the limit each was given.
   // Birthday has a figure in two parts, three kinds of day and two players,
   // and since the owner asked for them, the days of the month over its year.
-  const EXCEPTIONS = { "monty-hall": 10.25 * KB, birthday: 14.5 * KB };
+  // The sticker album has an album of 980 slots and one of 50 with pictures, a
+  // curve with the spread of 1,000 albums on it, and guesses for each rule.
+  const EXCEPTIONS = {
+    "monty-hall": 10.25 * KB,
+    birthday: 14.5 * KB,
+    "sticker-album": 13.25 * KB,
+  };
 
   it("shared code is at most 24 KB", () => {
     const size = sizeOf("lib");
@@ -264,6 +293,9 @@ describe("validation", () => {
     assert.throws(broken({ question: "word ".repeat(41).trim() }), /over 40 words/);
     assert.throws(broken({ summary: " x" }), /summary/);
     assert.throws(broken({ guess: { prompt: "x", options: [{ num: 3, den: 2 }, { num: 1, den: 2 }] } }), /fraction/);
+    assert.throws(broken({ guess: { prompt: "x", options: [{ num: 140 }, { num: 1, den: 2 }] } }), /all be counts/);
+    assert.throws(broken({ guess: { prompt: "x", options: [{ num: 140 }, { num: 0 }] } }), /all be counts/);
+    broken({ guess: { prompt: "x", options: [{ num: 140 }, { num: 1000 }] } })();
     assert.throws(broken({ params: { host: { values: ["a"], initial: "b" } } }), /params\.host/);
     assert.throws(broken({ params: { size: { min: 5, max: 9, initial: 4 } } }), /params\.size/);
     assert.throws(broken({ params: { seed: { values: ["a"], initial: "a" } } }), /reserved/);

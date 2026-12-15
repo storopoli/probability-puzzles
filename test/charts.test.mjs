@@ -144,4 +144,13 @@ describe("fraction", () => {
     assert.match(html, /aria-label="657 in 1,006"/);
     assert.match(html, /<span>657<\/span><span>1,006<\/span>/);
   });
+
+  it("is a plain number with its unit when it has no denominator", () => {
+    const format = (n) => n.toLocaleString("en");
+    assert.equal(fraction({ num: 1042 }, format), '<span class="fraction">1,042</span>');
+    assert.equal(
+      fraction({ num: 1042, unit: "on average" }, format),
+      '<span class="fraction">1,042</span> <span class="about">on average</span>',
+    );
+  });
 });

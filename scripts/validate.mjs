@@ -33,12 +33,13 @@ export function validatePuzzle(puzzle, slug) {
   check(isText(puzzle.guess?.prompt), `${where}: guess.prompt must be trimmed text`);
   const { options } = puzzle.guess;
   check(Array.isArray(options) && options.length >= 2, `${where}: guess.options needs two or more`);
-  for (const { num, den } of options) {
-    check(
-      Number.isInteger(num) && Number.isInteger(den) && num >= 0 && num <= den && den > 0,
-      `${where}: a guess option must be a fraction from 0 to 1`,
-    );
-  }
+  const isFraction = ({ num, den }) =>
+    Number.isInteger(num) && Number.isInteger(den) && num >= 0 && num <= den && den > 0;
+  const isCount = (option) => Number.isInteger(option.num) && option.num > 0 && !("den" in option);
+  check(
+    options.every(isFraction) || options.every(isCount),
+    `${where}: the guess options must all be fractions from 0 to 1, or all be counts`,
+  );
 
   for (const [name, spec] of Object.entries(puzzle.params ?? {})) {
     const { values, min, max, initial } = spec;

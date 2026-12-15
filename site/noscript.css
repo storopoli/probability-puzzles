@@ -9,7 +9,9 @@
   display: block !important;
 }
 
-/* An answer for each number of days, where the live page shows one at a time. */
-[data-days] {
+/* An answer for each of the other rules, where the live page shows one at a
+   time. */
+[data-days],
+[data-rule] {
   margin-top: 1rem;
 }

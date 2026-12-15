@@ -1,0 +1,94 @@
+<!-- art -->
+<svg hidden>
+  <g id="star">
+    <path class="badge" d="M11-29L14.100-22.300L21.500-21.400L16-16.400L17.500-9.100L11-12.800L4.500-9.100L6-16.400L0.500-21.400L7.900-22.300Z"/>
+  </g>
+  <g id="sticker">
+    <rect class="cloth" x="-16" y="-25" width="32" height="50" rx="3"/>
+    <rect x="-13.500" y="-22.500" width="27" height="33" rx="1.500"/>
+    <path class="shirt" d="M-11.500 10.500V8Q-11.500 1-4.500 0H4.500Q11.500 1 11.500 8V10.500Z"/>
+    <path class="cherry" d="M-3 0H3V10.500H-3Z"/>
+    <circle class="face" cy="-8" r="8.500"/>
+    <path class="pupil" d="M-8.500-8.500A8.500 8.500 0 0 1 8.500-8.500Q4-10 2-13Q-2-9-8.500-8.500Z"/>
+    <circle class="pupil" cx="-3" cy="-6.500" r="1.200"/>
+    <circle class="pupil" cx="3" cy="-6.500" r="1.200"/>
+    <path class="grin" d="M-3-3.300Q0-0.500 3-3.300"/>
+  </g>
+  <g id="pack" transform="translate(180 39)">
+    <path class="cherry" d="M-27-36L-24-33L-21-36L-18-33L-15-36L-12-33L-9-36L-6-33L-3-36L0-33L3-36L6-33L9-36L12-33L15-36L18-33L21-36L24-33L27-36V36L24 33L21 36L18 33L15 36L12 33L9 36L6 33L3 36L0 33L-3 36L-6 33L-9 36L-12 33L-15 36L-18 33L-21 36L-24 33L-27 36Z"/>
+    <path class="fold" d="M-27-29H27V-26H-27ZM-27 26H27V29H-27Z"/>
+    <circle class="cloth" r="18"/>
+    <path class="lemon" d="M0-15L4-5L15-4.500L6.500 2.500L9.500 13L0 7L-9.500 13L-6.500 2.500L-15-4.500L-4-5Z"/>
+  </g>
+</svg>
+
+<!-- emblem -->
+<svg class="emblem" viewBox="0 0 96 76" aria-hidden="true">
+  <path class="violet" d="M10 4H86A5 5 0 0 1 91 9V67A5 5 0 0 1 86 72H10A5 5 0 0 1 5 67V9A5 5 0 0 1 10 4Z"/>
+  <path class="fold" d="M46.500 4H49.500V72H46.500Z"/>
+  <path class="teal" d="M15 12H27V33H15Z"/>
+  <path class="tangerine" d="M31 12H43V33H31Z"/>
+  <path class="lemon" d="M15 38H27V59H15Z"/>
+  <path class="pink" d="M31 38H43V59H31Z"/>
+  <path class="lemon" d="M53 12H65V33H53Z"/>
+  <path class="teal" d="M69 38H81V59H69Z"/>
+  <path class="tangerine" d="M53 38H65V59H53Z"/>
+  <path class="hole" d="M69.500 12.500H80.500V32.500H69.500Z"/>
+</svg>
+
+<!-- stage -->
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="A packet of stickers, the album with its slots, and a curve of the slots filled by the packets opened">
+  <div id="packet">{{first.packet}}</div>
+  <button type="button" class="pink-key" id="open">Open a packet</button>
+  <div id="album">{{first.album}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+  <div id="progress">{{first.progress}}</div>
+  <p id="tally" aria-live="polite"></p>
+</figure>
+
+<!-- static -->
+<figure>
+  {{last.album}}
+  {{last.progress}}
+  <figcaption>One album, filled. {{last.tally}}</figcaption>
+</figure>
+
+<!-- answer -->
+<p>With no duplicates, 140 packets would do. But the fuller the album, the more of each packet you already have, and when one slot is left only 1 packet in 140 holds the sticker you need.</p>
+<p>{{results.main}}</p>
+<p>That is an average. One album can easily take 200 packets more, or 200 fewer.</p>
+
+<!-- changed-answer -->
+<div data-rule="50/7">
+  <p>An album of 50 takes {{averages.small}} packets of 7, on average. Without duplicates, 8 would do.</p>
+  <p>{{results.small}}</p>
+</div>
+<div data-rule="980/1">
+  <p>One sticker at a time, 980 slots take {{averages.singles}} packets on average. That is almost exactly as many stickers as in packets of 7. It hardly helps that a packet never repeats itself.</p>
+  <p>{{results.singles}}</p>
+</div>
+<div data-rule="50/1">
+  <p>One sticker at a time, an album of 50 takes {{averages.both}} packets on average.</p>
+  <p>{{results.both}}</p>
+</div>
+
+<!-- rules -->
+<p>Take an album of 50, small enough to fill by hand. Or buy your stickers one at a time. How many packets does it take now?</p>
+<fieldset class="live">
+  <legend>Slots in the album</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="n" value="980" checked><span class="option">980</span></label>
+    <label class="choice"><input type="radio" name="n" value="50"><span class="option">50</span></label>
+  </div>
+</fieldset>
+<fieldset class="live">
+  <legend>Stickers in a packet</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="size" value="7" checked><span class="option">7</span></label>
+    <label class="choice"><input type="radio" name="size" value="1"><span class="option">1</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Play again from the empty album</a></p>
+</fieldset>
