@@ -396,7 +396,7 @@ legend,
   outline-offset: 4px;
 }
 
-@media (max-width: 24rem) {
+@media (max-width: 25rem) {
   .options {
     gap: 0.6rem 0.4rem;
   }
@@ -758,6 +758,7 @@ legend,
 
 /* A day is a window in the calendar until somebody's birthday lights it. */
 .calendar {
+  overflow: visible;
   font: 700 14px var(--talk);
 }
 
@@ -777,7 +778,7 @@ legend,
 }
 
 .calendar g {
-  font: 16px var(--paint);
+  font: 14px var(--paint);
 }
 
 .calendar .pink text {
@@ -788,11 +789,12 @@ legend,
   fill: var(--coal);
 }
 
-/* A shared day stands out by its frame as well as by its colour. */
+/* A shared day is larger than the others, and framed. */
 .calendar .frame {
-  stroke: var(--ink);
-  stroke-width: 2.5;
+  stroke: var(--lemon);
+  stroke-width: 5;
   stroke-linejoin: round;
+  filter: drop-shadow(0 0 1px var(--ink)) drop-shadow(0 0 1px var(--ink)) drop-shadow(0 0 5px var(--glow));
 }
 
 /* Two candies side by side, which keep their places when their words change. */
@@ -817,8 +819,17 @@ legend,
   margin-top: 1.5rem;
 }
 
+/* The hats may stick out, and fly. */
+.people svg {
+  overflow: visible;
+}
+
 .rooms {
   text-wrap: pretty;
+}
+
+.rooms .tallies {
+  margin-inline: 0;
 }
 
 /* Moving the slider clears the rooms but not their place, or a page that is
@@ -830,11 +841,42 @@ legend,
 
 .counts b {
   display: block;
-  font: 1.75rem/1.1 var(--paint);
+  font: clamp(1.15rem, 6vw, 1.5rem) / 1.1 var(--paint);
 }
 
 .field .pair {
   stroke: var(--rim);
+}
+
+/* Guests take turns with the colours of their hats. */
+.people use {
+  --hat: var(--teal);
+}
+
+.people use:nth-of-type(4n + 2) {
+  --hat: var(--violet);
+}
+
+.people use:nth-of-type(4n + 3) {
+  --hat: var(--tangerine);
+}
+
+.people use:nth-of-type(4n) {
+  --hat: var(--white);
+}
+
+.cone {
+  fill: var(--hat);
+  stroke: var(--coal);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.grin {
+  fill: none;
+  stroke: var(--coal);
+  stroke-width: 1.8;
+  stroke-linecap: round;
 }
 
 /* Room for the longest sentence, so the doors and the bulbs stay put between
@@ -1065,6 +1107,14 @@ h2[tabindex] {
   .fraction {
     font-size: 1.1rem;
   }
+
+  .fractions div::before {
+    --bite: 0.4rem;
+  }
+
+  .pair-of-keys button {
+    font-size: 1rem;
+  }
 }
 
 .none {
@@ -1205,8 +1255,8 @@ h2[tabindex] {
     animation: run 560ms ease-in-out 24 alternate;
   }
 
-  body:has(> .confetti) .field .pink,
-  body:has(> .confetti) .field .lemon {
+  body:has(> .confetti) .tallies .pink,
+  body:has(> .confetti) .tallies .lemon {
     animation: run 700ms ease-in-out 4 alternate-reverse;
   }
 
@@ -1242,6 +1292,16 @@ h2[tabindex] {
 
   .calendar .pop {
     animation: pop 900ms ease-out;
+  }
+
+  /* And the guests toss their hats. */
+  body:has(> .confetti) .people {
+    --cheer: toss;
+  }
+
+  .hat {
+    transform-origin: 0 -9px;
+    animation: var(--cheer, none) 320ms cubic-bezier(0.2, 0.6, 0.4, 1) 6 alternate;
   }
 
   .opening div {
@@ -1336,7 +1396,13 @@ h2[tabindex] {
 
 @keyframes pop {
   40% {
-    stroke-width: 12;
+    stroke-width: 22;
+  }
+}
+
+@keyframes toss {
+  to {
+    transform: translateY(-9px) rotate(24deg);
   }
 }
 

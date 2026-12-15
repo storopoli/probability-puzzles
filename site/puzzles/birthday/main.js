@@ -11,6 +11,7 @@ export function start(document, window) {
   const $ = (id) => document.getElementById(id);
   const game = createGame(page.seed, page.values.n, Number(page.values.days));
   const { state } = game;
+  let party = null; // last one celebrated
 
   // Two players share the figure: the buttons of one first pause the other.
   $("actions").addEventListener("click", () => many.pause(), true);
@@ -38,6 +39,7 @@ export function start(document, window) {
     replay: game.queueRooms,
     reset: game.restart,
     render,
+    onEnd: () => page.celebrate($("tally")),
   });
 
   function render() {
@@ -73,6 +75,9 @@ export function start(document, window) {
       run: rooms ? { num: matched, den: rooms } : null,
       exact: rounded(exact(n, days)),
     });
+
+    const match = $("calendar").querySelector(".pop");
+    if (match !== party && (party = match)) page.celebrate(match);
   }
 
   function draw() {

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import { createGame, EVEN_ROOMS, HAND_ROOMS } from "../../site/puzzles/birthday/game.js";
@@ -278,6 +279,18 @@ describe("Birthday: the figure", () => {
     assert.deepEqual(parts(circle, "lemon rim"), [1, 2], "the line, then the two");
     assert.deepEqual(parts(circle, "pink rim"), [4], "everybody");
     assert.deepEqual(parts(circle, "lemon"), [1, 2], "the line, then the two");
+  });
+
+  it("gives everybody a face and a hat, where their dot is", () => {
+    const page = readFileSync(new URL("../../site/puzzles/birthday/page.html", import.meta.url), "utf8");
+    assert.match(page, /<g id="guest">/);
+    for (const n of [2, 23, 80]) {
+      const circle = circleOfPeople(stateOf(upTo(n), { n }));
+      const guests = [...circle.matchAll(/<use href="#guest" transform="translate\(([\d.]+ [\d.]+)\)scale\([\d.]+\)"/g)];
+      const dots = circle.match(/class="pink" [^>]*d="([^"]+)"/)[1].match(/[\d.]+ [\d.]+(?=h)/g);
+      assert.equal(guests.length, n);
+      assert.deepEqual(guests.map(([, at]) => at), dots);
+    }
   });
 
   it("has no row of dots before the first room is full", () => {

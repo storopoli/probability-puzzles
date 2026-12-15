@@ -60,7 +60,7 @@ export function calendar({ room, n, days }) {
 function circle({ room, n }) {
   const spot = (person) => {
     const angle = (2 * Math.PI * person) / n;
-    return [120 + 108 * Math.sin(angle), 120 - 108 * Math.cos(angle)].map(round).join(" ");
+    return [120 + 102 * Math.sin(angle), 130 - 102 * Math.cos(angle)].map(round).join(" ");
   };
   const path = (name, width, d) =>
     d.length ? `<path class="${name}" stroke-width="${round(width)}" d="${d.join("")}"/>` : "";
@@ -71,11 +71,11 @@ function circle({ room, n }) {
   const people = upTo(room.length);
   const pairs = pairsOf(room.length);
   const matches = findMatches(room);
-  const size = Math.min(22, 520 / n);
+  const size = Math.min(24, 560 / n);
   const thin = Math.min(1.2, 36 / n);
   const thick = Math.max(3.6, size / 3);
   return [
-    '<svg class="field" viewBox="0 0 240 240" stroke-linecap="round" aria-hidden="true">',
+    '<svg class="field" viewBox="0 0 240 246" stroke-linecap="round" aria-hidden="true">',
     lines("pair", thin, pairs),
     // The pairs the last person brought, until the room is full.
     lines("slot", thin, room.length < n ? pairs.slice(pairCount(room.length - 1)) : []),
@@ -86,6 +86,8 @@ function circle({ room, n }) {
     dots("pink", 0.8 * size, people),
     dots("lemon rim", size, matches.flat()),
     dots("lemon", 0.8 * size, matches.flat()),
+    // A face and a hat, from page.html.
+    ...people.map((i) => `<use href="#guest" transform="translate(${spot(i)})scale(${round(size / 17)})"/>`),
     "</svg>",
   ].join("");
 }
