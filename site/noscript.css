@@ -1,0 +1,5 @@
+/* Loaded only when JavaScript is off: the figure to play with gives way to
+   the finished one. */
+.live {
+  display: none;
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-entry="../puzzles/{{slug}}/main.js" data-params="{{params}}">
+<head>
+{{head}}
+</head>
+<body>
+{{art}}
+<header><a class="home" href="../">{{t.siteName}}</a></header>
+<main>
+<h1 class="question">{{question}}</h1>
+
+<div class="live" id="guess">
+  <fieldset>
+    <legend>{{guess.prompt}}</legend>
+    <div class="options">{{guess.options}}<a class="skip" href="#stage">{{t.skipGuess}}</a></div>
+  </fieldset>
+</div>
+
+<section class="stage live" id="stage">
+{{stage}}
+</section>
+<noscript>
+<section class="stage">
+{{static}}
+</section>
+</noscript>
+
+<p class="live note"><button type="button" id="show-answer">{{t.showAnswer}}</button></p>
+<section class="live" id="answer" hidden>
+  <h2 id="answer-heading" tabindex="-1">{{t.answer}}</h2>
+  <dl class="fractions" id="fractions">
+    <div><dt>{{t.yourGuess}}</dt><dd id="guess-fraction"></dd></div>
+    <div><dt>{{t.yourRun}}</dt><dd id="run-fraction"></dd></div>
+    <div><dt>{{t.exact}}</dt><dd id="exact-fraction"></dd></div>
+  </dl>
+  <div id="answer-main">{{answer}}</div>
+  <div id="answer-changed" hidden>{{changed-answer}}</div>
+</section>
+<noscript>
+<details>
+  <summary>{{t.answer}}</summary>
+  {{answers.main}}
+  {{answer}}
+</details>
+</noscript>
+
+<section>
+  <h2>{{t.changeRules}}</h2>
+  {{rules}}
+  <noscript>
+  <details>
+    <summary>{{t.changedAnswer}}</summary>
+    {{answers.changed}}
+    {{changed-answer}}
+  </details>
+  </noscript>
+</section>
+
+<details id="math">
+  <summary>{{t.math}}</summary>
+  <div class="proof">
+{{math}}
+  </div>
+</details>
+<details id="reading">
+  <summary>{{t.reading}}</summary>
+  <ul class="proof">
+{{references}}
+  </ul>
+</details>
+</main>
+<footer>
+{{neighbours}}
+<div class="live">
+  <p>{{t.seed}} <span id="seed"></span></p>
+  <div class="controls">
+    <button type="button" id="copy-link">{{t.copyLink}}</button>
+    <button type="button" id="new-seed">{{t.newSeed}}</button>
+  </div>
+  <p id="copy-status" role="status"></p>
+</div>
+</footer>
+</body>
+</html>
