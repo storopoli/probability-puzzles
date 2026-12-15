@@ -972,7 +972,7 @@ legend,
 }
 
 /* As wide for every label, so that the actions next to it keep their places. */
-:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"], [data-entry*="boy-or-girl"]) #player .pink-key {
+:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"], [data-entry*="boy-or-girl"], [data-entry*="polya-urn"]) #player .pink-key {
   min-width: 15rem;
 }
 
@@ -1068,7 +1068,8 @@ legend,
 }
 
 .curve text,
-#ends text {
+#ends text,
+#levels text {
   fill: var(--ink);
   font-size: 14px;
   font-weight: 600;
@@ -1224,7 +1225,7 @@ body:not(:has([name="plan"][value="random"]:checked)) [data-plan="random"] {
 
 /* Three tickets in a row, also when one of them says 1 in 100. */
 @media (max-width: 22rem) {
-  [data-entry*="100-prisoners"] .booth .option {
+  :is([data-entry*="100-prisoners"], [data-entry*="polya-urn"]) .booth .option {
     padding-inline: 2rem 0.6rem;
   }
 }
@@ -1428,6 +1429,122 @@ figcaption + .kinds {
   fill: var(--cherry);
   stroke: var(--white);
   stroke-width: 2.5;
+}
+
+/* --- Pólya's urn ----------------------------------------------------------------- */
+
+/* Stripes in the colours of the two balls. */
+[data-entry*="polya-urn"] .awning .cherry:nth-child(4n + 1) {
+  fill: var(--lemon);
+}
+
+[data-entry*="polya-urn"] figure {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+[data-entry*="polya-urn"] .table {
+  grid-template-columns: 1fr 8rem 1fr;
+}
+
+/* One rule at a time on the board, in the place that both share. */
+body:has([name="pool"][value="first"]:checked) [data-pool="all"],
+body:not(:has([name="pool"][value="first"]:checked)) [data-pool="first"] {
+  visibility: hidden;
+}
+
+.urn {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* The balls are on glass, which is pale at night too. */
+#jar .glass {
+  stroke: var(--teal-edge);
+  stroke-width: 2;
+}
+
+:is(#pink, #yellow) circle {
+  stroke: var(--coal);
+  stroke-width: 1;
+}
+
+/* The ball that was drawn. */
+#ring {
+  fill: none;
+  stroke: var(--coal);
+  stroke-width: 3;
+}
+
+.zone {
+  fill: var(--boards);
+}
+
+/* On a phone the figure is small, and there is room for larger words in it. */
+@media (max-width: 25rem) {
+  #levels text,
+  [data-entry*="polya-urn"] .curve text {
+    font-size: 16px;
+  }
+}
+
+.goal {
+  fill: var(--pink);
+  stroke: var(--pink);
+}
+
+.rest {
+  fill: var(--violet);
+  stroke: light-dark(var(--violet-edge), var(--violet));
+}
+
+.thin {
+  fill: none;
+  stroke-linejoin: round;
+  opacity: 0.35;
+}
+
+[data-entry*="polya-urn"] .curve .line {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+#tip {
+  fill: var(--lemon);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+/* "1 in 142 million" takes a line more, or it would run into the bites. */
+[data-entry*="polya-urn"] #exact-fraction .about {
+  max-width: 4.5rem;
+}
+
+/* Two rows of draws, one under the other. */
+.orders {
+  max-width: 28rem;
+  margin: 1rem 0;
+}
+
+.order {
+  display: block;
+  width: 100%;
+}
+
+.order + .order {
+  margin-top: 0.75rem;
+}
+
+.order text {
+  fill: var(--ink);
+  font: 700 15px var(--talk);
+  text-anchor: middle;
+}
+
+.over {
+  stroke: var(--ink);
+  stroke-width: 1.5;
 }
 
 /* Room for the longest sentence, so the doors and the bulbs stay put between
@@ -1840,7 +1957,7 @@ h2[tabindex] {
   }
 
   /* A birthday drops onto its day, and a match jumps out of the calendar. */
-  .calendar .new {
+  :is(.calendar, .urn) .new {
     transform-box: fill-box;
     transform-origin: center;
     animation: drop 300ms cubic-bezier(0.3, 1.6, 0.5, 1);
