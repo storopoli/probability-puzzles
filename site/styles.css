@@ -841,6 +841,11 @@ legend,
   font: 14px var(--paint);
 }
 
+/* The days of the month, over their columns. */
+.calendar .day {
+  font: 700 0.72em var(--talk);
+}
+
 .calendar .pink text {
   fill: var(--on-pink);
 }

@@ -210,10 +210,26 @@ describe("Birthday: the figure", () => {
       const svg = calendar(stateOf([], { n: EVEN_ROOMS[days], days }));
       assert.deepEqual(parts(svg, "gap"), [days]);
       const labels = [...svg.matchAll(/<text[^>]*>([^<]+)</g)].map(([, text]) => text);
-      assert.equal(labels.length, { 365: 12, 30: 30, 7: 7 }[days]);
+      assert.equal(labels.length, { 365: 12 + 7, 30: 30, 7: 7 }[days]);
       assert.equal(new Set(labels).size, labels.length);
-      assert.equal(labels.at(-1), { 365: "Dec", 30: "30", 7: "Sun" }[days]);
+      assert.equal(labels.at(-1), { 365: "30", 30: "30", 7: "Sun" }[days]);
     }
+  });
+
+  it("writes the days of the month over the columns of a year, each over its own", () => {
+    const svg = calendar(stateOf([]));
+    const heads = [...svg.matchAll(/<g class="day"><text x="([\d.]+)" y="([\d.]+)"[^>]*>(\d+)</g)].map(
+      ([, x, y, text]) => [Number(x), Number(y), Number(text)],
+    );
+    assert.deepEqual(heads.map(([, , day]) => day), [1, 5, 10, 15, 20, 25, 30]);
+    const cells = svg.match(/class="gap" d="([^"]+)"/)[1].split("M").slice(1);
+    const firstRow = cells.slice(0, 31).map((cell) => cell.match(/^([\d.]+) ([\d.]+)h([\d.]+)/).slice(1).map(Number));
+    for (const [x, y, day] of heads) {
+      const [left, top, across] = firstRow[day - 1];
+      assert.ok(Math.abs(x - (left + across / 2)) < 0.11, `day ${day} is over its column`);
+      assert.ok(y < top, `day ${day} is above the first row`);
+    }
+    for (const days of [30, 7]) assert.doesNotMatch(calendar(stateOf([], { days })), /class="day"/);
   });
 
   it("puts a day in the row of its month", () => {

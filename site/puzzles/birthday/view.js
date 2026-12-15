@@ -28,7 +28,8 @@ function layout(days) {
 export function calendar({ room, n, days }) {
   const { places, ...size } = layout(days);
   const { height, gap } = size;
-  size.top = 1.5 - gap / 2; // room for the outline of a match
+  const head = days < 365 ? 0 : 12; // a year has the days of the month on top
+  size.top = head + 1.5 - gap / 2; // and room for the outline of a match
   const shared = findMatches(room).map(([person]) => room[person]);
   const isNews = room.length === n || shared.includes(room.at(-1));
   const at = (chosen) => chosen.map((day) => places[day]);
@@ -43,7 +44,11 @@ export function calendar({ room, n, days }) {
   });
 
   const months = () =>
-    MONTHS.map((_, row) => `<text y="${row * height + 13.5}">${words.month(row * 31)}</text>`).join("");
+    MONTHS.map((_, row) => `<text y="${head + row * height + 13.5}">${words.month(row * 31)}</text>`).join("") +
+    cellLabels({
+      ...size,
+      labels: [0, 4, 9, 14, 19, 24, 29].map((day) => ({ place: [day, -1], text: day + 1, tone: "day" })),
+    });
   const toneOf = (day) => (shared.includes(day) ? "lemon" : room.includes(day) ? "pink" : "gap");
   const numbers = () =>
     cellLabels({
@@ -51,7 +56,7 @@ export function calendar({ room, n, days }) {
       labels: places.map((place, day) => ({ place, text: words.cell(day, days), tone: toneOf(day) })),
     });
   const rows = places.at(-1)[1] + 1;
-  return `<svg class="calendar" viewBox="0 0 360 ${round(rows * height - gap + 3)}" aria-hidden="true">${cells}${days < 365 ? numbers() : months()}</svg>`;
+  return `<svg class="calendar" viewBox="0 0 360 ${round(head + rows * height - gap + 3)}" aria-hidden="true">${cells}${days < 365 ? numbers() : months()}</svg>`;
 }
 
 function circle({ room, n }) {
