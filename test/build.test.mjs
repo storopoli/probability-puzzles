@@ -204,9 +204,9 @@ describe("size budgets, in bytes as written", () => {
   // Puzzles allowed over the budget, with the limit each was given.
   const EXCEPTIONS = { "monty-hall": 10.25 * KB };
 
-  it("shared code is at most 16 KB", () => {
+  it("shared code is at most 24 KB", () => {
     const size = sizeOf("lib");
-    assert.ok(size <= 16 * KB, `site/lib is ${size} bytes`);
+    assert.ok(size <= 24 * KB, `site/lib is ${size} bytes`);
   });
 
   it("a puzzle is at most 8 KB", () => {

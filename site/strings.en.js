@@ -21,6 +21,7 @@ export const strings = {
   exact: "Exact",
   noGuess: "no guess",
   noRun: "not played",
+  about: ({ num, den }) => `≈ ${num} in ${den}`,
   changeRules: "Change the rules",
   changedAnswer: "The answer under the new rules",
   math: "The math",

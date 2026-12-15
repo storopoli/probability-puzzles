@@ -1,6 +1,6 @@
 /* Probability puzzles.
 
-   The look of a box of game pieces: blue and yellow, each piece with a navy
+   The look of a box of game pieces: blue and yellow, each piece with a coal
    outline and soft corners, played on one tinted board. Rubik sets the game
    and STIX Two sets the proof. */
 
@@ -34,21 +34,21 @@
 
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#ffffff, #0e1a3a);
-  --ink: light-dark(#0e1a3a, #eef1f8);
+  --paper: light-dark(#ffffff, #1b1b1f);
+  --ink: light-dark(#1b1b1f, #f2f2f4);
   --blue: light-dark(#1663d6, #7aa5ff);
   --yellow: light-dark(#ffd21f, #ffd21f);
   /* Where blue and yellow overlap: the two inks printed over each other. */
   --both: light-dark(#16521a, #8fe0a0);
-  --fog: light-dark(#6b7280, #9aa3b5);
+  --fog: light-dark(#6b7280, #a3a3ad);
   /* The board a game is played on, and the soft line around a control. */
-  --board: light-dark(#edf3fe, #17275c);
-  --line: light-dark(#c9d5f2, #3b4e93);
+  --board: light-dark(#edf3fe, #27272c);
+  --line: light-dark(#c9d5f2, #46464f);
   /* The lower edge of a blue button, which it sinks onto when pressed. */
   --shade: light-dark(#0d4296, #4a7be0);
-  /* What lies on blue or on fog. On yellow it is always navy. */
-  --on-blue: light-dark(#ffffff, #0e1a3a);
-  --navy: #0e1a3a;
+  /* What lies on blue or on fog. On yellow it is always coal. */
+  --on-blue: light-dark(#ffffff, #1b1b1f);
+  --coal: #1b1b1f;
 
   --game: "Rubik", "Helvetica Neue", Arial, sans-serif;
   --proof: "STIX Two Text", "Times New Roman", serif;
@@ -389,8 +389,8 @@ legend,
 
 .door .picked {
   --panel: var(--yellow);
-  --figure: var(--navy);
-  --knob: var(--navy);
+  --figure: var(--coal);
+  --knob: var(--coal);
 }
 
 .door .goat,
@@ -406,7 +406,7 @@ legend,
 
 .door .yellow {
   --panel: var(--yellow);
-  --figure: var(--navy);
+  --figure: var(--coal);
 }
 
 .door .fog {
@@ -558,7 +558,7 @@ figcaption {
   flex-direction: column-reverse;
   justify-content: flex-end;
   align-items: center;
-  padding: 1rem 0.5rem 0.75rem;
+  padding: 1rem 0.25rem 0.75rem;
   border-radius: 1.25rem;
   background: var(--board);
   text-align: center;
@@ -566,19 +566,34 @@ figcaption {
 
 .fractions div:last-child {
   background: var(--yellow);
-  color: var(--navy);
+  color: var(--coal);
 }
 
 .fractions dt {
   font-size: 0.9375rem;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .fractions dd {
   display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
+  gap: 0.5rem;
   min-height: 6.5rem;
   margin: 0;
+}
+
+/* A long run said roughly, under its fraction: about 2 in 3. */
+.about {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.about:empty {
+  display: none;
 }
 
 .fraction {

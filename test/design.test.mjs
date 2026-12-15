@@ -30,12 +30,12 @@ function contrast(a, b) {
 
 describe("colours", () => {
   const { light, dark } = schemes;
-  const navy = css.match(/--navy: (#\w{6});/)[1];
+  const coal = css.match(/--coal: (#\w{6});/)[1];
 
   it("are the palette of the design", () => {
     assert.deepEqual(light, {
       paper: "#ffffff",
-      ink: "#0e1a3a",
+      ink: "#1b1b1f",
       blue: "#1663d6",
       yellow: "#ffd21f",
       both: "#16521a",
@@ -46,22 +46,22 @@ describe("colours", () => {
       "on-blue": "#ffffff",
     });
     assert.deepEqual(dark, {
-      paper: "#0e1a3a",
-      ink: "#eef1f8",
+      paper: "#1b1b1f",
+      ink: "#f2f2f4",
       blue: "#7aa5ff",
       yellow: "#ffd21f",
       both: "#8fe0a0",
-      fog: "#9aa3b5",
-      board: "#17275c",
-      line: "#3b4e93",
+      fog: "#a3a3ad",
+      board: "#27272c",
+      line: "#46464f",
       shade: "#4a7be0",
-      "on-blue": "#0e1a3a",
+      "on-blue": "#1b1b1f",
     });
   });
 
   it("swap ink and paper between the schemes", () => {
     assert.equal(light.ink, dark.paper);
-    assert.equal(navy, dark.paper);
+    assert.equal(coal, dark.paper);
   });
 
   it("overlap as two inks do: both is the product of blue and yellow", () => {
@@ -83,7 +83,7 @@ describe("colours", () => {
     for (const scheme of [light, dark]) {
       assert.ok(contrast(scheme["on-blue"], scheme.blue) >= 4.5);
       assert.ok(contrast(scheme["on-blue"], scheme.fog) >= 4.5);
-      assert.ok(contrast(navy, scheme.yellow) >= 7);
+      assert.ok(contrast(coal, scheme.yellow) >= 7);
     }
   });
 });
