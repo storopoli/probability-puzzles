@@ -8,7 +8,7 @@ const AUTO_ROUNDS = 1000;
 
 export function createGame(seed, host) {
   const guesses = {}; // a guess belongs to the host it was made for
-  const state = { seed, host, unlocked: false, revealed: false };
+  const state = { seed, host, auto: "switch", unlocked: false, revealed: false }; // auto: how the 1,000 play
   let rng;
 
   /** Start the run over, with another seed or host if one is given. */
@@ -65,9 +65,9 @@ export function createGame(seed, host) {
     queueRounds() {
       if (!isUndecided()) state.queued = AUTO_ROUNDS;
     },
-    playNext(strategy) {
+    playNext() {
       deal();
-      decide(strategy);
+      decide(state.auto);
       state.round.isAutomatic = true;
       state.queued -= 1;
       if (state.queued === 0) state.revealed = true;

@@ -3,15 +3,12 @@
 // to markup, used live by main.js and by the build for readers without
 // JavaScript. Pink is a day one person holds, lemon a day that is shared.
 
-import { cellGrid, cellLabels, dotField, isTally } from "../../lib/charts.js";
+import { cellGrid, cellLabels, dotRow } from "../../lib/charts.js";
 import { formatNumber } from "../../strings.en.js";
 import { findMatches, pairCount, pairsOf } from "./sim.js";
 import { words } from "./strings.en.js";
 
 const MARKS = [1 / 4, 1 / 2, 3 / 4];
-const AXIS =
-  '<ul class="axis" aria-hidden="true"><li class="quarter">1 in 4</li><li class="half">1 in 2</li><li class="three-quarters">3 in 4</li></ul>';
-
 const MONTHS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 const upTo = (n) => [...Array(n).keys()];
@@ -104,10 +101,12 @@ export function circleOfPeople(state) {
   return `${circle(state)}<div class="counts">${count(people, words.people(people))}${count(pairs, words.pairs(pairs))}</div>`;
 }
 
-/** A bulb for every room filled, lit when two people matched. */
+/**
+ * A bulb for every room filled, lit when two people matched. The field has
+ * room for the 1,000 rooms from the moment they are lined up.
+ */
 export function tally(state) {
-  const { rooms, matched } = state;
-  if (!rooms) return "";
-  const field = dotField({ hits: matched, trials: rooms, tone: "lemon", marks: MARKS });
-  return `<p>${words.tally(state)}</p>${field}${isTally(rooms) ? "" : AXIS}`;
+  const { rooms, matched, queued = 0 } = state;
+  const field = { hits: matched, trials: rooms, tone: "lemon", marks: MARKS, room: rooms + queued };
+  return dotRow(words.tally(state), field);
 }

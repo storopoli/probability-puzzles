@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { cellGrid, cellLabels, dotField, fraction, isTally } from "../site/lib/charts.js";
+import { cellGrid, cellLabels, dotField, dotRow, fraction, isTally } from "../site/lib/charts.js";
 import { assertWellFormed, countDots, countElements } from "./markup.mjs";
 
 const draw = (hits, trials) =>
@@ -83,6 +83,57 @@ describe("cellGrid", () => {
     assertWellFormed(svg);
     assert.match(svg, /<g class="gap"><text x="11" y="12"[^>]*>1</);
     assert.match(svg, /<g class="pink"><text x="35" y="34"[^>]*>2</);
+  });
+});
+
+describe("a field that a run is filling", () => {
+  const box = (svg) => svg.match(/viewBox="([^"]+)"/)[1];
+  const filling = (trials, room) =>
+    dotField({ hits: trials, trials, tone: "pink", marks: [1 / 3, 1 / 2], room });
+
+  it("is as tall from the first trial as at the last, so the page keeps still", () => {
+    const full = box(draw(1000, 1000));
+    for (const trials of [1, 2, 10, 11, 50, 99, 100, 400, 1000]) {
+      assert.equal(box(filling(trials, 1000)), full, `${trials} of 1,000`);
+    }
+    assert.notEqual(box(draw(1, 1)), full);
+  });
+
+  it("still draws one bulb per trial, inside its box", () => {
+    for (const trials of [1, 5, 10, 11, 60]) {
+      const svg = filling(trials, 1000);
+      assert.deepEqual(countDots(svg), { pink: trials });
+      const [, , width, height] = box(svg).split(" ").map(Number);
+      const radius = Number(svg.match(/class="pink rim".*?stroke-width="([\d.]+)"/)[1]) / 2;
+      for (const [, x, y, end] of svg.matchAll(/M([\d.]+) ([\d.]+)V([\d.]+)/g)) {
+        assert.ok(Number(x) + radius <= width + 0.01 && Number(end) <= height, `${trials}: ${x} ${y} ${end}`);
+      }
+      assertWellFormed(svg);
+    }
+  });
+});
+
+describe("the marks of a field", () => {
+  it("are named under it once it is more than a tally", () => {
+    const labels = (svg) => [...svg.matchAll(/<text x="([\d.]+)"[^>]*>([^<]+)/g)].map(([, x, text]) => [Number(x), text]);
+    assert.deepEqual(labels(draw(4, 10)), []);
+    assert.deepEqual(labels(draw(4, 11)), [
+      [120, "1 in 3"],
+      [180, "1 in 2"],
+    ]);
+    const quarters = dotField({ hits: 1, trials: 50, tone: "lemon", marks: [1 / 4, 3 / 4] });
+    assert.deepEqual(labels(quarters), [
+      [90, "1 in 4"],
+      [270, "3 in 4"],
+    ]);
+  });
+});
+
+describe("dotRow", () => {
+  it("is a caption and a field, and nothing before the first trial", () => {
+    const field = { hits: 1, trials: 2, tone: "pink", marks: [1 / 2] };
+    assert.equal(dotRow("Twice, won 1.", field), `<p>Twice, won 1.</p>${dotField(field)}`);
+    assert.equal(dotRow("Never.", { ...field, trials: 0 }), "");
   });
 });
 

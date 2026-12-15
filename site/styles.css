@@ -982,35 +982,10 @@ footer {
   stroke: var(--ink);
 }
 
-.axis {
-  position: relative;
-  height: 1.5rem;
-  font-size: 0.875rem;
-}
-
-.axis li {
-  position: absolute;
-  transform: translateX(-50%);
-}
-
-.axis .third {
-  left: 33.33%;
-}
-
-.axis .quarter {
-  left: 25%;
-}
-
-.axis .half {
-  left: 50%;
-}
-
-.axis .two-thirds {
-  left: 66.67%;
-}
-
-.axis .three-quarters {
-  left: 75%;
+.field text {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 figcaption {

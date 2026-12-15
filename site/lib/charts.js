@@ -2,10 +2,13 @@
 // in Node for readers without JavaScript; the page runs the same code live.
 // Colours come from the stylesheet through the class names.
 
+import { nearestFraction } from "./stats.js";
+
 const WIDTH = 360;
 const ROW = 36; // the largest space a dot may take
 const SLOTS = WIDTH / ROW;
 const DOT_LIMIT = 1000;
+const LABELS = 24; // the height of the line of labels under the marks
 
 const round = (x) => Number(x.toFixed(2));
 
@@ -34,14 +37,17 @@ function rowsFor(count, height) {
  * @param {number} field.trials trials
  * @param {string} field.tone the colour of a success: pink, lemon or fog
  * @param {number[]} field.marks shares to mark, between 0 and 1
+ * @param {number} [field.room] the trials there will be when a run under way
+ *   has ended. The field is that tall from the start, so the page below it
+ *   keeps still while the run plays.
  */
-export function dotField({ hits, trials, tone, marks }) {
-  const isShort = isTally(trials);
+export function dotField({ hits, trials, tone, marks, room = trials }) {
+  const isShort = isTally(room);
   const dots = Math.min(trials, DOT_LIMIT);
-  const height = ROW * (isShort ? 1 : dots < 100 ? 2 : 4);
+  const height = ROW * (isShort ? 1 : room < 100 ? 2 : 4);
   const filled = trials > dots ? Math.round((hits / trials) * dots) : hits;
   const rows = isShort ? 1 : rowsFor(dots, height);
-  const pitch = isShort ? ROW : WIDTH / Math.ceil(dots / rows);
+  const pitch = Math.min(ROW, WIDTH / Math.ceil(dots / rows));
   const size = 0.8 * pitch;
   const outline = 0.2 + 0.05 * pitch;
 
@@ -62,11 +68,17 @@ export function dotField({ hits, trials, tone, marks }) {
     d &&
     `<path class="${name}" d="${d}" fill="none" stroke-linecap="round" stroke-width="${round(width)}" stroke-dasharray="0.01 ${round(spacing - 0.01)}"/>`;
 
+  // Under each mark, the share it stands for: "1 in 3".
+  const label = (m) => {
+    const { num, den } = nearestFraction(m);
+    return `<text x="${round(m * WIDTH)}" y="${height + 17}" text-anchor="middle">${num} in ${den}</text>`;
+  };
+
   return [
-    `<svg class="field" viewBox="0 0 ${WIDTH} ${height}" aria-hidden="true">`,
+    `<svg class="field" viewBox="0 0 ${WIDTH} ${height + (isShort ? 0 : LABELS)}" aria-hidden="true">`,
     isShort
       ? path("slot", 5, columns(trials, SLOTS))
-      : `<path class="mark" d="${marks.map((m) => `M${round(m * WIDTH)} 0V${round(rows * pitch)}`).join("")}"/>`,
+      : `<path class="mark" d="${marks.map((m) => `M${round(m * WIDTH)} 0V${height}`).join("")}"/>${marks.map(label).join("")}`,
     path(`${tone} rim`, size, columns(0, filled)),
     path(tone, size - 2 * outline, columns(0, filled)),
     path("ring", size, columns(filled, dots)),
@@ -109,6 +121,16 @@ export function cellLabels({ labels, width, height, left = 0, top = 0 }) {
       return `<g class="${tone}"><text x="${x}" y="${y}" dy=".36em" text-anchor="middle">${text}</text></g>`;
     })
     .join("");
+}
+
+/**
+ * A caption and its field of dots. Nothing at all before the first trial.
+ *
+ * @param {string} caption the readout, in words
+ * @param {object} field as for dotField()
+ */
+export function dotRow(caption, field) {
+  return field.trials ? `<p>${caption}</p>${dotField(field)}` : "";
 }
 
 /** A stacked fraction, such as 2 over 3, that is read out as "2 in 3". */

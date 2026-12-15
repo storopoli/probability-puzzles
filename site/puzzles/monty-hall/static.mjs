@@ -19,8 +19,9 @@ export function staticParts() {
   const game = createGame(1, "knows");
   const first = figure(game.state, 'button type="button"');
   for (const strategy of ["stay", "switch"]) {
+    game.state.auto = strategy;
     game.queueRounds();
-    while (game.canPlayNext()) game.playNext(strategy);
+    while (game.canPlayNext()) game.playNext();
   }
   return {
     first,
