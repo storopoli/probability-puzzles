@@ -1,0 +1,60 @@
+<!-- emblem -->
+<svg class="emblem" viewBox="0 0 100 56" aria-hidden="true">
+  <path class="frame gap" d="M5 4H95V52H5ZM5 20H95M5 36H95M23 4V52M41 4V52M59 4V52M77 4V52"/>
+  <path class="frame blue" d="M23 4H41V20H23ZM77 20H95V36H77ZM5 36H23V52H5Z"/>
+  <path class="frame yellow" d="M41 20H59V36H41Z"/>
+</svg>
+
+<!-- stage -->
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="A calendar, the people in the room with a line for every pair, and a dot for every room filled">
+  <div class="room" id="room">{{first.room}}</div>
+  <label class="slider">Room for <output id="size">23</output> people
+    <input type="range" name="n" min="2" max="80" value="23">
+  </label>
+  <div class="controls" id="actions">
+    <button type="button" data-action="play">Fill the room</button>
+    <button type="button" class="quiet" id="add">Add a person</button>
+    <button type="button" class="quiet" data-action="skip">Skip</button>
+  </div>
+  <div class="tallies" id="tally" aria-live="polite">{{first.tally}}</div>
+</figure>
+<p class="note" id="to-go">Fill 3 rooms, then let the page fill 1,000.</p>
+<div id="player" hidden>
+  {{player}}
+</div>
+
+<!-- static -->
+<figure>
+  <div class="room">{{last.room}}</div>
+  <div class="tallies">{{last.tally}}</div>
+  <figcaption>One dot for each room, filled when two people matched. {{last.status}}</figcaption>
+</figure>
+
+<!-- answer -->
+<div data-days="365">
+  <p>A match needs a pair, not a person. Each pair has only 1 chance in 365 of sharing a birthday, but pairs grow much faster than people.</p>
+  <p>{{results.year}}</p>
+</div>
+
+<!-- changed-answer -->
+<div data-days="30">
+  <p>With 30 days, each pair has 1 chance in 30. Far fewer pairs are enough, and so is a much smaller room.</p>
+  <p>{{results.month}}</p>
+</div>
+<div data-days="7">
+  <p>With 7 weekdays, each pair has 1 chance in 7. From 8 people on there are not enough weekdays to go round, so two of them must share one.</p>
+  <p>{{results.week}}</p>
+</div>
+
+<!-- rules -->
+<p>Ask only for the day of the month, and count 30 of them. Or ask only for the weekday, one of 7. Each rule starts you off with a smaller room. How likely is a match there?</p>
+<fieldset class="live">
+  <legend>The calendar</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="days" value="365" checked><span class="option">365 days</span></label>
+    <label class="choice"><input type="radio" name="days" value="30"><span class="option">30 days</span></label>
+    <label class="choice"><input type="radio" name="days" value="7"><span class="option">7 weekdays</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Play again from the empty room</a></p>
+</fieldset>

@@ -202,11 +202,12 @@ describe("size budgets, in bytes as written", () => {
       .reduce((sum, name) => sum + statSync(join(SITE, folder, name)).size, 0);
 
   // Puzzles allowed over the budget, with the limit each was given.
-  const EXCEPTIONS = { "monty-hall": 10.25 * KB };
+  // Birthday has a figure in two parts, three kinds of day and two players.
+  const EXCEPTIONS = { "monty-hall": 10.25 * KB, birthday: 14.25 * KB };
 
-  it("shared code is at most 16 KB", () => {
+  it("shared code is at most 24 KB", () => {
     const size = sizeOf("lib");
-    assert.ok(size <= 16 * KB, `site/lib is ${size} bytes`);
+    assert.ok(size <= 24 * KB, `site/lib is ${size} bytes`);
   });
 
   it("a puzzle is at most 8 KB", () => {

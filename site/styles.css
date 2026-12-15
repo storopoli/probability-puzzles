@@ -252,6 +252,55 @@ legend,
   outline-offset: 3px;
 }
 
+/* A slider: a ruled line, and a box to move along it. */
+.slider {
+  display: block;
+  max-width: 24rem;
+  margin-top: 1rem;
+}
+
+.slider output {
+  font-weight: 800;
+}
+
+.slider input {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: inherit;
+}
+
+.slider ::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--ink);
+}
+
+.slider ::-moz-range-track {
+  height: 2px;
+  background: var(--ink);
+}
+
+.slider ::-webkit-slider-thumb {
+  width: 1.5rem;
+  height: 2rem;
+  margin-top: calc(1px - 1rem);
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  appearance: none;
+}
+
+.slider ::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 2rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+}
+
 .options + p {
   margin-top: 0.25rem;
 }
@@ -314,12 +363,14 @@ legend,
 
 /* A doorway flooded with an outcome: its contents turn dark, and the gaps in
    them show the flood. */
-.door .blue {
+.door .blue,
+.calendar .blue {
   --ink: var(--on-colour);
   --paper: var(--blue);
 }
 
-.door .yellow {
+.door .yellow,
+.calendar .yellow {
   --ink: var(--on-colour);
   --paper: var(--yellow);
 }
@@ -347,6 +398,7 @@ legend,
 }
 
 .door svg,
+.calendar,
 .field {
   display: block;
   width: 100%;
@@ -358,6 +410,54 @@ legend,
   font-size: 48px;
   font-stretch: 62%;
   font-weight: 800;
+}
+
+/* A calendar over a circle of people and two running counts; on a wide screen
+   the three stand side by side, as tall as each other. */
+.room {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(4.5rem, 1fr);
+  gap: 1.25rem 1rem;
+}
+
+.calendar {
+  grid-column: 1 / -1;
+  font-family: var(--game);
+  font-size: 14px;
+  font-stretch: 62%;
+  font-weight: 600;
+}
+
+.calendar .cell {
+  fill: none;
+  stroke: var(--fog);
+}
+
+.calendar .frame {
+  stroke-width: 2;
+}
+
+.calendar g {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.counts b {
+  display: block;
+  font-size: 2.25rem;
+  font-stretch: 62%;
+  font-weight: 800;
+  line-height: 1;
+}
+
+@media (min-width: 48rem) {
+  .room {
+    grid-template-columns: 25rem 1fr 4.5rem;
+  }
+
+  .calendar {
+    grid-column: auto;
+  }
 }
 
 /* Room for the longest sentence, so the doors and the dots stay put between
@@ -422,12 +522,20 @@ legend,
   left: 33.33%;
 }
 
+.axis .quarter {
+  left: 25%;
+}
+
 .axis .half {
   left: 50%;
 }
 
 .axis .two-thirds {
   left: 66.67%;
+}
+
+.axis .three-quarters {
+  left: 75%;
 }
 
 figcaption {
