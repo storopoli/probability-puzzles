@@ -510,7 +510,8 @@ legend,
 }
 
 .call,
-.called {
+.called,
+.passed {
   display: block;
   margin-bottom: 0.3rem;
   color: var(--sign);
@@ -522,11 +523,15 @@ legend,
 }
 
 .called,
+.passed,
 .booth:has(:checked, :disabled) .call {
   display: none;
 }
 
-.booth:has(:checked) .called {
+/* The answer can come before a guess: the booth keeps a heading, so nothing
+   under it moves. */
+.booth:has(:checked) .called,
+.booth:has(:disabled):not(:has(:checked)) .passed {
   display: block;
 }
 

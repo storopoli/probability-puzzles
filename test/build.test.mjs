@@ -190,6 +190,18 @@ describe("guesses", () => {
     assert.deepEqual(tickets(read("sticker-album/index.html")), [["140", "140"], ["300", "300"], ["1000", "1,000"]]);
     assert.match(read("index.html"), /href="\.\/sticker-album\/\?guess=1000">1,000</);
   });
+
+  it("keep a heading over the tickets when the answer comes before a guess", () => {
+    for (const slug of ["monty-hall", "birthday", "sticker-album"]) {
+      const [, legend] = read(`${slug}/index.html`).match(/<legend>(.*?)<\/legend>/s);
+      assert.deepEqual(
+        [...legend.matchAll(/<span class="(\w+)">/g)].map((match) => match[1]),
+        ["call", "called", "passed"],
+      );
+    }
+    const css = readFileSync(new URL("../site/styles.css", import.meta.url), "utf8");
+    assert.match(css, /\.booth:has\(:disabled\):not\(:has\(:checked\)\) \.passed \{\s*display: block;/);
+  });
 });
 
 describe("landing page", () => {

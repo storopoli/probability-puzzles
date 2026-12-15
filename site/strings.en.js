@@ -18,6 +18,7 @@ export const strings = {
   showAnswer: "Show the answer",
   guessFirst: "First, take a guess",
   guessMade: "Your guess is in!",
+  guessPassed: "No guess this time",
   yourGuess: "Your guess",
   yourRun: "Your run",
   exact: "Exact",
