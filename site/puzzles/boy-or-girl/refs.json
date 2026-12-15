@@ -1,0 +1,36 @@
+[
+  {
+    "kind": "wikipedia",
+    "title": "Boy or girl paradox",
+    "url": "https://en.wikipedia.org/wiki/Boy_or_girl_paradox"
+  },
+  {
+    "kind": "primary",
+    "authors": "Gardner, M.",
+    "year": 1961,
+    "title": "The Second Scientific American Book of Mathematical Puzzles and Diversions",
+    "comment": "in the chapter on probability paradoxes, Mr. Smith says that at least one of his two children is a boy; the tempting answer is 1 in 2, and the one given is 1 in 3",
+    "source": "Simon & Schuster",
+    "url": "https://archive.org/details/secondscientific0000mart"
+  },
+  {
+    "kind": "primary",
+    "authors": "Bar-Hillel, M., & Falk, R.",
+    "year": 1982,
+    "title": "Some teasers concerning conditional probabilities",
+    "comment": "on a family of puzzles like this one, and why it matters how the information was obtained",
+    "source": "Cognition",
+    "locator": "11(2), 109–122",
+    "doi": "10.1016/0010-0277(82)90021-X"
+  },
+  {
+    "kind": "primary",
+    "authors": "Falk, R.",
+    "year": 2011,
+    "title": "When truisms clash: Coping with a counterintuitive problem concerning the notorious two-child family",
+    "comment": "on the son born on a Tuesday, and why it seems so strange that the day should matter",
+    "source": "Thinking & Reasoning",
+    "locator": "17(4), 353–366",
+    "doi": "10.1080/13546783.2011.613690"
+  }
+]
