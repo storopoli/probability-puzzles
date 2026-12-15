@@ -1,0 +1,81 @@
+// Chart helpers: pure functions from numbers to markup. The build runs them
+// in Node for readers without JavaScript; the page runs the same code live.
+// Colours come from the stylesheet through the class names.
+
+const WIDTH = 360;
+const ROW = 36; // the largest space a dot may take
+const SLOTS = WIDTH / ROW;
+const DOT_LIMIT = 1000;
+
+const round = (x) => Number(x.toFixed(2));
+
+/** Whether a run is short enough to show as a tally of large dots. */
+export const isTally = (trials) => trials <= SLOTS;
+
+/** How many rows fit, so that dots fill the width and stay within `height`. */
+function rowsFor(count, height) {
+  const byHeight = Math.sqrt((count * height) / WIDTH);
+  return Math.max(1, Math.floor(Math.min(byHeight, count / SLOTS)));
+}
+
+/**
+ * One dot per trial: successes filled from the left, then failures as rings.
+ *
+ * Up to ten trials are a tally with room for ten. From there on the dots
+ * shrink to fill the width, so the place where the filled dots end is the
+ * share of successes, to be read against the marks. Past a thousand trials
+ * the field keeps a thousand dots and each stands for several.
+ *
+ * The sentence above a field says the same in words, so it is hidden from
+ * screen readers. A column of dots is one dashed line: dashes of no length with round caps.
+ *
+ * @param {object} field
+ * @param {number} field.hits successes
+ * @param {number} field.trials trials
+ * @param {string} field.tone the colour of a success: blue, yellow or fog
+ * @param {number[]} field.marks shares to mark, between 0 and 1
+ */
+export function dotField({ hits, trials, tone, marks }) {
+  const isShort = isTally(trials);
+  const height = isShort ? ROW : 2 * ROW;
+  const dots = Math.min(trials, DOT_LIMIT);
+  const filled = trials > dots ? Math.round((hits / trials) * dots) : hits;
+  const rows = isShort ? 1 : rowsFor(dots, height);
+  const pitch = isShort ? ROW : WIDTH / Math.ceil(dots / rows);
+  const size = 0.8 * pitch;
+  const outline = 0.2 + 0.07 * pitch;
+
+  // Dots `from` to `to` - 1, counted down the columns from the left.
+  const columns = (from, to, spacing = pitch, perColumn = rows) => {
+    let d = "";
+    for (let i = from; i < to; ) {
+      const column = Math.floor(i / perColumn);
+      const end = Math.min(to, (column + 1) * perColumn);
+      const y = (dot) => ((dot % perColumn) + 0.5) * spacing;
+      // The line runs a little past the last dot, so rounding cannot lose it.
+      d += `M${round((column + 0.5) * spacing)} ${round(y(i))}V${round(y(end - 1) + spacing / 4)}`;
+      i = end;
+    }
+    return d;
+  };
+  const path = (name, width, d, spacing = pitch) =>
+    d &&
+    `<path class="${name}" d="${d}" fill="none" stroke-linecap="round" stroke-width="${round(width)}" stroke-dasharray="0.01 ${round(spacing - 0.01)}"/>`;
+
+  return [
+    `<svg class="field" viewBox="0 0 ${WIDTH} ${height}" aria-hidden="true">`,
+    isShort
+      ? path("slot", 5, columns(trials, SLOTS))
+      : `<path class="mark" d="${marks.map((m) => `M${round(m * WIDTH)} 0V${round(rows * pitch)}`).join("")}"/>`,
+    path("ring", size, columns(0, dots)),
+    path(tone, size - 2 * outline, columns(0, filled)),
+    path("gap", size - 2 * outline, columns(filled, dots)),
+    "</svg>",
+  ].join("");
+}
+
+/** A stacked fraction, such as 2 over 3, that is read out as "2 in 3". */
+export function fraction({ num, den }, format = String) {
+  const [top, bottom] = [format(num), format(den)];
+  return `<span class="fraction" role="img" aria-label="${top} in ${bottom}"><span>${top}</span><span>${bottom}</span></span>`;
+}
