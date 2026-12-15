@@ -3,7 +3,7 @@
 // and days count from 0 here and from 1 on the page.
 
 /** How many pairs `n` people make. */
-export const pairCount = (n) => (n ? (n * (n - 1)) / 2 : 0);
+export const pairCount = (n) => (n && (n * (n - 1)) / 2);
 
 /** Every pair of `n` people as [earlier, later], in the order they form. */
 export const pairsOf = (n) =>

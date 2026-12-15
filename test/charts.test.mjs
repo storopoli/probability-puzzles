@@ -49,19 +49,20 @@ describe("dotField", () => {
 });
 
 describe("cellGrid", () => {
-  const size = { width: 10, height: 20, left: 5, top: 1 };
+  const size = { width: 12, height: 22, gap: 2, radius: 3, left: 5, top: 1 };
 
   it("draws the cells of a layer as one path, and skips an empty layer", () => {
-    const layers = { cell: [[0, 0], [2, 1]], blue: [], "frame yellow": [[2, 1]] };
+    const layers = { gap: [[0, 0], [2, 1]], blue: [], "frame yellow": [[2, 1]] };
+    const shape = "h4q3 0 3 3v14q0 3-3 3h-4q-3 0-3-3v-14q0-3 3-3z";
     assert.equal(
       cellGrid({ ...size, layers }),
-      '<path class="cell" d="M5 1h10v20h-10zM25 21h10v20h-10z"/><path class="frame yellow" d="M25 21h10v20h-10z"/>',
+      `<path class="gap" d="M9 2${shape}M33 24${shape}"/><path class="frame yellow" d="M33 24${shape}"/>`,
     );
   });
 
   it("stays small for an album of 980", () => {
-    const cell = Array.from({ length: 980 }, (_, i) => [i % 35, Math.floor(i / 35)]);
-    const svg = cellGrid({ layers: { cell }, width: 10.2, height: 10.2 });
+    const gap = Array.from({ length: 980 }, (_, i) => [i % 35, Math.floor(i / 35)]);
+    const svg = cellGrid({ layers: { gap }, width: 10.2, height: 10.2, gap: 1.5, radius: 2.5 });
     assertWellFormed(svg);
     assert.equal(countElements(svg), 1);
     assert.doesNotMatch(svg, /\.\d{3}/);
@@ -71,8 +72,8 @@ describe("cellGrid", () => {
     const labels = [{ place: [0, 0], text: 1 }, { place: [2, 1], text: 2, tone: "blue" }];
     const svg = cellLabels({ ...size, labels });
     assertWellFormed(svg);
-    assert.match(svg, /<g class="gap"><text class="ink" x="10" y="11"[^>]*>1</);
-    assert.match(svg, /<g class="blue"><text class="ink" x="30" y="31"[^>]*>2</);
+    assert.match(svg, /<g class="gap"><text x="11" y="12"[^>]*>1</);
+    assert.match(svg, /<g class="blue"><text x="35" y="34"[^>]*>2</);
   });
 });
 

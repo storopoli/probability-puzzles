@@ -1,32 +1,41 @@
 <!-- emblem -->
 <svg class="emblem" viewBox="0 0 100 56" aria-hidden="true">
-  <path class="frame gap" d="M5 4H95V52H5ZM5 20H95M5 36H95M23 4V52M41 4V52M59 4V52M77 4V52"/>
-  <path class="frame blue" d="M23 4H41V20H23ZM77 20H95V36H77ZM5 36H23V52H5Z"/>
-  <path class="frame yellow" d="M41 20H59V36H41Z"/>
+  <rect class="frame gap" x="4" y="4" width="20" height="22" rx="5"/>
+  <rect class="frame blue" x="28" y="4" width="20" height="22" rx="5"/>
+  <rect class="frame yellow" x="52" y="4" width="20" height="22" rx="5"/>
+  <rect class="frame gap" x="76" y="4" width="20" height="22" rx="5"/>
+  <rect class="frame blue" x="4" y="30" width="20" height="22" rx="5"/>
+  <rect class="frame gap" x="28" y="30" width="20" height="22" rx="5"/>
+  <rect class="frame gap" x="52" y="30" width="20" height="22" rx="5"/>
+  <rect class="frame blue" x="76" y="30" width="20" height="22" rx="5"/>
 </svg>
 
 <!-- stage -->
 <p class="status" id="status" role="status">{{first.status}}</p>
-<figure aria-label="A calendar, the people in the room with a line for every pair, and a dot for every room filled">
-  <div class="room" id="room">{{first.room}}</div>
-  <label class="slider">Room for <output id="size">23</output> people
+<figure aria-label="A calendar with the birthdays in the room, the people with a line for every pair, and a dot for every room filled">
+  <div id="calendar">{{first.calendar}}</div>
+  <div class="pair-of-keys" id="actions">
+    <button type="button" id="fill" data-action="play">Fill the room</button>
+    <button type="button" id="add">Add a person</button>
+    <button type="button" id="skip" data-action="skip" hidden>Skip</button>
+  </div>
+  <label class="slider" id="resize" hidden>Room for <output id="size">23</output> people
     <input type="range" name="n" min="2" max="80" value="23">
   </label>
-  <div class="controls" id="actions">
-    <button type="button" data-action="play">Fill the room</button>
-    <button type="button" class="quiet" id="add">Add a person</button>
-    <button type="button" class="quiet" data-action="skip">Skip</button>
+  <div class="people" id="people">{{first.people}}</div>
+  <div class="rooms">
+    <p class="note" id="to-go" hidden></p>
+    <div id="player" hidden>
+      {{player}}
+    </div>
+    <div class="tallies" id="tally" aria-live="polite">{{first.tally}}</div>
   </div>
-  <div class="tallies" id="tally" aria-live="polite">{{first.tally}}</div>
 </figure>
-<p class="note" id="to-go">Fill 3 rooms, then let the page fill 1,000.</p>
-<div id="player" hidden>
-  {{player}}
-</div>
 
 <!-- static -->
 <figure>
-  <div class="room">{{last.room}}</div>
+  {{last.calendar}}
+  <div class="people">{{last.people}}</div>
   <div class="tallies">{{last.tally}}</div>
   <figcaption>One dot for each room, filled when two people matched. {{last.status}}</figcaption>
 </figure>
@@ -48,13 +57,13 @@
 </div>
 
 <!-- rules -->
-<p>Ask only for the day of the month, and count 30 of them. Or ask only for the weekday, one of 7. Each rule starts you off with a smaller room. How likely is a match there?</p>
+<p>Now ask only for the day of the month, out of 30. Or only for the weekday. The room gets smaller too. How likely is a match?</p>
 <fieldset class="live">
   <legend>The calendar</legend>
   <div class="options">
     <label class="choice"><input type="radio" name="days" value="365" checked><span class="option">365 days</span></label>
     <label class="choice"><input type="radio" name="days" value="30"><span class="option">30 days</span></label>
-    <label class="choice"><input type="radio" name="days" value="7"><span class="option">7 weekdays</span></label>
+    <label class="choice"><input type="radio" name="days" value="7"><span class="option">7 days</span></label>
   </div>
   <p><a class="skip" href="#stage">Play again from the empty room</a></p>
 </fieldset>

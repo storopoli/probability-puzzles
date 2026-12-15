@@ -219,6 +219,14 @@ a.option:active {
   color: var(--on-blue);
 }
 
+/* Once a longer run is on offer, that is the one. */
+.stage:has(#player:not([hidden])) #fill {
+  border-color: var(--line);
+  background: var(--paper);
+  box-shadow: 0 3px 0 var(--line);
+  color: var(--ink);
+}
+
 /* Still focusable while it has nothing to do, so the keyboard keeps its place. */
 [aria-disabled="true"] {
   box-shadow: none;
@@ -292,7 +300,11 @@ legend,
 /* A slider: a groove in the board, and a round key to move along it. */
 .slider {
   display: block;
-  max-width: 28rem;
+  margin-top: 1.5rem;
+}
+
+.slider output {
+  font-weight: 700;
 }
 
 .slider input {
@@ -302,6 +314,7 @@ legend,
   margin: 0;
   border-radius: 0.875rem;
   background: none;
+  outline-offset: 0;
   appearance: none;
   cursor: inherit;
 }
@@ -507,25 +520,25 @@ legend,
   stroke-width: 3;
 }
 
-/* A calendar over a circle of people and two running counts. */
-.room {
-  display: grid;
-  grid-template-columns: minmax(0, 15rem) 1fr;
-  gap: 1.25rem 1rem;
-}
-
+/* A day is a hole in the board until somebody's birthday fills it. */
 .calendar {
-  grid-column: 1 / -1;
   font: 500 14px var(--game);
 }
 
-.calendar .cell {
-  fill: none;
-  stroke: var(--line);
+/* The calendar is as wide as the board, but its months need not grow too. */
+@media (min-width: 36rem) {
+  .calendar {
+    font-size: 11px;
+  }
 }
 
 .calendar text {
-  fill: var(--ink);
+  fill: var(--fog);
+}
+
+.calendar g {
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .calendar .blue text {
@@ -534,6 +547,42 @@ legend,
 
 .calendar .yellow text {
   fill: var(--navy);
+}
+
+.calendar .frame {
+  stroke-width: 2.5;
+}
+
+/* Two keys side by side, which keep their places when their words change. */
+.pair-of-keys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.pair-of-keys button {
+  padding-inline: 0.5rem;
+}
+
+/* The people stand in a circle, next to how many they are. */
+.people:not(:empty) {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(4.75rem, 1fr);
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.rooms {
+  margin-top: 1rem;
+  text-wrap: pretty;
+}
+
+/* Moving the slider clears the rooms but not their place, or a page that is
+   scrolled to its end would slide away under the thumb. */
+#resize:not([hidden]) ~ .rooms {
+  min-height: 8.5rem;
 }
 
 .counts b {
@@ -585,6 +634,10 @@ footer {
 
 .field .gap {
   stroke: var(--paper);
+}
+
+.field .pair {
+  stroke: var(--line);
 }
 
 .field .blue {
@@ -718,6 +771,17 @@ figcaption {
     animation: win 480ms ease-out;
   }
 
+  /* A birthday drops onto its day, and a match jumps out of the calendar. */
+  .calendar .new {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: drop 260ms ease-out;
+  }
+
+  .calendar .pop {
+    animation: pop 480ms ease-out;
+  }
+
   .door svg {
     transition: transform 120ms;
   }
@@ -758,6 +822,18 @@ figcaption {
 
   55% {
     transform: scale(1.07);
+  }
+}
+
+@keyframes drop {
+  from {
+    transform: scale(2.2);
+  }
+}
+
+@keyframes pop {
+  40% {
+    stroke-width: 9;
   }
 }
 

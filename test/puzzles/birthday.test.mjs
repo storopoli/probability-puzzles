@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import { createGame, EVEN_ROOMS, HAND_ROOMS } from "../../site/puzzles/birthday/game.js";
 import { exact, findMatches, pairCount, pairsOf, rounded } from "../../site/puzzles/birthday/sim.js";
 import { words } from "../../site/puzzles/birthday/strings.en.js";
-import { roomFigure, tally } from "../../site/puzzles/birthday/view.js";
+import { calendar, circleOfPeople, tally } from "../../site/puzzles/birthday/view.js";
 import { assertWellFormed, attributes, countDots, countElements } from "../markup.mjs";
 import { agrees, tellsApart } from "../tolerance.mjs";
 
@@ -138,6 +138,25 @@ describe("Birthday: the game", () => {
     assert.ok(game.isFull() && state.isAutomatic, "the last room stays on show");
   });
 
+  it("lets the room change its size once one is full, and from then on", () => {
+    const game = createGame(1, 23);
+    game.addPerson();
+    assert.equal(game.state.canResize, false);
+    fill(game);
+    assert.equal(game.state.canResize, true);
+    game.restart({ n: 40 });
+    assert.equal(game.state.canResize, true);
+  });
+
+  it("shows the size from the start when it is not the 23 of the question", () => {
+    assert.equal(createGame(1).state.canResize, false);
+    assert.equal(createGame(1, 40).state.canResize, true);
+    assert.equal(createGame(1, 23, 30).state.canResize, true);
+    const game = createGame(1);
+    game.reveal();
+    assert.equal(game.state.canResize, true);
+  });
+
   it("fills the same rooms whoever fills them, and finishes one half full", () => {
     const byHand = createGame(5);
     for (let i = 0; i < 1000; i += 1) fill(byHand);
@@ -178,45 +197,92 @@ describe("Birthday: the game", () => {
 });
 
 describe("Birthday: the figure", () => {
-  /** How many cells, dots or lines the path of a class has. */
-  const parts = (svg, name, width = "[^\"]*") => {
-    const d = svg.match(new RegExp(`class="${name}"(?: stroke-width="${width}")? d="([^"]*)"`))?.[1] ?? "";
-    return d.match(/M/g)?.length ?? 0;
-  };
-  const split = (state) => roomFigure(state).split("</svg>");
+  /** How many cells, dots or lines the paths of a class have, one by one. */
+  const parts = (svg, name) =>
+    [...svg.matchAll(new RegExp(`<path class="${name}"[^>]* d="([^"]*)"`, "g"))].map(
+      ([, d]) => d.match(/M/g).length,
+    );
+  const upTo = (n) => Array.from({ length: n }, (_, i) => i);
 
   it("has a cell for every day, and a month for every row", () => {
     for (const days of RULES) {
-      const [calendar] = split(stateOf([], { n: EVEN_ROOMS[days], days }));
-      assert.equal(parts(calendar, "cell"), days);
-      const labels = [...calendar.matchAll(/<text[^>]*>([^<]+)</g)].map(([, text]) => text);
+      const svg = calendar(stateOf([], { n: EVEN_ROOMS[days], days }));
+      assert.deepEqual(parts(svg, "gap"), [days]);
+      const labels = [...svg.matchAll(/<text[^>]*>([^<]+)</g)].map(([, text]) => text);
       assert.equal(labels.length, { 365: 12, 30: 30, 7: 7 }[days]);
       assert.equal(new Set(labels).size, labels.length);
       assert.equal(labels.at(-1), { 365: "Dec", 30: "30", 7: "Sun" }[days]);
     }
   });
 
+  it("puts a day in the row of its month", () => {
+    const top = (day) => Number(calendar(stateOf([day])).match(/"blue new" d="M[\d.]+ ([\d.]+)/)[1]);
+    // 31 January, 1 February, 28 February, 1 March, 31 December
+    const rows = [30, 31, 58, 59, 364].map((day) => Math.round((top(day) - top(0)) / 16));
+    assert.deepEqual(rows, [0, 1, 1, 2, 11]);
+  });
+
+  it("is an empty calendar until somebody comes in", () => {
+    const svg = calendar(stateOf([]));
+    for (const name of ["blue", "blue new", "frame yellow", "frame yellow pop"]) {
+      assert.deepEqual(parts(svg, name), [], name);
+    }
+  });
+
   it("colours a day one person holds blue, and a shared day yellow in a frame", () => {
-    const [calendar, circle] = split(stateOf([4, 8, 4, 100]));
-    assert.equal(parts(calendar, "frame yellow"), 1);
-    assert.equal(parts(calendar, "frame blue"), 1, "the last person, while there is room");
-    assert.equal(parts(circle, "ring", "6.00"), 1, "an outline under the yellow line");
-    assert.equal(parts(circle, "yellow", "3.00"), 1);
-    const [week] = split(stateOf([0, 2, 0], { n: 4, days: 7 }));
+    const svg = calendar(stateOf([4, 8, 4, 100]));
+    assert.deepEqual(parts(svg, "blue"), [3]);
+    assert.deepEqual(parts(svg, "blue new"), [1], "the last person");
+    assert.deepEqual(parts(svg, "frame yellow"), [1]);
+    const week = calendar(stateOf([0, 2, 0], { n: 4, days: 7 }));
     assert.match(week, /<g class="yellow"><text[^>]*>Mon</);
     assert.match(week, /<g class="blue"><text[^>]*>Wed</);
     assert.match(week, /<g class="gap"><text[^>]*>Tue</);
   });
 
+  it("lets a match jump out when it happens and when the room is full, not in between", () => {
+    const jumps = (room, n = 23) => parts(calendar(stateOf(room, { n })), "frame yellow pop").length;
+    assert.equal(jumps([4, 8, 4]), 1);
+    assert.equal(jumps([4, 8, 4, 100]), 0);
+    assert.equal(jumps([4, 8, 4, 100], 4), 1);
+    assert.equal(jumps([4, 8, 5, 100], 4), 0);
+  });
+
+  it("has no circle of people before the first pair", () => {
+    assert.equal(circleOfPeople(stateOf([])), "");
+    assert.equal(circleOfPeople(stateOf([5])), "");
+    const first = circleOfPeople(stateOf([5, 9]));
+    assert.deepEqual(parts(first, "blue"), [2]);
+    assert.deepEqual(parts(first, "slot"), [1, 21], "a line, and the places left");
+    assert.match(first, /<b>2<\/b> people<.*<b>1<\/b> pair</);
+  });
+
+  it("keeps the circle between rooms once the room can change its size", () => {
+    const empty = circleOfPeople(stateOf([], { n: 40, canResize: true }));
+    assert.deepEqual(parts(empty, "slot"), [40]);
+    assert.match(empty, /<b>0<\/b> people<.*<b>0<\/b> pairs</);
+    assert.match(circleOfPeople(stateOf([5], { canResize: true })), /<b>1<\/b> person</);
+  });
+
   it("joins every pair, and marks those of the last person until the room is full", () => {
-    const room = Array.from({ length: 22 }, (_, i) => i);
-    const [, circle] = split(stateOf(room));
-    assert.equal(parts(circle, "slot"), 231);
-    assert.equal(parts(circle, "ring"), 21);
-    const [calendar, full] = split(stateOf([...room, 22]));
-    assert.equal(parts(full, "slot"), 253);
-    assert.equal(parts(full, "ring"), 0);
-    assert.equal(parts(calendar, "frame blue"), 0);
+    const circle = circleOfPeople(stateOf(upTo(22)));
+    assert.deepEqual(parts(circle, "pair"), [231]);
+    assert.deepEqual(parts(circle, "slot"), [21, 1]);
+    const full = circleOfPeople(stateOf(upTo(23)));
+    assert.deepEqual(parts(full, "pair"), [253]);
+    assert.deepEqual(parts(full, "slot"), []);
+  });
+
+  it("joins two who match in yellow, on an outline", () => {
+    const circle = circleOfPeople(stateOf([4, 8, 4, 100]));
+    assert.deepEqual(parts(circle, "ring"), [1, 4], "the line, then everybody");
+    assert.deepEqual(parts(circle, "yellow"), [1, 2], "the line, then the two");
+  });
+
+  it("has no row of dots before the first room is full", () => {
+    assert.equal(tally(stateOf([])), "");
+    assert.equal(tally(stateOf([1, 2, 3])), "");
+    assert.deepEqual(countDots(tally(stateOf([], { rooms: 1, matched: 1 }))), { slot: 9, ring: 1, yellow: 1 });
   });
 
   it("is well-formed and under the cap of 1,500 elements, however full", () => {
@@ -224,7 +290,7 @@ describe("Birthday: the figure", () => {
       for (const n of [2, 23, 80]) {
         const game = play(1, n, days);
         for (const state of [{ ...game.state, room: [] }, game.state]) {
-          const markup = `<div>${roomFigure(state)}${tally(state)}</div>`;
+          const markup = `<div>${calendar(state)}${circleOfPeople(state)}${tally(state)}</div>`;
           assertWellFormed(markup);
           assert.ok(countElements(markup) < 1500);
           assert.doesNotMatch(markup, /NaN|undefined|>-0</);
@@ -233,13 +299,18 @@ describe("Birthday: the figure", () => {
     }
   });
 
-  it("stays inside its box", () => {
+  it("stays inside its box, with room for the outline of a match", () => {
     for (const days of RULES) {
-      const [calendar] = split(stateOf([], { days }));
-      const [width, height] = attributes(calendar, "viewBox")[0].split(" ").slice(2).map(Number);
-      const [, cells] = calendar.match(/class="cell" d="([^"]+)"/);
-      for (const [, x, y, w, h] of cells.matchAll(/M([\d.]+) ([\d.]+)h([\d.]+)v([\d.]+)/g)) {
-        assert.ok(Number(x) + Number(w) < width && Number(y) + Number(h) < height);
+      const svg = calendar(stateOf([], { days }));
+      const [width, height] = attributes(svg, "viewBox")[0].split(" ").slice(2).map(Number);
+      const [, cells] = svg.match(/class="gap" d="([^"]+)"/);
+      const each = /M([\d.]+) ([\d.]+)h([\d.]+)q([\d.]+)[^v]+v([\d.]+)/g;
+      const found = [...cells.matchAll(each)].map((match) => match.slice(1).map(Number));
+      assert.equal(found.length, days);
+      for (const [x, y, across, r, down] of found) {
+        assert.ok(x - r >= 1.25 && y >= 1.25, `${days} days: ${x - r}, ${y}`);
+        assert.ok(x + across + r <= width - 1.25, `${days} days: ${x + across + r}`);
+        assert.ok(y + down + 2 * r <= height - 1.25, `${days} days: ${y + down + 2 * r}`);
       }
     }
   });
@@ -254,13 +325,12 @@ describe("Birthday: the figure", () => {
 describe("Birthday: the words", () => {
   const status = (room, changes) => words.status(stateOf(room, changes));
 
-  it("say who came in and whether anybody matches", () => {
-    assert.equal(status([]), "The room is empty. Add a person, or fill it.");
-    assert.equal(status([72]), "Person 1 was born on 14 March. One person makes no pair.");
-    assert.equal(status([0, 72]), "Person 2 was born on 14 March. No match in 1 pair.");
-    assert.equal(status([0, 1, 72]), "Person 3 was born on 14 March. No match in 3 pairs.");
-    assert.equal(status([9, 72, 72]), "People 2 and 3 were both born on 14 March: a match in 3 pairs.");
-    assert.equal(status([72, 72, 364]), "Person 3 was born on 31 December. Matches so far: 1.");
+  it("say who came in, and whether they bring a match", () => {
+    assert.equal(status([]), "An empty room. Let people in.");
+    assert.equal(status([72]), "Person 1 was born on 14 March.");
+    assert.equal(status([0, 72]), "Person 2 was born on 14 March.");
+    assert.equal(status([9, 72, 72]), "A match! People 2 and 3 were both born on 14 March.");
+    assert.equal(status([72, 72, 364]), "Person 3 was born on 31 December.");
   });
 
   it("say how a full room ended", () => {
@@ -273,26 +343,24 @@ describe("Birthday: the words", () => {
 
   it("name the days of the other rules", () => {
     const born = (day, days) => status([day], { days }).match(/born on ([^.]+)/)[1];
-    assert.deepEqual([0, 1, 2, 3, 10, 20, 21, 29].map((day) => born(day, 30)), [
-      "the 1st", "the 2nd", "the 3rd", "the 4th", "the 11th", "the 21st", "the 22nd", "the 30th",
-    ]);
+    assert.deepEqual([0, 29].map((day) => born(day, 30)), ["day 1", "day 30"]);
     assert.deepEqual([0, 6].map((day) => born(day, 7)), ["a Monday", "a Sunday"]);
   });
 
   it("count the rooms", () => {
     const readout = (changes) => words.tally(stateOf([], changes));
-    assert.equal(readout({}), "No full rooms yet.");
-    assert.equal(readout({ rooms: 1003, matched: 512 }), "Of 1,003 rooms of 23 people, 512 had a shared birthday.");
-    assert.equal(readout({ rooms: 1, matched: 0, n: 4, days: 7 }), "Of 1 room of 4 people, 0 had a shared weekday.");
-    assert.equal(words.roomsToGo(1), "Fill one more room, then let the page fill 1,000.");
+    assert.equal(readout({ rooms: 1003, matched: 512 }), "1,003 rooms filled, 512 with a match.");
+    assert.equal(readout({ rooms: 1, matched: 0 }), "1 room filled, 0 with a match.");
+    assert.equal(words.roomsToGo(2), "2 more rooms, then the page can fill 1,000.");
+    assert.equal(words.roomsToGo(1), "One more room, then the page can fill 1,000.");
   });
 
   it("give the result for the room on show, and say that it is rounded", () => {
     const result = (n, days = 365) => words.result({ n, days });
-    assert.equal(result(23), "23 people make 253 pairs, and the chance of a match is 50.7% when rounded, a little better than even.");
-    assert.match(result(22), /47\.6% when rounded, a little worse than even\.$/);
-    assert.match(result(2), /^2 people make 1 pair, and .* 0\.3% when rounded, worse than even\.$/);
-    assert.match(result(80), /more than 99\.9%, all but certain\.$/);
-    assert.match(result(8, 7), /28 pairs, and a match is certain\.$/);
+    assert.equal(result(23), "23 people make 253 pairs. The chance of a match is about 50.7%.");
+    assert.match(result(22), /about 47\.6%\.$/);
+    assert.match(result(2), /^2 people make 1 pair\. .* about 0\.3%\.$/);
+    assert.match(result(80), /more than 99\.9%\.$/);
+    assert.match(result(8, 7), /28 pairs\. A match is certain\.$/);
   });
 });

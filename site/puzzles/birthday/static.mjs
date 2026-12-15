@@ -3,11 +3,12 @@
 import { createGame, EVEN_ROOMS } from "./game.js";
 import { exact, rounded } from "./sim.js";
 import { words } from "./strings.en.js";
-import { roomFigure, tally } from "./view.js";
+import { calendar, circleOfPeople, tally } from "./view.js";
 
 const figure = (state) => ({
   status: words.status(state),
-  room: roomFigure(state),
+  calendar: calendar(state),
+  people: circleOfPeople(state),
   tally: tally(state),
 });
 

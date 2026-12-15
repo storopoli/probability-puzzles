@@ -12,93 +12,99 @@ const MARKS = [1 / 4, 1 / 2, 3 / 4];
 const AXIS =
   '<ul class="axis" aria-hidden="true"><li class="quarter">1 in 4</li><li class="half">1 in 2</li><li class="three-quarters">3 in 4</li></ul>';
 
+const MONTHS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
 const upTo = (n) => [...Array(n).keys()];
+const round = (x) => Number(x.toFixed(1));
 
 /** A year has a row for each month; fewer days are one page, a row a week. */
 function layout(days) {
   if (days < 365) {
     const places = upTo(days).map((day) => [day % 7, Math.floor(day / 7)]);
-    return { places, left: 1, width: 51, height: 38 };
+    return { places, left: -1, width: 51.7, height: 42, gap: 5, radius: 9 };
   }
-  const places = upTo(days).map((day) => {
-    const date = new Date(Date.UTC(2018, 0, day + 1));
-    return [date.getUTCDate() - 1, date.getUTCMonth()];
-  });
-  return { places, left: 27, width: 10.7, height: 16 };
+  const places = MONTHS.flatMap((length, row) => upTo(length).map((day) => [day, row]));
+  return { places, left: 31, width: 10.6, height: 16, gap: 1.8, radius: 2.5 };
 }
 
-function calendar({ room, n, days }, matches) {
-  const { places, left, width, height } = layout(days);
-  const shared = matches.map(([person]) => room[person]);
+/** The days, with a blue piece on each one held and a yellow one on a match. */
+export function calendar({ room, n, days }) {
+  const { places, ...size } = layout(days);
+  const { height, gap } = size;
+  size.top = 1.5 - gap / 2; // room for the outline of a match
+  const shared = findMatches(room).map(([person]) => room[person]);
+  const isNews = room.length === n || shared.includes(room.at(-1));
   const at = (chosen) => chosen.map((day) => places[day]);
-  const size = { left, top: 1, width, height };
   const cells = cellGrid({
     ...size,
     layers: {
-      blue: at(room),
-      cell: places,
-      // Whoever just came in, until the room is full.
-      "frame blue": at(room.length < n ? room.slice(-1) : []),
-      "frame yellow": at(shared),
+      gap: places,
+      blue: at(room.slice(0, -1)),
+      "blue new": at(room.slice(-1)),
+      [`frame yellow${isNews ? " pop" : ""}`]: at(shared),
     },
   });
 
   const months = () =>
-    upTo(12)
-      .map((row) => `<text class="ink" y="${row * height + 14}">${words.month(row * 31)}</text>`)
-      .join("");
+    MONTHS.map((_, row) => `<text y="${row * height + 13.5}">${words.month(row * 31)}</text>`).join("");
+  const toneOf = (day) => (shared.includes(day) ? "yellow" : room.includes(day) ? "blue" : "gap");
   const numbers = () =>
     cellLabels({
       ...size,
-      labels: places.map((place, day) => ({
-        place,
-        text: words.cell(day, days),
-        tone: shared.includes(day) ? "yellow" : room.includes(day) ? "blue" : "gap",
-      })),
+      labels: places.map((place, day) => ({ place, text: words.cell(day, days), tone: toneOf(day) })),
     });
   const rows = places.at(-1)[1] + 1;
-  return `<svg class="calendar" viewBox="0 0 360 ${rows * height + 2}" aria-hidden="true">${cells}${days < 365 ? numbers() : months()}</svg>`;
+  return `<svg class="calendar" viewBox="0 0 360 ${round(rows * height - gap + 3)}" aria-hidden="true">${cells}${days < 365 ? numbers() : months()}</svg>`;
 }
 
-function circle({ room, n }, matches) {
+function circle({ room, n }) {
   const spot = (person) => {
     const angle = (2 * Math.PI * person) / n;
-    return [120 + 110 * Math.sin(angle), 120 - 110 * Math.cos(angle)].map((x) => x.toFixed(1)).join(" ");
+    return [120 + 108 * Math.sin(angle), 120 - 108 * Math.cos(angle)].map(round).join(" ");
   };
-  const path = (name, width, d) => `<path class="${name}" stroke-width="${width.toFixed(2)}" d="${d.join("")}"/>`;
+  const path = (name, width, d) =>
+    d.length ? `<path class="${name}" stroke-width="${round(width)}" d="${d.join("")}"/>` : "";
   const lines = (name, width, pairs) =>
     path(name, width, pairs.map(([a, b]) => `M${spot(a)}L${spot(b)}`));
   const dots = (name, width, people) => path(name, width, people.map((person) => `M${spot(person)}h.01`));
 
   const people = upTo(room.length);
   const pairs = pairsOf(room.length);
-  const size = Math.min(16, 520 / n);
+  const matches = findMatches(room);
+  const size = Math.min(22, 520 / n);
+  const thin = Math.min(1.2, 36 / n);
+  const thick = Math.max(3.6, size / 3);
   return [
     '<svg class="field" viewBox="0 0 240 240" stroke-linecap="round" aria-hidden="true">',
-    lines("slot", Math.min(1.2, 14 / n), pairs),
-    // The pairs that whoever just came in has brought, until the room is full.
-    lines("ring", Math.min(1.2, 36 / n), room.length < n ? pairs.slice(pairCount(room.length - 1)) : []),
-    lines("ring", 6, matches),
-    lines("yellow", 3, matches),
-    dots("slot", size / 3, upTo(n).slice(room.length)),
+    lines("pair", thin, pairs),
+    // The pairs the last person brought, until the room is full.
+    lines("slot", thin, room.length < n ? pairs.slice(pairCount(room.length - 1)) : []),
+    lines("ring", thick, matches),
+    lines("yellow", 0.55 * thick, matches),
+    dots("slot", size / 4, upTo(n).slice(room.length)),
     dots("ring", size, people),
-    dots("blue", 0.7 * size, people),
-    dots("yellow", 0.7 * size, matches.flat()),
+    dots("blue", 0.8 * size, people),
+    dots("yellow", 0.8 * size, matches.flat()),
     "</svg>",
   ].join("");
 }
 
-/** The room as it stands, and how many people and pairs are in it. */
-export function roomFigure(state) {
-  const matches = findMatches(state.room);
+/**
+ * The people and their pairs. There is nothing to see before the first pair;
+ * once the room can change its size, the circle stays and shows its places.
+ */
+export function circleOfPeople(state) {
   const people = state.room.length;
+  if (people < 2 && !state.canResize) return "";
   const pairs = pairCount(people);
-  return `${calendar(state, matches)}${circle(state, matches)}<div class="counts"><p><b>${people}</b> ${words.people(people)}</p><p><b>${formatNumber(pairs)}</b> ${words.pairs(pairs)}</p></div>`;
+  const count = (n, noun) => `<p><b>${formatNumber(n)}</b> ${noun}</p>`;
+  return `${circle(state)}<div class="counts">${count(people, words.people(people))}${count(pairs, words.pairs(pairs))}</div>`;
 }
 
-/** The readout and a dot for every room, filled when two people matched. */
+/** A dot for every room filled, yellow when two people matched. */
 export function tally(state) {
   const { rooms, matched } = state;
+  if (!rooms) return "";
   const field = dotField({ hits: matched, trials: rooms, tone: "yellow", marks: MARKS });
   return `<p>${words.tally(state)}</p>${field}${isTally(rooms) ? "" : AXIS}`;
 }

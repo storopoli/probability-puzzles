@@ -4,7 +4,7 @@ import { openPage, setText, wirePlayer } from "../../lib/page.js";
 import { createGame, HAND_ROOMS } from "./game.js";
 import { exact, rounded } from "./sim.js";
 import { words } from "./strings.en.js";
-import { roomFigure, tally } from "./view.js";
+import { calendar, circleOfPeople, tally } from "./view.js";
 
 export function start(document, window) {
   const page = openPage(document, window);
@@ -12,14 +12,11 @@ export function start(document, window) {
   const game = createGame(page.seed, page.values.n, Number(page.values.days));
   const { state } = game;
 
-  // Two players share the figure, so a button of one pauses the other.
-  const pauseFrom = (id, pause) => {
-    for (const button of $(id).querySelectorAll("button")) button.addEventListener("click", pause);
-  };
-  pauseFrom("actions", () => many.pause());
-  pauseFrom("player", () => one.pause());
+  // Two players share the figure: the buttons of one first pause the other.
+  $("actions").addEventListener("click", () => many.pause(), true);
+  $("player").addEventListener("click", () => one.pause(), true);
 
-  // One room, a person at a time. Its speed and reset are those of #player.
+  // One room, a person at a time. Its reset is the one in #player.
   const one = wirePlayer(window, {
     root: $("stage"),
     label: words.offer,
@@ -44,19 +41,27 @@ export function start(document, window) {
   });
 
   function render() {
+    const isFilling = one.isPlaying();
     const isFillingMany = many.isPlaying();
-    const live = one.isPlaying() || isFillingMany ? "off" : "polite";
+    const live = isFilling || isFillingMany ? "off" : "polite";
     for (const id of ["status", "tally"]) $(id).setAttribute("aria-live", live);
     setText($("status"), isFillingMany ? words.playing : words.status(state));
-    if (!isFillingMany) setText($("room"), roomFigure(state), "innerHTML");
+    if (!isFillingMany) {
+      setText($("calendar"), calendar(state), "innerHTML");
+      setText($("people"), circleOfPeople(state), "innerHTML");
+    }
+    // Skip takes the place of Add a person, and hands the keyboard back.
+    if (!isFilling && document.activeElement === $("skip")) $("fill").focus();
+    $("skip").hidden = !isFilling;
+    $("add").hidden = isFilling;
+    $("resize").hidden = !state.canResize;
     setText($("size"), String(state.n));
     setText($("tally"), tally(state), "innerHTML");
     setText($("to-go"), words.roomsToGo(HAND_ROOMS - state.rooms));
-    $("to-go").hidden = state.unlocked;
+    $("to-go").hidden = state.unlocked || !state.rooms;
     $("player").hidden = !state.unlocked;
 
     const { seed, n, days, rooms, matched } = state;
-    const isChanged = days !== 365;
     for (const rule of document.querySelectorAll("[data-days]")) {
       rule.hidden = Number(rule.dataset.days) !== days;
       setText(rule.lastElementChild, words.result(state));
@@ -66,7 +71,7 @@ export function start(document, window) {
       values: { n, days },
       guess: game.currentGuess(),
       isRevealed: state.revealed,
-      isChanged,
+      isChanged: days !== 365,
       run: rooms ? { num: matched, den: rooms } : null,
       exact: rounded(exact(n, days)),
     });

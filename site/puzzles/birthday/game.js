@@ -11,6 +11,8 @@ export const EVEN_ROOMS = { 365: 23, 30: 7, 7: 4 };
 export function createGame(seed, n = 23, days = 365) {
   const guesses = {}; // a guess belongs to the room it was made for
   const state = { seed, n, days, unlocked: false, revealed: false };
+  // The room is 23 people until one is full. A link may begin with another.
+  state.canResize = n !== 23 || days !== 365;
   let rng;
 
   /** Start the run over, with another seed, room size or number of days. */
@@ -35,6 +37,7 @@ export function createGame(seed, n = 23, days = 365) {
     state.isAutomatic = false;
     if (!isFull()) return;
     state.rooms += 1;
+    state.canResize = true;
     if (new Set(state.room).size < state.n) state.matched += 1;
     if (state.rooms >= HAND_ROOMS) state.unlocked = true;
   }
@@ -66,7 +69,7 @@ export function createGame(seed, n = 23, days = 365) {
     },
     currentGuess: () => guesses[room()],
     reveal() {
-      state.revealed = state.unlocked = true;
+      state.revealed = state.unlocked = state.canResize = true;
     },
   };
 }
