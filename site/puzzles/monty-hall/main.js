@@ -18,7 +18,7 @@ export function start(document, window) {
 
   const player = wirePlayer(window, {
     root: $("stage"),
-    label: words.offer,
+    label: () => words.offer,
     rate: 250,
     step: game.playNext,
     isDone: () => !game.canPlayNext(),

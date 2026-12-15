@@ -69,11 +69,12 @@ export function openPage(document, window) {
      * @param {object} state
      * @param {number} state.seed
      * @param {Record<string, string | number>} state.values the parameters
-     * @param {string} [state.guess] the option picked, such as "2-3"
+     * @param {string} [state.guess] the option picked: "2-3", or "140" for a count
      * @param {boolean} state.isRevealed whether the answer is open
      * @param {boolean} state.isChanged whether the rules are the changed ones
-     * @param {{ num: number, den: number } | null} state.run what happened
-     * @param {{ num: number, den: number }} state.exact the exact answer
+     * @param {{ num: number, den?: number, unit?: string } | null} state.run
+     *   what happened: a fraction, or a count with its unit
+     * @param {{ num: number, den?: number, unit?: string }} state.exact the exact answer
      */
     show({ seed, values, guess, isRevealed, isChanged, run, exact }) {
       const address = writeAddress(seed, values);
@@ -122,7 +123,7 @@ export function openPage(document, window) {
  * reader prefers reduced motion.
  *
  * @param {object} options those of createPlayer(), and:
- * @param {string} options.label the Play button before a run starts
+ * @param {() => string} options.label the Play button before a run starts
  * @param {() => boolean} options.isWaiting whether a run was paused midway
  */
 export function wirePlayer(window, { root, label, isWaiting, ...run }) {
@@ -134,7 +135,7 @@ export function wirePlayer(window, { root, label, isWaiting, ...run }) {
     requestFrame: (tick) => window.requestAnimationFrame(tick),
     cancelFrame: (frame) => window.cancelAnimationFrame(frame),
     onChange() {
-      const idle = isWaiting() ? strings.resume : label;
+      const idle = isWaiting() ? strings.resume : label();
       setText(control("play"), player.isPlaying() ? strings.pause : idle);
     },
   });

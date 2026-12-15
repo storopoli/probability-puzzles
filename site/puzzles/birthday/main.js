@@ -20,7 +20,7 @@ export function start(document, window) {
   // One room, a person at a time. Its reset is the one in #player.
   const one = wirePlayer(window, {
     root: $("stage"),
-    label: words.offer,
+    label: () => words.offer,
     rate: 5,
     step: game.addPerson,
     isDone: game.isFull,
@@ -31,7 +31,7 @@ export function start(document, window) {
   });
   const many = wirePlayer(window, {
     root: $("player"),
-    label: words.offerMany,
+    label: () => words.offerMany,
     rate: 250,
     step: game.fillNext,
     isDone: () => state.queued === 0,

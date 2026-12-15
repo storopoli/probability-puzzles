@@ -85,8 +85,9 @@ export function renderReference(ref) {
   return `<li>${escapeHtml(ref.authors)} (${ref.year}). ${link}${comment}. <i>${escapeHtml(ref.source)}</i>${locator}.</li>`;
 }
 
-const optionValue = ({ num, den }) => `${num}-${den}`;
-const optionLabel = ({ num, den }) => `${num} in ${den}`;
+// A guess is a fraction, or a count when it has no denominator.
+const optionValue = ({ num, den }) => (den ? `${num}-${den}` : `${num}`);
+const optionLabel = ({ num, den }) => (den ? `${num} in ${den}` : formatNumber(num));
 
 const round = (x) => Number(x.toFixed(1));
 
