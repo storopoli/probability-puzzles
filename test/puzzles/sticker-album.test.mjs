@@ -372,7 +372,7 @@ describe("Sticker album: the words", () => {
       words.tally({ albums: [1089], half: 96, tail: 389 }),
       "Half the album took 96 packets. The last 10 slots took 389, the yellow stretch.",
     );
-    assert.match(words.tally({ albums: [900, 696, 2031] }), /^3 albums .* took 696 packets, the unluckiest 2,031 packets\.$/);
+    assert.match(words.tally({ albums: [900, 696, 2031] }), /^3 albums .* took 696, the unluckiest 2,031\.$/);
   });
 
   it("call the answer an average wherever it is given", () => {

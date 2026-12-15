@@ -997,6 +997,11 @@ legend,
   overflow: visible;
 }
 
+/* The white edge of a sticker needs an edge of its own on a pale wall. */
+#sticker .cloth {
+  stroke: var(--rim);
+}
+
 .shirt {
   fill: var(--white);
 }
@@ -1030,7 +1035,7 @@ legend,
   text-align: center;
 }
 
-.counts p {
+.counts:has(+ .curve) p {
   margin: 0;
 }
 
@@ -1064,7 +1069,7 @@ legend,
 }
 
 /* Three lines from the start, so that a longer number moves nothing. */
-#tally:not(:empty) {
+[data-entry*="sticker-album"] #tally:not(:empty) {
   min-height: 3lh;
   margin-top: 0.75rem;
   font-weight: 700;
@@ -1073,8 +1078,9 @@ legend,
 
 .hole {
   fill: none;
-  stroke: var(--fog);
-  stroke-dasharray: 3 2.5;
+  stroke: var(--white);
+  stroke-width: 2;
+  stroke-dasharray: 4 2.5;
 }
 
 /* Room for the longest sentence, so the doors and the bulbs stay put between
@@ -1294,7 +1300,7 @@ h2[tabindex] {
     font-size: 1rem;
   }
 
-  #tally:not(:empty) {
+  [data-entry*="sticker-album"] #tally:not(:empty) {
     min-height: 4lh;
   }
 }

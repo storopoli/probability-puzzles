@@ -6,9 +6,9 @@
 
 $$p = \frac{n - k}{n}$$
 
-<p>Let $w$ be the average number of stickers she buys until a new one turns up. She always buys one. With probability $1 - p$ it is a duplicate, and she is back where she was:</p>
+<p>Let $w$ be the average number of stickers she buys until a new one turns up. She always buys one. With probability $1 - p$ it is a duplicate, and she is back where she was. That gives an equation for $w$, and its solution:</p>
 
-$$w = 1 + (1 - p)\,w, \quad \text{so} \quad w = \frac{1}{p} = \frac{n}{n - k}$$
+$$\begin{aligned} w &= 1 + (1 - p)\,w \\ w &= \frac{1}{p} = \frac{n}{n - k} \end{aligned}$$
 
 <p>The first sticker is always new, and the album is full after the waits for $k = 0, 1, \dots, n - 1$. Averages add up, so the whole album takes</p>
 

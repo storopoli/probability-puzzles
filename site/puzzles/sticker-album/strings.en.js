@@ -38,7 +38,7 @@ export const words = {
     if (albums.length === 1) {
       return `Half the album took ${packets(half)}. The last 10 slots took ${formatNumber(tail)}, the yellow stretch.`;
     }
-    const [least, most] = [Math.min(...albums), Math.max(...albums)].map(packets);
+    const [least, most] = [Math.min(...albums), Math.max(...albums)].map(formatNumber);
     return `${count(albums.length, "album")} filled, piled up by the packets they took. The luckiest took ${least}, the unluckiest ${most}.`;
   },
   inAlbums: (n) => `in ${count(n, "album")}`,
