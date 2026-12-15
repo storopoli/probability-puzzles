@@ -9,6 +9,7 @@
     "authors": "Mosteller, F.",
     "year": 1962,
     "title": "Understanding the birthday problem",
+    "comment": "an explanation of the puzzle written for mathematics teachers",
     "source": "The Mathematics Teacher",
     "locator": "55(5), 322–325",
     "doi": "10.5951/MT.55.5.0322"
@@ -18,6 +19,7 @@
     "authors": "Diaconis, P., & Mosteller, F.",
     "year": 1989,
     "title": "Methods for Studying Coincidences",
+    "comment": "a rule for any number of days, about 1.2 times its square root, and what changes for near matches and for three people",
     "source": "Journal of the American Statistical Association",
     "locator": "84(408), 853–861",
     "doi": "10.1080/01621459.1989.10478847"
