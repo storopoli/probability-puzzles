@@ -4,6 +4,11 @@
   display: none;
 }
 
+/* What a played game would have opened is open from the start. */
+#more[hidden] {
+  display: block !important;
+}
+
 /* An answer for each number of days, where the live page shows one at a time. */
 [data-days] {
   margin-top: 1rem;

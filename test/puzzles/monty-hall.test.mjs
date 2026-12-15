@@ -311,19 +311,34 @@ describe("Monty Hall: the figure", () => {
     ]);
   });
 
-  it("colours only a car that was won, or one shown by accident", () => {
-    const tones = (state) => show(state).map((svg) => svg.match(/<g class="(\w+)/)[1]);
-    assert.deepEqual(tones(null), ["gap", "gap", "gap"]);
-    assert.deepEqual(tones(round), ["gap", "gap", "gap"]);
-    assert.deepEqual(tones(finishRound(round, "switch")), ["gap", "blue", "gap"]);
-    assert.deepEqual(tones(finishRound(round, "stay")), ["gap", "gap", "gap"]);
-    assert.deepEqual(tones(finishRound({ ...round, pick: 1, closed: 0 }, "stay")), ["gap", "yellow", "gap"]);
-    assert.deepEqual(tones({ ...round, closed: 2, opened: [1], outcome: "void" }), ["gap", "fog", "gap"]);
+  it("says what state each door is in, for the stylesheet to colour", () => {
+    const states = (state) => show(state).map((svg) => svg.match(/<g class="([^"]+)"/)[1]);
+    assert.deepEqual(states(null), ["closed", "closed", "closed"]);
+    assert.deepEqual(states(round), ["picked yours", "closed", "goat"]);
+    assert.deepEqual(states(finishRound(round, "stay")), ["goat yours", "car", "goat"]);
+  });
+
+  it("floods only a car that was won, or one shown by accident", () => {
+    const states = (state) => show(state).map((svg) => svg.match(/<g class="([^"]+)"/)[1]);
+    assert.deepEqual(states(finishRound(round, "switch")), ["goat", "car blue yours", "goat"]);
+    assert.deepEqual(states(finishRound({ ...round, pick: 1, closed: 0 }, "stay")), ["goat", "car yellow yours", "goat"]);
+    assert.deepEqual(states({ ...round, closed: 2, opened: [1], outcome: "void" }), ["goat yours", "car fog", "goat"]);
   });
 
   it("uses only symbols that page.html defines", () => {
     const used = [null, round, finishRound(round, "switch")].flatMap(show).join("");
     for (const [, id] of used.matchAll(/href="#([^"]+)"/g)) assert.ok(symbols.includes(id), id);
+  });
+
+  it("shows a row of dots only for what has been played", () => {
+    const empty = { won: 0, played: 0 };
+    const rows = (state) => tallies(state).match(/<p>[^<]+/g)?.map((row) => row.slice(3)) ?? [];
+    assert.deepEqual(rows({ rounds: 0, voided: 0, stay: empty, switch: empty }), []);
+    assert.deepEqual(rows({ rounds: 1, voided: 0, stay: empty, switch: { won: 1, played: 1 } }), ["Switched once, won 1."]);
+    assert.deepEqual(rows({ rounds: 2, voided: 1, stay: { won: 0, played: 1 }, switch: empty }), [
+      "Stayed once, won 0.",
+      "The host showed the car once.",
+    ]);
   });
 
   it("draws one dot per round under the cap of 1,500 elements", () => {
@@ -351,10 +366,8 @@ describe("Monty Hall: the words", () => {
       "The host opens door 2: the car. This round is void. Pick a door to play again.",
     );
     assert.match(words.prompt({ ...round, isAutomatic: true }), /^Here is the last round played/);
-    assert.equal(words.voided(0), "The host has not shown the car.");
     assert.equal(words.voided(1), "The host showed the car once.");
     assert.equal(words.tally("Switched", { won: 667, played: 1000 }), "Switched 1,000 times, won 667.");
     assert.equal(words.tally("Stayed", { won: 0, played: 1 }), "Stayed once, won 0.");
-    assert.equal(words.tally("Stayed", { won: 0, played: 0 }), "Stayed: no rounds yet.");
   });
 });

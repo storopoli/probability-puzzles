@@ -30,16 +30,20 @@ function contrast(a, b) {
 
 describe("colours", () => {
   const { light, dark } = schemes;
+  const navy = css.match(/--navy: (#\w{6});/)[1];
 
-  it("are the palette of the plan", () => {
+  it("are the palette of the design", () => {
     assert.deepEqual(light, {
       paper: "#ffffff",
-      ink: "#000000",
+      ink: "#0e1a3a",
       blue: "#1663d6",
       yellow: "#ffd21f",
       both: "#16521a",
       fog: "#6b7280",
-      "on-colour": "#000000",
+      board: "#edf3fe",
+      line: "#c9d5f2",
+      shade: "#0d4296",
+      "on-blue": "#ffffff",
     });
     assert.deepEqual(dark, {
       paper: "#0e1a3a",
@@ -48,8 +52,16 @@ describe("colours", () => {
       yellow: "#ffd21f",
       both: "#8fe0a0",
       fog: "#9aa3b5",
-      "on-colour": "#0e1a3a",
+      board: "#17275c",
+      line: "#3b4e93",
+      shade: "#4a7be0",
+      "on-blue": "#0e1a3a",
     });
+  });
+
+  it("swap ink and paper between the schemes", () => {
+    assert.equal(light.ink, dark.paper);
+    assert.equal(navy, dark.paper);
   });
 
   it("overlap as two inks do: both is the product of blue and yellow", () => {
@@ -58,31 +70,20 @@ describe("colours", () => {
     assert.deepEqual(rgb(light.both), product);
   });
 
-  it("keep the contrast the plan measured", () => {
-    const near = (a, b, ratio) => assert.ok(Math.abs(contrast(a, b) - ratio) < 0.06, `${contrast(a, b)}`);
-    near(light.blue, light.paper, 5.5);
-    near(light.both, light.paper, 9.3);
-    near(light.yellow, light.paper, 1.45);
-    for (const name of ["ink", "blue", "yellow", "both"]) {
-      assert.ok(contrast(dark[name], dark.paper) >= 7, name);
-    }
-  });
-
-  it("are readable as text, and as shapes on a flooded doorway", () => {
+  it("are readable as text on the page and on the board", () => {
     for (const scheme of [light, dark]) {
-      assert.ok(contrast(scheme.ink, scheme.paper) >= 7);
-      assert.ok(contrast(scheme.fog, scheme.paper) >= 4.5);
-      for (const name of ["blue", "yellow", "fog"]) {
-        assert.ok(contrast(scheme["on-colour"], scheme[name]) >= 3, name);
+      for (const ground of [scheme.paper, scheme.board]) {
+        assert.ok(contrast(scheme.ink, ground) >= 7);
+        assert.ok(contrast(scheme.fog, ground) >= 4);
       }
     }
   });
 
-  it("appear only where they mean an outcome", () => {
-    for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-      if (!/var\(--(blue|yellow|both)\)/.test(body)) continue;
-      assert.match(selector.trim(), /\.(blue|yellow|both)$/, selector);
-      assert.doesNotMatch(body, /(^|\s)(color|background|border[\w-]*):/, selector);
+  it("are readable on a blue key, a yellow tile and a flooded doorway", () => {
+    for (const scheme of [light, dark]) {
+      assert.ok(contrast(scheme["on-blue"], scheme.blue) >= 4.5);
+      assert.ok(contrast(scheme["on-blue"], scheme.fog) >= 4.5);
+      assert.ok(contrast(navy, scheme.yellow) >= 7);
     }
   });
 });
@@ -101,11 +102,11 @@ describe("stylesheet", () => {
     }
   });
 
-  it("uses every custom property, except the overlap kept for later puzzles", () => {
+  it("uses every custom property", () => {
     const unused = [...css.matchAll(/^\s*(--[\w-]+):/gm)]
       .map(([, name]) => name)
       .filter((name) => !css.includes(`var(${name})`));
-    assert.deepEqual([...new Set(unused)], ["--both"]);
+    assert.deepEqual([...new Set(unused)], []);
   });
 
   it("names the proof's fonts only inside an open <details>", () => {

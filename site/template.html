@@ -5,14 +5,15 @@
 </head>
 <body>
 {{art}}
-<header><a class="home" href="../">{{t.siteName}}</a></header>
+<header><a class="home" href="../">{{mark}}{{t.siteName}}</a></header>
 <main>
-<h1 class="question">{{question}}</h1>
+<h1 class="title">{{title}}</h1>
+<p class="question">{{question}}</p>
 
 <div class="live" id="guess">
   <fieldset>
     <legend>{{guess.prompt}}</legend>
-    <div class="options">{{guess.options}}<a class="skip" href="#stage">{{t.skipGuess}}</a></div>
+    <div class="options">{{guess.options}}</div>
   </fieldset>
 </div>
 
@@ -25,7 +26,7 @@
 </section>
 </noscript>
 
-<p class="live note"><button type="button" id="show-answer">{{t.showAnswer}}</button></p>
+<p class="live note"><button type="button" class="quiet" id="show-answer">{{t.showAnswer}}</button></p>
 <section class="live" id="answer" hidden>
   <h2 id="answer-heading" tabindex="-1">{{t.answer}}</h2>
   <dl class="fractions" id="fractions">
@@ -44,6 +45,7 @@
 </details>
 </noscript>
 
+<div id="more" hidden>
 <section>
   <h2>{{t.changeRules}}</h2>
   {{rules}}
@@ -68,14 +70,15 @@
 {{references}}
   </ul>
 </details>
+</div>
 </main>
 <footer>
 {{neighbours}}
 <div class="live">
-  <p>{{t.seed}} <span id="seed"></span></p>
   <div class="controls">
-    <button type="button" id="copy-link">{{t.copyLink}}</button>
-    <button type="button" id="new-seed">{{t.newSeed}}</button>
+    <span>{{t.seed}} <span id="seed"></span></span>
+    <button type="button" class="quiet" id="copy-link">{{t.copyLink}}</button>
+    <button type="button" class="quiet" id="new-seed">{{t.newSeed}}</button>
   </div>
   <p id="copy-status" role="status"></p>
 </div>

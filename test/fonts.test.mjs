@@ -60,7 +60,7 @@ describe("fonts", () => {
   });
 
   it("have the axes the stylesheet uses", () => {
-    assert.deepEqual(readAxes(readTables(load("archivo.woff2"))), { wght: [100, 900], wdth: [62, 125] });
+    assert.deepEqual(readAxes(readTables(load("rubik.woff2"))), { wght: [300, 900] });
     for (const name of ["stix-two-text.woff2", "stix-two-text-italic.woff2"]) {
       assert.deepEqual(readAxes(readTables(load(name))), { wght: [400, 700] });
     }
@@ -72,7 +72,7 @@ describe("fonts", () => {
 
   it("come with their licence", () => {
     const licence = load("OFL.txt").toString();
-    for (const text of ["Archivo Project Authors", "STIX Fonts Project Authors", "SIL OPEN FONT LICENSE Version 1.1"]) {
+    for (const text of ["Rubik Project Authors", "STIX Fonts Project Authors", "SIL OPEN FONT LICENSE Version 1.1"]) {
       assert.ok(licence.includes(text), text);
     }
   });
