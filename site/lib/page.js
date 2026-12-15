@@ -5,6 +5,7 @@ import { formatNumber, strings } from "../strings.en.js";
 import { fraction } from "./charts.js";
 import { createPlayer } from "./player.js";
 import { freshSeed } from "./rng.js";
+import { nearestFraction } from "./stats.js";
 import { readAddress, readGuess, writeAddress } from "./url.js";
 
 /** Write text or markup only when it changed, so it is announced once. */
@@ -101,6 +102,9 @@ export function openPage(document, window) {
         setText($(id), value ? fraction(value, formatNumber) : missing, "innerHTML");
       show("guess-fraction", guess && { num, den }, strings.noGuess);
       show("run-fraction", run, strings.noRun);
+      // A long run is hard to read as it stands, so it is also given roughly.
+      const near = run?.den > 10 && nearestFraction(run.num / run.den);
+      setText($("run-about"), near ? strings.about(near) : "");
       show("exact-fraction", exact);
     },
   };

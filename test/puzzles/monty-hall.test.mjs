@@ -212,7 +212,7 @@ describe("Monty Hall: the game", () => {
     assert.ok(voided > 60 && stay.won < stay.played && switched.won < switched.played);
   });
 
-  it("offers 1,000 more after ten rounds, and they bring the answer", () => {
+  it("offers 1,000 more after the first round, and they bring the answer", () => {
     const game = createGame(1, "knows");
     const { state } = game;
     for (let i = 0; i < HAND_ROUNDS; i += 1) {

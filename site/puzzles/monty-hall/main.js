@@ -1,7 +1,7 @@
 // Monty Hall on the page: passes taps to the game and draws its state.
 
 import { openPage, setEnabled, setText, wirePlayer } from "../../lib/page.js";
-import { createGame, HAND_ROUNDS } from "./game.js";
+import { createGame } from "./game.js";
 import { exact } from "./sim.js";
 import { words } from "./strings.en.js";
 import { doorSvg, tallies } from "./view.js";
@@ -41,8 +41,6 @@ export function start(document, window) {
 
     $("tallies").setAttribute("aria-live", isPlaying ? "off" : "polite");
     setText($("tallies"), tallies(state), "innerHTML");
-    setText($("to-go"), words.roundsToGo(HAND_ROUNDS - state.rounds));
-    $("to-go").hidden = state.unlocked || !state.rounds;
     $("player").hidden = !state.unlocked;
 
     const { won, played } = state.switch;

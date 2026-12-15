@@ -122,7 +122,7 @@ function renderHead({ title, description, up, entry }) {
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1a3a">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1f">
 <link rel="preload" href="${up}fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}styles.css">
 <noscript><link rel="stylesheet" href="${up}noscript.css"></noscript>

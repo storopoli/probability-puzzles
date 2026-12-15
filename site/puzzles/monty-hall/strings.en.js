@@ -27,11 +27,6 @@ export const words = {
     return `You ${move} door ${final + 1} and ${prize}. Pick a door to play again.`;
   },
 
-  roundsToGo: (n) =>
-    n === 1
-      ? "One more round, and the page can play 1,000 for you."
-      : `${n} more rounds, and the page can play 1,000 for you.`,
-
   /** The readout: one sentence above each row of dots. */
   tally: (name, { won, played }) => `${name} ${times(played)}, won ${formatNumber(won)}.`,
   voided: (n) => `The host showed the car ${times(n)}.`,
