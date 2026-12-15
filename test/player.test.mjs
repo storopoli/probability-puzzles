@@ -7,7 +7,7 @@ import { createPlayer } from "../site/lib/player.js";
 function setUp({ length = 1000, ...options } = {}) {
   let time = 0;
   let nextFrame = null;
-  const log = { steps: 0, draws: 0, replays: 0, changes: 0 };
+  const log = { steps: 0, draws: 0, replays: 0, changes: 0, ends: [] };
   const player = createPlayer({
     rate: 100,
     step: () => {
@@ -22,6 +22,9 @@ function setUp({ length = 1000, ...options } = {}) {
     },
     onChange: () => {
       log.changes += 1;
+    },
+    onEnd: () => {
+      log.ends.push(log.draws);
     },
     now: () => time,
     requestFrame: (tick) => {
@@ -142,6 +145,29 @@ describe("createPlayer", () => {
     none.player.play();
     none.player.skip();
     assert.equal(none.player.isPlaying(), false);
+  });
+
+  it("says once that a run has ended, after its last drawing, and not for a pause", () => {
+    const played = setUp({ length: 33 });
+    played.player.play();
+    played.wait(100);
+    played.player.pause();
+    assert.deepEqual(played.log.ends, []);
+    played.player.play();
+    played.wait(1000);
+    assert.deepEqual(played.log.ends, [played.log.draws]);
+
+    for (const isPlaying of [false, true]) {
+      const { player, log } = setUp();
+      if (isPlaying) player.play();
+      player.skip();
+      assert.deepEqual(log.ends, [log.draws]);
+      player.reset();
+      assert.equal(log.ends.length, 1);
+    }
+    const none = setUp({ length: 0, replay: () => {} });
+    none.player.skip();
+    assert.deepEqual(none.log.ends, [], "nothing was played");
   });
 
   it("resets to a paused start", () => {
