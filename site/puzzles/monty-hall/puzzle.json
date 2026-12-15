@@ -1,0 +1,18 @@
+{
+  "slug": "monty-hall",
+  "title": "Monty Hall",
+  "published": true,
+  "question": "Three doors, one car. You pick a door. The host, who knows where the car is, opens another and shows a goat. Switch or stay?",
+  "summary": "Three doors, one car. Does it help to switch?",
+  "guess": {
+    "prompt": "If you switch, how often do you win?",
+    "options": [
+      { "num": 1, "den": 3 },
+      { "num": 1, "den": 2 },
+      { "num": 2, "den": 3 }
+    ]
+  },
+  "params": {
+    "host": { "values": ["knows", "guesses"], "initial": "knows" }
+  }
+}

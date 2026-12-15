@@ -1,0 +1,85 @@
+<!-- art -->
+<svg hidden>
+  <symbol id="closed" viewBox="0 0 100 140">
+    <rect class="frame" x="4" y="4" width="92" height="132"/>
+    <circle class="ink" cx="84" cy="72" r="4"/>
+  </symbol>
+  <symbol id="picked" viewBox="0 0 100 140">
+    <rect class="frame ink" x="4" y="4" width="92" height="132"/>
+    <circle class="gap" cx="84" cy="72" r="4"/>
+  </symbol>
+  <symbol id="goat" viewBox="0 0 100 140">
+    <rect class="frame" x="4" y="4" width="92" height="132"/>
+    <path class="leaf" d="M4 4L20 20V120L4 136Z"/>
+    <g transform="translate(24 72) scale(.67)">
+      <path class="ink" d="M8 46C6 38 12 33 22 33L50 34C58 32 62 26 64 17C66 10 73 7 79 10L92 20C95 23 94 28 90 29L81 30C79 35 78 38 77 42L73 34C73 46 71 54 66 60L67 86H59L57 64C46 68 38 68 28 64L26 86H18L16 62C11 58 9 52 8 46Z"/>
+      <path class="line" d="M72 9C70 1 61 -3 53 2M10 44C5 42 3 37 5 31"/>
+      <circle class="gap" cx="79" cy="18" r="2.4"/>
+    </g>
+  </symbol>
+  <symbol id="car" viewBox="0 0 100 140">
+    <rect class="frame" x="4" y="4" width="92" height="132"/>
+    <path class="leaf" d="M4 4L20 20V120L4 136Z"/>
+    <g transform="translate(25 82) scale(.65)">
+      <path class="ink" d="M2 56V42C2 36 5 34 11 33L24 30L36 14C39 10 42 9 47 9H68C73 9 76 11 79 15L88 31C95 32 98 35 98 41V56Z"/>
+      <path class="gap" d="M33 30L42 18C43 16 45 16 47 16H53V30ZM59 16H67C70 16 71 17 73 19L79 30H59Z"/>
+      <circle class="ink" cx="24" cy="57" r="13"/>
+      <circle class="ink" cx="76" cy="57" r="13"/>
+      <circle class="gap" cx="24" cy="57" r="5.5"/>
+      <circle class="gap" cx="76" cy="57" r="5.5"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- emblem -->
+<svg class="emblem" viewBox="0 0 100 56" aria-hidden="true">
+  <rect class="frame yellow" x="4" y="4" width="26" height="48"/>
+  <rect class="frame blue" x="37" y="4" width="26" height="48"/>
+  <rect class="frame blue" x="70" y="4" width="26" height="48"/>
+</svg>
+
+<!-- stage -->
+<p class="status" id="status" role="status">Pick a door.</p>
+<figure aria-label="Three doors, and a dot for every round played">
+  <div class="doors" id="doors">{{first.doors}}</div>
+  <div class="controls">
+    <button type="button" id="stay" aria-disabled="true">Stay</button>
+    <button type="button" id="switch" aria-disabled="true">Switch</button>
+  </div>
+  <div class="tallies" id="tallies" aria-live="polite">{{first.tallies}}</div>
+</figure>
+<p class="note" id="to-go">Play 10 rounds, then 1,000 more can be played for you.</p>
+<div id="player" hidden>
+  <fieldset>
+    <legend>In the next 1,000 rounds</legend>
+    <div class="options">
+      <label class="choice"><input type="radio" name="strategy" value="switch" checked><span class="option">Always switch</span></label>
+      <label class="choice"><input type="radio" name="strategy" value="stay"><span class="option">Always stay</span></label>
+    </div>
+  </fieldset>
+  {{player}}
+</div>
+
+<!-- static -->
+<figure>
+  <div class="doors">{{last.doors}}</div>
+  <div class="tallies">{{last.tallies}}</div>
+  <figcaption>Two thousand rounds, one dot each: a filled dot is a round that won the car.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>Your first pick is right 1 time in 3, and nothing the host does afterwards changes that. The other 2 times in 3, the car is behind one of the two doors you left. The host has shown you which of those hides a goat, so switching wins every one of those rounds.</p>
+
+<!-- changed-answer -->
+<p>A host who guesses shows the car in 1 round out of 3, and all of those are rounds where switching would have won. Of the rounds that are left, your first pick is right as often as it is wrong.</p>
+
+<!-- rules -->
+<p>Suppose the host has forgotten where the car is, and opens one of the other two doors at random. If the car is there, the round is void. If a goat is there, you see exactly what you saw before. Is it still better to switch?</p>
+<fieldset class="live">
+  <legend>The host</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="host" value="knows" checked><span class="option">Knows</span></label>
+    <label class="choice"><input type="radio" name="host" value="guesses"><span class="option">Guesses</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Play again from the doors</a></p>
+</fieldset>
