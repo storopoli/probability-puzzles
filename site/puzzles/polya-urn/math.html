@@ -1,0 +1,77 @@
+<p>The urn starts with one pink ball and one yellow ball. After $n$ draws it holds $n + 2$ balls. Let $K$ be the number of pink draws among the $n$, so that $K + 1$ of the balls are pink.</p>
+
+<h3>One order of draws</h3>
+
+<p>Take six draws: pink, pink, yellow, pink, yellow, yellow. The chance of each is the number of balls of its colour, divided by the number of balls in the urn:</p>
+
+$$\frac{1}{2} \cdot \frac{2}{3} \cdot \frac{1}{4} \cdot \frac{3}{5} \cdot \frac{2}{6} \cdot \frac{3}{7} = \frac{1}{140}$$
+
+<p>The numbers below are $2, 3, 4, \dots$ whatever you draw, since every draw adds one ball. The numbers on top are $1, 2, 3$ for the pink draws and $1, 2, 3$ for the yellow ones. Another order mixes them in another way, but the product stays the same.</p>
+
+<p>So for $n$ draws, $k$ of them pink, every order has the same probability:</p>
+
+$$\frac{k!\,(n - k)!}{(n + 1)!}$$
+
+<p>The bottom is $2 \cdot 3 \cdots (n + 1)$, which is $(n + 1)!$. Draws with this property are called exchangeable.</p>
+
+<h3>All the orders together</h3>
+
+<p>The number of ways to choose which $k$ of the $n$ draws are pink is</p>
+
+$$\binom{n}{k} = \frac{n!}{k!\,(n - k)!}$$
+
+<p>Multiply, and $k!\,(n - k)!$ cancels:</p>
+
+$$\begin{aligned} &P(K = k) \\ &= \binom{n}{k} \frac{k!\,(n - k)!}{(n + 1)!} \\ &= \frac{n!}{(n + 1)!} = \frac{1}{n + 1} \end{aligned}$$
+
+<p>There is no $k$ left in it. All the numbers from $0$ to $n$ are equally likely.</p>
+
+<p>For 100 balls, $n = 98$. At least 75 pink balls means $K \ge 74$, which is $25$ of the $99$ values from $0$ to $98$:</p>
+
+$$P(K \ge 74) = \frac{25}{99} = 0.2525$$
+
+<h3>What the first draw decides</h3>
+
+<p>All orders are equally likely once $K$ is known. So given $K = k$ the first draw was pink with probability $k/98$. On average over $k = 74, \dots, 98$ that is $\frac{86}{98}$. The first draw is pink half the time, so</p>
+
+$$\begin{aligned} &P(K \ge 74 \mid \text{first is pink}) \\ &= \frac{25}{99} \cdot \frac{86}{98} \cdot 2 = 0.443 \end{aligned}$$
+
+<p>If the first draw is yellow, $\frac{12}{98}$ takes the place of $\frac{86}{98}$, and the result is $0.062$.</p>
+
+<h3>Any other start</h3>
+
+<p>Now start with $a$ pink balls and $b$ yellow ones. The numbers on top begin at $a$ and at $b$, and those below at $a + b$. Write $x^{(m)}$ for a product of $m$ factors that begins at $x$ and goes up by one each time:</p>
+
+$$x^{(m)} = x(x + 1) \cdots (x + m - 1)$$
+
+<p>So an order with $k$ pink draws has probability</p>
+
+$$\frac{a^{(k)}\,b^{(n-k)}}{(a + b)^{(n)}}$$
+
+<p>Again there are $\binom{n}{k}$ orders. Multiply by that number, and you have what is called the beta-binomial distribution.</p>
+
+<p>With $a = b = 10$ it takes $n = 80$ draws to reach 100 balls, and 75 pink balls means $K \ge 65$. Adding up the formula from $65$ to $80$ gives $0.0041$, or 1 in 244.</p>
+
+<h3>If the new balls are never drawn</h3>
+
+<p>Then every draw is pink with probability $\frac{1}{2}$, whatever came before. An order of $n$ draws has probability $1/2^n$, and</p>
+
+$$P(K = k) = \binom{n}{k} \frac{1}{2^n}$$
+
+<p>Now the number of orders decides, and nearly all orders have about as many pink draws as yellow ones. For $n = 98$, $P(K \ge 74)$ is $0.0000002$, about 1 in 5 million.</p>
+
+<h3>If you never stop</h3>
+
+<p>One more ball among $m$ moves the share of pink by less than $1/m$, so the path gets calmer and calmer. It also has no pull up or down. If $s$ of the $m$ balls are pink, the share after the next draw is on average</p>
+
+$$\begin{aligned} &\frac{s}{m} \cdot \frac{s + 1}{m + 1} + \frac{m - s}{m} \cdot \frac{s}{m + 1} \\ &= \frac{s\,(m + 1)}{m\,(m + 1)} = \frac{s}{m} \end{aligned}$$
+
+<p>which is what it was. A theorem about such paths, which we do not prove here, says that the share settles at some level. But the level is not the same for every urn. From one ball of each colour it is spread evenly between $0$ and $1$. From $a$ and $b$ balls it follows the beta distribution, a curve with the shape of $x^{a-1}(1 - x)^{b-1}$. For $a = b = 10$ that is a hill around one half.</p>
+
+<h3>The answer</h3>
+
+<p>From $a$ pink balls and $b$ yellow ones, $k$ of $n$ draws are pink with probability</p>
+
+$$P(K = k) = \binom{n}{k} \frac{a^{(k)}\,b^{(n-k)}}{(a + b)^{(n)}}$$
+
+<p>For $a = b = 1$ this is $\dfrac{1}{n + 1}$ for every $k$.</p>
