@@ -972,7 +972,7 @@ legend,
 }
 
 /* As wide for every label, so that the actions next to it keep their places. */
-:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"]) #player .pink-key {
+:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"], [data-entry*="boy-or-girl"]) #player .pink-key {
   min-width: 15rem;
 }
 
@@ -1286,6 +1286,148 @@ body:not(:has([name="plan"][value="random"]:checked)) [data-plan="random"] {
   stroke: var(--white);
   stroke-width: 2;
   stroke-dasharray: 4 2.5;
+}
+
+/* --- Boy or girl --------------------------------------------------------------- */
+
+/* Stripes in the colours of the children's hair. */
+[data-entry*="boy-or-girl"] .awning .cherry {
+  fill: var(--violet);
+}
+
+[data-entry*="boy-or-girl"] .awning .cherry:nth-child(4n + 1) {
+  fill: var(--tangerine);
+}
+
+[data-entry*="boy-or-girl"] figure {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+[data-entry*="boy-or-girl"] .table {
+  grid-template-columns: 1fr 5.5rem 1fr;
+  min-height: 4.5rem;
+}
+
+[data-entry*="boy-or-girl"] .table b {
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+/* One clue at a time on the board, in the place that all three share. */
+body:not(:has([name="clue"][value="any"]:checked)) [data-clue="any"],
+body:not(:has([name="clue"][value="older"]:checked)) [data-clue="older"],
+body:not(:has([name="clue"][value="tuesday"]:checked)) [data-clue="tuesday"] {
+  visibility: hidden;
+}
+
+.kids,
+.kinds {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* Without JavaScript there are two squares, one under the other. */
+figcaption + .kinds {
+  margin-top: 1.5rem;
+}
+
+.mystery {
+  fill: var(--violet);
+}
+
+#who text {
+  fill: var(--coal);
+  font: 24px var(--paint);
+  text-anchor: middle;
+}
+
+.board text {
+  fill: var(--ink);
+  font: 700 14px var(--talk);
+  text-anchor: middle;
+}
+
+/* What the clue fits is a lit tile. Those with two boys turn green once there
+   are families to count. */
+.board :is(.fits, .nth) text {
+  fill: var(--coal);
+}
+
+.both {
+  fill: var(--two-boys, var(--lemon));
+}
+
+.counting {
+  --two-boys: var(--teal);
+}
+
+/* What it rules out is no tile at all. */
+.gone {
+  fill: none;
+  stroke: var(--fog);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.struck use {
+  opacity: 0.45;
+}
+
+.cross {
+  stroke: var(--fog);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.speck {
+  display: var(--numbers, inline);
+  fill: var(--rim);
+}
+
+.halves {
+  stroke: var(--rim);
+  stroke-width: 1.5;
+}
+
+.shared {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.board .tuesday text {
+  fill: var(--sign);
+  font-weight: 900;
+}
+
+/* The numbers count the tiles, until dots cover them. */
+.many {
+  --numbers: none;
+}
+
+.numbers {
+  display: var(--numbers, inline);
+}
+
+/* A dot is a line of no length with round ends. */
+.in,
+.out {
+  fill: none;
+  stroke: var(--coal);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.out {
+  stroke: var(--fog);
+}
+
+.last {
+  fill: var(--cherry);
+  stroke: var(--white);
+  stroke-width: 2.5;
 }
 
 /* Room for the longest sentence, so the doors and the bulbs stay put between
@@ -1718,6 +1860,11 @@ h2[tabindex] {
     transform-box: fill-box;
     transform-origin: center;
     animation: shine 600ms ease-out;
+  }
+
+  /* A family drops onto its place in the square. */
+  .last {
+    animation: drop 300ms cubic-bezier(0.3, 1.6, 0.5, 1);
   }
 
   /* A coin goes up, turns over a few times and comes down on its side. */

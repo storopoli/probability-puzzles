@@ -1,0 +1,95 @@
+<!-- art -->
+<svg hidden>
+  <g id="boy">
+    <circle class="face" cx="-17" cy="3" r="4"/>
+    <circle class="face" cx="17" cy="3" r="4"/>
+    <circle class="face" r="17"/>
+    <path class="tangerine" d="M-18.500 0C-20-17-9-24 2-22L9-27L9-20C17-17 20-9 18.500 0C14-3 11-7 10-10C2-5-8-5-12-8C-13-4-15-2-18.500 0Z"/>
+    <circle class="pupil" cx="-6" cy="2" r="2"/>
+    <circle class="pupil" cx="6" cy="2" r="2"/>
+    <path class="grin" d="M-6 8Q0 13 6 8"/>
+  </g>
+  <g id="girl">
+    <path class="violet" d="M-15-6C-28-8-30 8-24 17C-18 14-15 6-15-6ZM15-6C28-8 30 8 24 17C18 14 15 6 15-6Z"/>
+    <circle class="face" r="17"/>
+    <path class="violet" d="M-18 1C-20-14-10-21 0-21C10-21 20-14 18 1C13-3 5-8 0-13C-5-8-13-3-18 1Z"/>
+    <circle class="body" cx="-18" cy="-7" r="4"/>
+    <circle class="body" cx="18" cy="-7" r="4"/>
+    <circle class="pupil" cx="-6" cy="2" r="2"/>
+    <circle class="pupil" cx="6" cy="2" r="2"/>
+    <path class="grin" d="M-6 8Q0 13 6 8"/>
+  </g>
+  <g id="who">
+    <circle class="mystery" r="19"/>
+    <text y="9">?</text>
+  </g>
+  {{boards}}
+</svg>
+
+<!-- emblem -->
+<svg class="emblem" viewBox="0 0 96 76" aria-hidden="true">
+  <path class="lemon" d="M4 10A8 8 0 0 1 12 2H46V36H4Z"/>
+  <path class="teal" d="M50 2H84A8 8 0 0 1 92 10V36H50Z"/>
+  <path class="pink" d="M4 40H46V74H12A8 8 0 0 1 4 66Z"/>
+  <path class="lemon" d="M50 40H92V66A8 8 0 0 1 84 74H50Z"/>
+  <path class="violet" d="M22 34C11 34 10 48 14 56C20 54 24 46 25 38ZM56 34C67 34 68 48 64 56C58 54 54 46 53 38Z"/>
+  <circle class="face" cx="39" cy="39" r="18"/>
+  <path class="violet" d="M20 40C18 25 28 18 39 18C50 18 60 25 58 40C52 36 44 31 39 26C34 31 26 36 20 40Z"/>
+  <circle class="pupil" cx="33" cy="42" r="2.200"/>
+  <circle class="pupil" cx="45" cy="42" r="2.200"/>
+  <path class="pupil" d="M32 48Q39 56 46 48Q39 51 32 48Z"/>
+</svg>
+
+<!-- stage -->
+<p class="plan">
+  <span data-clue="any"><b>The clue:</b> at least one is a boy. It rules out two girls, and fits every other family.</span>
+  <span data-clue="older"><b>The clue:</b> the older one is a boy. It rules out every family whose older child is a girl.</span>
+  <span data-clue="tuesday"><b>The clue:</b> at least one is a boy born on a Tuesday. It fits one column and one row. The rest are out.</span>
+</p>
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="The last family you met, and a square of all the kinds of family: the older child across, the younger child down, and a dot for every family. The kinds that the clue rules out are struck out.">
+  <div class="table" id="close-up">{{first.closeUp}}</div>
+  <button type="button" class="pink-key" id="act">Meet a family</button>
+  <div id="square">{{first.square}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+</figure>
+
+<!-- static -->
+<p class="plan"><span><b>The clue:</b> at least one is a boy. It rules out two girls, and fits every other family.</span></p>
+<figure>
+  <div class="table">{{last.closeUp}}</div>
+  {{last.square}}
+  <figcaption>A dot for each of 1,000 families. {{last.status}}</figcaption>
+  {{weekdays}}
+  <figcaption>The same square with weekdays, and another clue: at least one is a boy born on a Tuesday. It fits 27 of the 196 kinds of family. The 13 green ones have two boys.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>The answer is a share of the families that the clue fits, not of all families. It fits three kinds: two boys, an older boy with a younger girl, and an older girl with a younger boy. They are equally common, and only one of the three has two boys.</p>
+<p>It is tempting to think of one boy, and to say that the other child is a boy half the time. But the clue does not point at one child. It only rules out the families with two girls.</p>
+<p>It does matter how you came by the clue. Here it was tested on every family, as if you had asked the parents “Is at least one a boy?” Suppose instead that they pick one of the two at random, and tell you that this one is a boy. With two boys that always happens, and with a boy and a girl only half the time. Then the answer is 1 in 2.</p>
+
+<!-- changed-answer -->
+<div data-rule="older">
+  <p>The answer is a share of the families that the clue fits, not of all families. “The older one is a boy” fits two kinds, and one of them has two boys. It points at one child. The younger child is a boy as often as ever.</p>
+</div>
+<div data-rule="tuesday">
+  <p>The answer is a share of the families that the clue fits, not of all families. To find it for “At least one is a boy born on a Tuesday”, count the tiles.</p>
+  <p>If the older child is the Tuesday boy, the family is in a column of 14. If the younger one is, it is in a row of 14. The column and the row share one tile, for two Tuesday boys, so there are 27 tiles and not 28. In the same way, 7&nbsp;+&nbsp;7&nbsp;−&nbsp;1&nbsp;=&nbsp;13 of them have two boys. That is 48%.</p>
+  <p>Tuesday is nothing special. What counts is how the clue sorts the families. The rarer the fact, the fewer families have two such boys to be counted only once, and the closer the answer comes to 1 in 2. For a boy born on one given day of the year, it is 729 in 1,459.</p>
+  <p>Out of 1,000 families, this clue fits only about 138. That is too few to tell 48% from 50%, but the tiles can.</p>
+</div>
+
+<!-- rules -->
+<p>Suppose the clue is “The older one is a boy”. Or suppose it is “At least one is a boy born on a Tuesday”. Can a weekday make any difference? How likely are two boys now?</p>
+<fieldset class="live">
+  <legend>The clue</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="clue" value="any" checked><span class="option">At least one is a boy</span></label>
+    <label class="choice"><input type="radio" name="clue" value="older"><span class="option">The older one is a boy</span></label>
+    <label class="choice"><input type="radio" name="clue" value="tuesday"><span class="option">At least one is a boy born on a Tuesday</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Play again with this clue</a></p>
+</fieldset>

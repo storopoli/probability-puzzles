@@ -1,0 +1,18 @@
+{
+  "slug": "boy-or-girl",
+  "title": "Boy or girl",
+  "published": true,
+  "question": "A family has two children. At least one is a boy. How likely is it that both are boys?",
+  "summary": "Two children, at least one boy. Are both boys?",
+  "guess": {
+    "prompt": "How likely are two boys?",
+    "options": [
+      { "num": 1, "den": 4 },
+      { "num": 1, "den": 3 },
+      { "num": 1, "den": 2 }
+    ]
+  },
+  "params": {
+    "clue": { "values": ["any", "older", "tuesday"], "initial": "any" }
+  }
+}
