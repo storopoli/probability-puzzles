@@ -240,7 +240,7 @@ describe("build helpers", () => {
 
   it("list pages for offline reading by their address", () => {
     assert.deepEqual(
-      precacheList(["index.html", "a/index.html", "sw.js", "noscript.css", "fonts/stix-two-math.woff2", "fonts/archivo.woff2"]),
+      precacheList(["index.html", "a/index.html", "sw.js", "noscript.css", "CNAME", "fonts/stix-two-math.woff2", "fonts/archivo.woff2"]),
       ["./", "./a/", "./fonts/archivo.woff2"],
     );
   });

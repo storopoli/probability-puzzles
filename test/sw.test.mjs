@@ -97,6 +97,7 @@ describe("service worker", () => {
     assert.deepEqual(
       files.filter((file) => !kept.includes(file)).sort(),
       [
+        "CNAME",
         "fonts/OFL.txt",
         "fonts/stix-two-math.woff2",
         "fonts/stix-two-text-italic.woff2",

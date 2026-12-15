@@ -33,8 +33,9 @@ const COPIED_ANYWAY = new Set(["manifest.json"]);
 
 // Left out of the list for offline reading: the worker itself, the stylesheet
 // for readers without JavaScript (who have no worker), the fonts of the proof
-// (kept on first use) and the font licence.
-const NOT_PRECACHED = /^(sw\.js|noscript\.css|fonts\/stix-.*|fonts\/OFL\.txt)$/;
+// (kept on first use), the font licence, and CNAME, which only tells GitHub
+// Pages the site's domain.
+const NOT_PRECACHED = /^(sw\.js|noscript\.css|fonts\/stix-.*|fonts\/OFL\.txt|CNAME)$/;
 
 const read = (...path) => readFileSync(join(...path), "utf8");
 const readJson = (...path) => JSON.parse(read(...path));
