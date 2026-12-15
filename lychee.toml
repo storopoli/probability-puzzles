@@ -1,0 +1,13 @@
+# lychee link checker configuration (offline in ci.yml, weekly in links.yml)
+
+# Accept rate-limited and bot-blocked responses as OK
+accept = ["200..=299", "403", "429"]
+
+max_retries = 3
+retry_wait_time = 2
+timeout = 30
+
+# A link to a folder is a link to its page
+index_files = ["index.html"]
+
+scheme = ["http", "https", "file"]

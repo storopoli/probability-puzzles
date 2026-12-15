@@ -1,0 +1,275 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, posix } from "node:path";
+import { after, before, describe, it } from "node:test";
+
+import { build, fill, precacheList, renderMath, splitParts } from "../scripts/build.mjs";
+import { validateOrder, validatePuzzle, validateRefs } from "../scripts/validate.mjs";
+import { assertWellFormed, attributes } from "./markup.mjs";
+
+const SITE = new URL("../site/", import.meta.url).pathname;
+const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+const ORDER = readJson("../puzzles.json");
+const PUBLISHED = ORDER.filter((slug) =>
+  readdirSync(join(SITE, "puzzles")).includes(slug),
+).filter((slug) => readJson(`../site/puzzles/${slug}/puzzle.json`).published);
+
+let dist;
+let files;
+const read = (file) => readFileSync(join(dist, file), "utf8");
+const pages = () => files.filter((file) => file.endsWith(".html"));
+
+before(async () => {
+  dist = await build(mkdtempSync(join(tmpdir(), "probability-puzzles-")));
+  files = readdirSync(dist, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => posix.relative(dist, join(entry.parentPath, entry.name)));
+});
+after(() => rmSync(dist, { recursive: true, force: true }));
+
+/** What a reader without JavaScript gets: no scripts, and <noscript> opened. */
+const withoutScript = (html) =>
+  html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<\/?noscript>/g, "");
+
+describe("every page", () => {
+  it("is well-formed, with one main heading and unique ids", () => {
+    for (const page of pages()) {
+      const html = read(page);
+      assertWellFormed(html);
+      assert.equal(html.match(/<h1[ >]/g).length, 1, page);
+      const ids = attributes(html, "id");
+      assert.equal(new Set(ids).size, ids.length, `${page} repeats an id`);
+      assert.doesNotMatch(html, /\{\{|undefined|NaN|\[object/, page);
+    }
+  });
+
+  it("has a content policy of its own origin, and nothing inline", () => {
+    for (const page of pages()) {
+      const html = read(page);
+      assert.match(html, /http-equiv="Content-Security-Policy" content="default-src 'self';/);
+      assert.doesNotMatch(html, /\sstyle=|<style|\son\w+=|javascript:/, page);
+      for (const [, attrs, body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+        assert.match(attrs, /src=/, page);
+        assert.equal(body, "", page);
+      }
+    }
+  });
+
+  it("asks no other site for anything", () => {
+    for (const page of pages()) {
+      const html = read(page);
+      const requests = html.match(/<(?:link|script|img|iframe|source|use)\b[^>]*>/g).join("\n");
+      assert.doesNotMatch(requests, /https?:|"\/\//, page);
+      const links = attributes(html.replace(/<ul class="proof">[\s\S]*?<\/ul>/, ""), "href")
+        .filter((href) => /^https?:/.test(href))
+        .filter((href) => href !== "https://github.com/storopoli/probability-puzzles");
+      assert.deepEqual(links, [], `${page} links out from outside its references`);
+    }
+    const namespaces = /http:\/\/www\.w3\.org\/\S+/g;
+    for (const file of files.filter((name) => /\.(css|js|json|svg)$/.test(name))) {
+      const source = read(file).replace(/^\s*(\/\/|\*|\/\*).*$/gm, "").replace(namespaces, "");
+      assert.doesNotMatch(source, /https?:\/\//, file);
+    }
+  });
+});
+
+describe("addresses", () => {
+  /** Every address a file uses, as [file it is in, folder it is relative to, address]. */
+  const addresses = () =>
+    files.flatMap((file) => {
+      const folder = posix.dirname(file);
+      if (file.endsWith(".html")) {
+        const html = read(file);
+        // data-entry is relative to lib/boot.js, which reads it.
+        const entries = attributes(html, "data-entry").map((url) => [file, "lib", url]);
+        return ["href", "src"]
+          .flatMap((name) => attributes(html, name))
+          .filter((url) => !url.startsWith("https:"))
+          .map((url) => [file, folder, url])
+          .concat(entries);
+      }
+      const source = /\.(css|js|json)$/.test(file) ? read(file) : "";
+      const patterns = {
+        ".css": /url\("([^"]+)"\)/g,
+        ".js": /(?:from |new URL\()"([^"]+)"|^\s+"(\.\/[^"]*)",?$/gm,
+        ".json": /"(?:src|start_url|id|scope)": "([^"]+)"/g,
+      };
+      const pattern = patterns[posix.extname(file)];
+      return pattern
+        ? [...source.matchAll(pattern)].map(([, a, b]) => [file, folder, a ?? b])
+        : [];
+    });
+
+  it("are all relative, so the site works at any depth of any domain", () => {
+    assert.ok(addresses().length > 80);
+    for (const [file, , url] of addresses()) assert.match(url, /^(\.\.?\/|#)/, `${file}: ${url}`);
+    for (const file of files.filter((name) => /\.(html|css|js|json|svg)$/.test(name))) {
+      assert.doesNotMatch(read(file), /storopoli\.(com|github\.io)/, file);
+      assert.doesNotMatch(read(file), /(?:href|src|from|url\(|import\(|register\()[=( ]*["'`]?\/(?![/*])/, file);
+    }
+  });
+
+  it("all lead to a file or to an id on the page", () => {
+    for (const [file, folder, url] of addresses()) {
+      const [path, id] = url.split(/[?#]/);
+      if (url.startsWith("#")) {
+        assert.ok(attributes(read(file), "id").includes(id), `${file}: ${url}`);
+        continue;
+      }
+      const target = posix.join(folder, path);
+      // 404.html asks for its files one folder up as well; see build.mjs.
+      if (file === "404.html" && target.startsWith("../")) continue;
+      const name = target.endsWith("/") ? `${target}index.html` : target;
+      assert.ok(files.includes(posix.normalize(name)), `${file}: ${url}`);
+    }
+  });
+});
+
+describe("puzzle pages", () => {
+  it("have every part of the pattern", () => {
+    for (const slug of PUBLISHED) {
+      const html = read(`${slug}/index.html`);
+      for (const id of [
+        "guess", "stage", "show-answer", "answer", "guess-fraction", "run-fraction",
+        "exact-fraction", "math", "reading", "seed", "copy-link",
+      ]) {
+        assert.ok(attributes(html, "id").includes(id), `${slug} has no #${id}`);
+      }
+      assert.match(html, /<h2>Change the rules<\/h2>/);
+      assert.match(html, /name="guess" value=/);
+    }
+  });
+
+  it("are a whole article without JavaScript", () => {
+    for (const slug of PUBLISHED) {
+      const html = withoutScript(read(`${slug}/index.html`));
+      const article = html.slice(html.indexOf("<main>"));
+      assert.match(article, /<figure>[\s\S]*<svg[\s\S]*<figcaption>/);
+      assert.match(article, /<details>\s*<summary>The answer<\/summary>\s*<p><span class="fraction"/);
+      assert.match(article, /<details id="math">[\s\S]*<math[\s\S]*<\/details>/);
+      assert.match(article, /<details id="reading">[\s\S]*wikipedia\.org[\s\S]*doi\.org/);
+      assert.doesNotMatch(article, /<details[^>]*\sopen/);
+      assert.match(html, /<link rel="stylesheet" href="\.\.\/noscript\.css">/);
+    }
+  });
+
+  it("hide whatever needs JavaScript from a reader without it", () => {
+    for (const slug of PUBLISHED) {
+      // Walk the tags, keeping count of the .live elements around each one.
+      const html = withoutScript(read(`${slug}/index.html`));
+      const stack = [];
+      for (const [, isEnd, name, rest] of html.matchAll(/<(\/?)(\w+)((?:\s+[\w:-]+(?:="[^"]*")?)*)\s*\/?>/g)) {
+        if (isEnd) {
+          while (stack.length && stack.pop().name !== name);
+          continue;
+        }
+        const isLive = / class="[^"]*\blive\b/.test(rest) || stack.at(-1)?.isLive;
+        if (/^(button|input|select)$/.test(name)) assert.ok(isLive, `${slug}: <${name}${rest}>`);
+        if (!/^(input|meta|link|path|rect|circle|use)$/.test(name)) stack.push({ name, isLive });
+      }
+    }
+  });
+
+  it("preload every module they use, and no font of the proof", () => {
+    for (const slug of PUBLISHED) {
+      const html = read(`${slug}/index.html`);
+      assert.match(html, new RegExp(`modulepreload" href="../puzzles/${slug}/main.js"`));
+      assert.match(html, /modulepreload" href="\.\.\/lib\/player\.js"/);
+      assert.doesNotMatch(html, /stix/i);
+    }
+  });
+});
+
+describe("landing page", () => {
+  it("lists the published puzzles, each with its question and a live guess", () => {
+    const html = read("index.html");
+    const listed = [...html.matchAll(/<a href="\.\/([\w-]+)\/">/g)].map(([, slug]) => slug);
+    assert.deepEqual(listed, PUBLISHED);
+    assert.equal(html.match(/data-today/g).length, PUBLISHED.length);
+    assert.equal(html.match(/data-today hidden/g)?.length ?? 0, PUBLISHED.length - 1);
+    for (const slug of PUBLISHED) {
+      assert.match(html, new RegExp(`href="./${slug}/\\?guess=`));
+    }
+  });
+});
+
+describe("size budgets, in bytes as written", () => {
+  const KB = 1024;
+  const sizeOf = (folder) =>
+    readdirSync(join(SITE, folder))
+      .filter((name) => name.endsWith(".js"))
+      .reduce((sum, name) => sum + statSync(join(SITE, folder, name)).size, 0);
+
+  // Puzzles allowed over the budget, with the limit each was given.
+  const EXCEPTIONS = { "monty-hall": 10.25 * KB };
+
+  it("shared code is at most 24 KB", () => {
+    const size = sizeOf("lib");
+    assert.ok(size <= 24 * KB, `site/lib is ${size} bytes`);
+  });
+
+  it("a puzzle is at most 8 KB", () => {
+    for (const slug of PUBLISHED) {
+      const size = sizeOf(`puzzles/${slug}`);
+      assert.ok(size <= (EXCEPTIONS[slug] ?? 8 * KB), `${slug} is ${size} bytes`);
+    }
+  });
+});
+
+describe("build helpers", () => {
+  it("fill in a template, and stop at a name nobody knows", () => {
+    assert.equal(fill("{{a}} {{b.c}}", { a: 1, b: { c: "$&" } }), "1 $&");
+    assert.throws(() => fill("{{nope}}", {}), /Nothing to put in \{\{nope\}\}/);
+  });
+
+  it("split a page into its parts", () => {
+    assert.deepEqual(splitParts("<!-- one -->\n<p>1</p>\n\n<!-- two-b -->\n2\n"), {
+      one: "<p>1</p>",
+      "two-b": "2",
+    });
+  });
+
+  it("turn LaTeX into bare MathML, and stop at a mistake", () => {
+    const html = renderMath("<p>$x$</p> $$\\begin{cases} \\frac{1}{2} & a \\\\ 1 & b \\end{cases}$$");
+    assertWellFormed(html);
+    assert.match(html, /^<p><math><mi>x<\/mi><\/math><\/p> <div class="math-block"><math display="block">/);
+    assert.doesNotMatch(html, /style=|class="(?!math-block)/);
+    assert.throws(() => renderMath("$\\frac{1$"));
+  });
+
+  it("list pages for offline reading by their address", () => {
+    assert.deepEqual(
+      precacheList(["index.html", "a/index.html", "sw.js", "noscript.css", "CNAME", "fonts/stix-two-math.woff2", "fonts/chango.woff2"]),
+      ["./", "./a/", "./fonts/chango.woff2"],
+    );
+  });
+});
+
+describe("validation", () => {
+  const puzzle = readJson("../site/puzzles/monty-hall/puzzle.json");
+  const refs = readJson("../site/puzzles/monty-hall/refs.json");
+  const broken = (changes) => () => validatePuzzle({ ...puzzle, ...changes }, "monty-hall");
+
+  it("accepts the order of twelve and what is there", () => {
+    assert.equal(validateOrder(ORDER).length, 12);
+    assert.throws(() => validateOrder(["a", "a"]), /repeats/);
+    assert.throws(() => validateOrder(["A b"]), /not a slug/);
+  });
+
+  it("names what is wrong with a puzzle", () => {
+    assert.throws(broken({ slug: "other" }), /slug must match/);
+    assert.throws(broken({ question: "word ".repeat(41).trim() }), /over 40 words/);
+    assert.throws(broken({ summary: " x" }), /summary/);
+    assert.throws(broken({ guess: { prompt: "x", options: [{ num: 3, den: 2 }, { num: 1, den: 2 }] } }), /fraction/);
+    assert.throws(broken({ params: { host: { values: ["a"], initial: "b" } } }), /params\.host/);
+    assert.throws(broken({ params: { size: { min: 5, max: 9, initial: 4 } } }), /params\.size/);
+    assert.throws(broken({ params: { seed: { values: ["a"], initial: "a" } } }), /reserved/);
+  });
+
+  it("wants a Wikipedia article and a primary source that can be found", () => {
+    assert.throws(() => validateRefs(refs.slice(0, 1), "x"), /no primary/);
+    assert.throws(() => validateRefs(refs.slice(1), "x"), /no wikipedia/);
+    assert.throws(() => validateRefs([refs[0], { ...refs[1], doi: "nope" }], "x"), /DOI or an https URL/);
+  });
+});

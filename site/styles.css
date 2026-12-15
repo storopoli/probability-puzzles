@@ -1,0 +1,1437 @@
+/* Probability puzzles.
+
+   A funfair, where games of chance have always lived. By day it stands under
+   a turquoise sky, and at night in mulberry dusk; the toys keep their colours
+   in both. Every puzzle is a stall with a striped awning. What you choose is a
+   ticket, what you press is a candy, and every round played lights a bulb.
+   Chango paints the signs, Figtree does the talking, STIX Two sets the proof. */
+
+@font-face {
+  font-family: "Chango";
+  src: url("./fonts/chango.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("./fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("./fonts/stix-two-text.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("./fonts/stix-two-text-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STIX Two Math";
+  src: url("./fonts/stix-two-math.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  /* The ground of the page, what is written on it, and the back of a stall. */
+  --sky: light-dark(#c9f4ee, #35092f);
+  --ink: light-dark(#35092f, #fff0f7);
+  --stall: light-dark(#fff4f9, #561a4c);
+  /* Painted signs: the letters and their drop shade. */
+  --sign: light-dark(#960940, #ffd129);
+  --sign-shade: light-dark(#ffd129, #e8246f);
+  /* Pink light is a win by the first rule of a puzzle, lemon by the second. */
+  --pink: light-dark(#d6145f, #ff6aa8);
+  --pink-edge: light-dark(#8e0a3d, #b92d6c);
+  --on-pink: light-dark(#ffffff, #35092f);
+  /* The edge that a lemon bulb needs on a pale ground. */
+  --lemon-rim: light-dark(#c57b00, #ffd129);
+  /* A door frame or a groove, and the glass of an unlit bulb. */
+  --rim: light-dark(#f0a3c6, #96428a);
+  --fog: light-dark(#8b6a86, #b897b1);
+  --alcove: light-dark(#6a1c5d, #22051e);
+  --floor: light-dark(#8f3580, #451040);
+  --boards: light-dark(#fbcfe1, #400f38);
+  --glow: light-dark(#ffb80000, #ffd12999);
+
+  /* The same by day and by night. */
+  --coal: #35092f;
+  --white: #ffffff;
+  --cherry: #e8246f;
+  --lemon: #ffd129;
+  --lemon-edge: #c57b00;
+  --teal: #1cc4b2;
+  --teal-edge: #0b7d72;
+  --tangerine: #ff8f3f;
+  --tangerine-edge: #c65712;
+  --violet: #ad82f7;
+  --violet-edge: #7446c9;
+
+  --paint: "Chango", "Arial Black", sans-serif;
+  --talk: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --proof: "STIX Two Text", "Times New Roman", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--sky);
+  color: var(--ink);
+  font: 500 1.0625rem/1.55 var(--talk);
+}
+
+/* One column in the middle of the page. */
+header,
+main,
+footer {
+  max-width: 36rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+p,
+ul,
+dl,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+p {
+  max-width: 34rem;
+}
+
+p + p,
+.note {
+  margin-top: 1rem;
+}
+
+fieldset {
+  margin-top: 1.5rem;
+}
+
+ul {
+  list-style: none;
+}
+
+a,
+.quiet {
+  color: inherit;
+  text-decoration: underline var(--cherry) 0.14em;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* --- Signs --------------------------------------------------------------- */
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  margin: 0.75rem 0 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mark {
+  width: 2.5rem;
+}
+
+/* A few stars over the fair, in the corner that no text needs. */
+header {
+  position: relative;
+}
+
+.stars {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 6.5rem;
+  pointer-events: none;
+}
+
+.title,
+h2 {
+  color: var(--sign);
+  font-family: var(--paint);
+  font-weight: 400;
+  text-shadow: 0.055em 0.06em 0 var(--sign-shade);
+}
+
+.title {
+  max-width: none;
+  margin: 1.25rem 0 0.75rem;
+  font-size: clamp(2.1rem, 1.35rem + 3.6vw, 3.25rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.question {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.1875rem, 1.08rem + 0.5vw, 1.375rem);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+section {
+  margin-top: 3rem;
+}
+
+/* --- Candies: what you press ---------------------------------------------- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+}
+
+button,
+.key {
+  --candy: var(--teal);
+  --candy-edge: var(--teal-edge);
+  min-height: 2.75rem;
+  padding: 0.6rem 1.5rem;
+  border: 0;
+  border-radius: 2rem;
+  /* A glint in the upper corner, as on a boiled sweet. */
+  background:
+    radial-gradient(closest-side, #ffffffb3 70%, #ffffff00) 0.95rem 0.4rem / 1.1rem 0.4rem no-repeat,
+    var(--candy);
+  box-shadow: 0 0.3rem 0 var(--candy-edge);
+  color: var(--coal);
+  font: 800 1.125rem/1.2 var(--talk);
+}
+
+button,
+label {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:active,
+.key:active {
+  box-shadow: 0 0 0 var(--candy-edge);
+  transform: translateY(0.3rem);
+}
+
+.pink-key {
+  --candy: var(--pink);
+  --candy-edge: var(--pink-edge);
+  color: var(--on-pink);
+}
+
+.lemon-key {
+  --candy: var(--lemon);
+  --candy-edge: var(--lemon-edge);
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* Still focusable while it has nothing to do, so the keyboard keeps its place. */
+[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* A second-rank action is set like a link, so that the one candy in a row of
+   actions is the one to press first. */
+.quiet,
+.quiet:active {
+  padding-inline: 0;
+  border-radius: 0.5rem;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  transform: none;
+}
+
+/* --- Tickets: what you choose ---------------------------------------------- */
+
+legend,
+.prompt {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 0.6rem;
+}
+
+/* The native radio button lies invisible over its ticket. */
+.choice {
+  position: relative;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* The paper is a layer of its own, so that its bites do not cut the ring
+   around a ticket that has the keyboard. */
+.option {
+  --ticket: var(--lemon);
+  --ticket-edge: var(--lemon-edge);
+  --stub: polygon(50% 0, 63% 34%, 99% 35%, 70% 57%, 80% 92%, 50% 71%, 20% 92%, 30% 57%, 1% 35%, 37% 34%);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem 0.5rem 2.3rem;
+  border-radius: 0.5rem;
+  color: var(--coal);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  filter: drop-shadow(0 0.2rem 0 var(--ticket-edge));
+}
+
+.option::before,
+.fractions div::before {
+  --bite: 0.4rem;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0.4rem;
+  background:
+    radial-gradient(circle, #35092f80 1.1px, #35092f00 1.6px) 1.75rem 0 / 4px 6px repeat-y,
+    var(--ticket);
+  mask:
+    radial-gradient(circle at 0 50%, #0000 var(--bite), #000 calc(var(--bite) + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, #0000 var(--bite), #000 calc(var(--bite) + 0.5px)) right / 51% 100% no-repeat;
+  content: "";
+}
+
+/* On the stub: a star, or a tick once the ticket is yours. */
+.option::after {
+  position: absolute;
+  left: 0.65rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: currentcolor;
+  clip-path: var(--stub);
+  content: "";
+}
+
+.choice input:checked + .option {
+  --ticket: var(--teal);
+  --ticket-edge: var(--teal-edge);
+  --stub: polygon(0 55%, 18% 36%, 38% 56%, 80% 8%, 100% 26%, 40% 94%);
+  transform: rotate(-2deg) scale(1.05);
+}
+
+/* The tickets that were not used, once the answer is out. */
+.choice input:disabled:not(:checked) + .option {
+  --ticket: var(--stall);
+  --ticket-edge: var(--rim);
+  color: var(--ink);
+}
+
+.choice input:focus-visible + .option {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+@media (max-width: 24rem) {
+  .options {
+    gap: 0.6rem 0.4rem;
+  }
+
+  .option {
+    padding-right: 0.75rem;
+    font-size: 1.0625rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .option {
+    padding: 0.5rem 0.85rem 0.5rem 2.1rem;
+    font-size: 1rem;
+  }
+
+  .option::after {
+    left: 0.5rem;
+  }
+
+  .stars {
+    width: 4.5rem;
+  }
+}
+
+.options + p {
+  margin-top: 0.75rem;
+}
+
+/* The ticket booth: where a visit starts, so it is the loudest thing above
+   the stall until a ticket is taken. The dashed line is a coupon's edge. */
+.booth {
+  margin: 0 -0.75rem;
+  padding: 1.1rem 0.75rem 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--stall);
+  outline: 2px dashed var(--lemon-rim);
+  outline-offset: -0.35rem;
+}
+
+.booth:has(:checked, :disabled) {
+  outline-color: var(--rim);
+}
+
+.booth fieldset {
+  margin: 0;
+}
+
+.booth legend {
+  font-size: 1.125rem;
+}
+
+.call,
+.called {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--sign);
+  font-family: var(--paint);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-shadow: 0.055em 0.06em 0 var(--sign-shade);
+}
+
+.called,
+.booth:has(:checked, :disabled) .call {
+  display: none;
+}
+
+.booth:has(:checked) .called {
+  display: block;
+}
+
+.booth .choice {
+  flex: 1;
+}
+
+.booth .option {
+  justify-content: center;
+  min-height: 3.25rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 24.01rem) {
+  .booth .option {
+    font-size: 1.25rem;
+  }
+}
+
+.skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* --- The stall ------------------------------------------------------------ */
+
+.stage {
+  position: relative;
+  margin: 2rem -0.25rem 0;
+  padding: 0 1rem 1.5rem;
+  border-radius: 1.25rem 1.25rem 1.75rem 1.75rem;
+  /* The wall starts under the awning, whose top is narrower than the stall. */
+  background: linear-gradient(var(--stall) 0 0) 0 2rem / 100% calc(100% - 2rem) no-repeat;
+}
+
+/* The awning hangs over both sides of its stall. */
+.awning {
+  display: block;
+  width: calc(100% + 3rem);
+  margin: 0 -1.5rem 0.75rem;
+  filter: drop-shadow(0 0.3rem 0 #35092f33);
+}
+
+/* Without JavaScript the doors follow the awning at once. */
+.awning + figure {
+  padding-top: 1rem;
+}
+
+.cloth {
+  fill: var(--white);
+}
+
+.cherry {
+  fill: var(--cherry);
+}
+
+.fold {
+  fill: var(--coal);
+  opacity: 0.18;
+}
+
+.bulb {
+  fill: var(--lemon);
+}
+
+.awning .bulb {
+  stroke: var(--lemon-edge);
+  stroke-width: 1;
+  filter: drop-shadow(0 0 3px var(--glow));
+}
+
+/* Classes for shapes, by what fills them. */
+.gap {
+  fill: var(--stall);
+}
+
+.pink {
+  fill: var(--pink);
+}
+
+.lemon {
+  fill: var(--lemon);
+}
+
+.teal {
+  fill: var(--teal);
+}
+
+.tangerine {
+  fill: var(--tangerine);
+}
+
+.violet {
+  fill: var(--violet);
+}
+
+/* The wheel. */
+.rim,
+.pointer {
+  fill: var(--ink);
+}
+
+.rim ~ .rim {
+  fill: var(--white);
+}
+
+/* --- The doors ------------------------------------------------------------ */
+
+/* On a wide screen the pieces keep the size they have on a phone. */
+.doors,
+.tallies {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.door,
+.door:active {
+  display: block;
+  padding: 0;
+  border-radius: 4rem 4rem 0.75rem 0.75rem;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.door svg {
+  transform-origin: 50% 100%;
+}
+
+.door svg,
+.field {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* A <use> passes down only what is inherited, so the colour and the state of
+   a door reach its parts as custom properties. */
+.door {
+  --leaf: var(--teal);
+  --shade: var(--teal-edge);
+}
+
+.door:nth-child(2) {
+  --leaf: var(--tangerine);
+  --shade: var(--tangerine-edge);
+}
+
+.door:nth-child(3) {
+  --leaf: var(--violet);
+  --shade: var(--violet-edge);
+}
+
+/* Yours has a lit frame and a rosette. */
+.door .yours {
+  --frame: var(--lemon);
+  --rosette: block;
+  filter: drop-shadow(0 0 5px var(--glow));
+}
+
+/* A car you won comes forward, in a burst of the colour of your move. */
+.door:has(.pink, .lemon) svg {
+  transform: scale(1.1);
+}
+
+.door .pink {
+  --burst: var(--pink);
+  --core: var(--white);
+}
+
+.door .lemon {
+  --burst: var(--lemon);
+  --core: var(--white);
+}
+
+.door .fog {
+  --burst: var(--fog);
+}
+
+.door text {
+  fill: var(--coal);
+  font: 23px var(--paint);
+}
+
+.jamb {
+  fill: var(--frame, var(--rim));
+}
+
+.leaf {
+  fill: var(--leaf);
+}
+
+.shade {
+  fill: var(--shade);
+  opacity: 0.45;
+}
+
+.rosette {
+  display: var(--rosette, none);
+}
+
+.ribbon {
+  fill: var(--pink-edge);
+}
+
+.alcove {
+  fill: var(--alcove);
+}
+
+.floor {
+  fill: var(--floor);
+}
+
+.rays {
+  fill: var(--burst, transparent);
+}
+
+.core {
+  fill: var(--core, transparent);
+}
+
+.plate,
+.glint,
+.tuft,
+.petals {
+  fill: var(--white);
+}
+
+.knob,
+.star {
+  fill: var(--lemon);
+}
+
+.pupil {
+  fill: var(--coal);
+}
+
+.wool {
+  fill: #ffeedd;
+}
+
+.horn {
+  fill: #d9954a;
+}
+
+.blush {
+  fill: #ff9fbe;
+}
+
+.stem,
+.smile {
+  fill: none;
+  stroke: #3f9d4f;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.smile {
+  stroke: var(--white);
+  stroke-width: 3;
+}
+
+.body {
+  fill: var(--cherry);
+}
+
+.glass {
+  fill: #bdf3ee;
+}
+
+.bow {
+  fill: var(--violet);
+}
+
+/* Room for the longest sentence, so the doors and the bulbs stay put between
+   rounds. A short sentence stands in the middle of it. */
+.status {
+  display: grid;
+  align-content: center;
+  min-height: 3.2em;
+  max-width: none;
+  margin-bottom: 0.75rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (max-width: 22rem) {
+  .status {
+    min-height: 4.2em;
+  }
+}
+
+/* The boards the doors stand on. They are a plain edge until there is
+   something to decide; from the first round on they keep their height, so that
+   what is below them stays where it is while Stay and Switch come and go. */
+.moves {
+  justify-content: center;
+  align-content: center;
+  min-height: 0.75rem;
+  margin: 0 -1rem;
+  background: var(--boards);
+}
+
+/* With nothing to press there, the footlights show. */
+.stage:has(.tallies:not(:empty)) .moves:not(:has(button:not([hidden]))) {
+  background:
+    radial-gradient(circle, var(--lemon) 3px, #ffd12933 3.5px, #ffd12900 9px) center / 2.25rem 100% round,
+    var(--boards);
+}
+
+.moves:has(button:not([hidden])),
+.stage:has(.tallies:not(:empty)) .moves {
+  min-height: 4.75rem;
+}
+
+.moves button {
+  min-width: 8rem;
+  min-height: 3rem;
+}
+
+/* --- The bulbs ------------------------------------------------------------- */
+
+.tallies:not(:empty) {
+  margin-top: 1rem;
+}
+
+.tallies p:first-child {
+  margin-top: 0;
+}
+
+.stage .note,
+footer {
+  font-size: 0.9375rem;
+}
+
+.tallies p {
+  margin: 1.25rem 0 0.375rem;
+  font-weight: 700;
+}
+
+/* In a field of bulbs the shapes are lines, so the outcome colours the
+   stroke: a lit bulb for each win, an unlit one for each loss. */
+.field .gap {
+  stroke: var(--stall);
+}
+
+.field .rim {
+  filter: drop-shadow(0 0 1.5px var(--halo, transparent));
+}
+
+.field .pink {
+  --halo: var(--pink);
+  stroke: var(--pink);
+}
+
+.field .lemon {
+  stroke: var(--lemon);
+}
+
+.field .lemon.rim {
+  --halo: var(--glow);
+  stroke: var(--lemon-rim);
+}
+
+.field .fog,
+.field .ring,
+.field .slot {
+  stroke: var(--fog);
+}
+
+.field .mark {
+  stroke: var(--ink);
+}
+
+.field text {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+figcaption {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+/* --- The answer ------------------------------------------------------------ */
+
+/* Focus moves to this heading, and the page scrolls until its tickets show. */
+h2[tabindex] {
+  scroll-margin-bottom: 14rem;
+}
+
+/* Three tickets: your guess, your run, and the one that wins. */
+.fractions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.fractions div {
+  --ticket: var(--teal);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 1rem 0.5rem 0.75rem;
+  color: var(--coal);
+  text-align: center;
+}
+
+.fractions div::before {
+  --bite: 0.6rem;
+  border-radius: 0.9rem;
+  background: var(--ticket);
+}
+
+.fractions div:nth-child(2) {
+  --ticket: var(--pink);
+  color: var(--on-pink);
+}
+
+.fractions div:last-child {
+  --ticket: var(--lemon);
+  transform: rotate(3deg) scale(1.05);
+}
+
+.fractions dt {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.fractions dd {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 6.5rem;
+  margin: 0;
+}
+
+/* A long run said roughly, under its fraction: about 2 in 3. */
+.about {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.about:empty {
+  display: none;
+}
+
+.fraction {
+  display: inline-flex;
+  flex-direction: column;
+  font: clamp(1.4rem, 1rem + 2vw, 2rem) / 1 var(--paint);
+  text-align: center;
+}
+
+.fraction span + span {
+  margin-top: 0.14em;
+  padding-top: 0.18em;
+  border-top: 0.12em solid;
+}
+
+/* Four digits fit in a third of the narrowest phones. */
+@media (max-width: 22rem) {
+  .fraction {
+    font-size: 1.1rem;
+  }
+}
+
+.none {
+  font-size: 0.9375rem;
+}
+
+/* --- What moves ------------------------------------------------------------ */
+
+/* Confetti flies over the page, and only for those who like things to move. */
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  width: 0.6rem;
+  height: 0.95rem;
+  border-radius: 0.15rem;
+  background: var(--cherry);
+}
+
+.confetti i:nth-child(6n + 1) {
+  background: var(--lemon);
+}
+
+.confetti i:nth-child(6n + 2) {
+  background: var(--teal);
+}
+
+.confetti i:nth-child(6n + 3) {
+  background: var(--tangerine);
+}
+
+.confetti i:nth-child(6n + 4) {
+  background: var(--violet);
+}
+
+.confetti i:nth-child(6n + 5) {
+  background: var(--white);
+}
+
+.confetti i:nth-child(4n) {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+
+.confetti i:nth-child(5n) {
+  width: 1.3rem;
+  height: 1.3rem;
+  clip-path: polygon(50% 0, 63% 34%, 99% 35%, 70% 57%, 80% 92%, 50% 71%, 20% 92%, 30% 57%, 1% 35%, 37% 34%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .confetti {
+    display: block;
+  }
+
+  .confetti i {
+    animation: fly 2.3s var(--wait) both;
+  }
+
+  button,
+  .key {
+    transition:
+      transform 90ms,
+      box-shadow 90ms;
+  }
+
+  .option {
+    transition: transform 260ms cubic-bezier(0.3, 2.2, 0.5, 1);
+  }
+
+  /* Until one is taken, the tickets hop in turn, three times and no more. */
+  .booth:not(:has(:checked, :disabled)) .option {
+    animation: hop 2.4s ease-in-out 1s 3;
+  }
+
+  .booth .choice:nth-child(2) .option {
+    animation-delay: 1.15s;
+  }
+
+  .booth .choice:nth-child(3) .option {
+    animation-delay: 1.3s;
+  }
+
+  .booth .choice:nth-child(4) .option {
+    animation-delay: 1.45s;
+  }
+
+  .door svg {
+    transition: transform 260ms cubic-bezier(0.3, 2.2, 0.5, 1);
+  }
+
+  @media (hover: hover) {
+    button:not(.quiet, .door, :active):hover,
+    .key:not(:active):hover {
+      transform: translateY(-0.15rem);
+      box-shadow: 0 0.45rem 0 var(--candy-edge);
+    }
+
+    .choice:hover .option,
+    a.option:hover {
+      transform: rotate(-3deg) scale(1.06);
+    }
+
+    .door:hover svg {
+      transform: scale(1.05, 1.07);
+    }
+
+    .home:hover .wheel,
+    .big-wheel:hover .wheel {
+      animation: spin 2.4s cubic-bezier(0.15, 0.7, 0.2, 1);
+    }
+  }
+
+  /* Who is behind the door pops up from below, and the goat that was behind
+     yours shakes its head. */
+  .popup {
+    animation: pop-up 520ms cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+  }
+
+  .head {
+    transform-box: fill-box;
+    transform-origin: 50% 90%;
+    animation: var(--sway, none) 1.6s 400ms ease-in-out;
+  }
+
+  .door .goat {
+    --sway: sway;
+  }
+
+  .rosette {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pin-on 420ms cubic-bezier(0.3, 2, 0.5, 1) backwards;
+  }
+
+  .burst {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: burst 2.4s cubic-bezier(0.1, 0.8, 0.3, 1);
+  }
+
+  /* The lights run while you make up your mind, while the rounds play by
+     themselves, and while there is confetti in the air. */
+  .stage:has(.picked) .awning .bulb,
+  .stage:has([aria-live="off"]) .awning .bulb,
+  body:has(> .confetti) .awning .bulb {
+    animation: run 560ms ease-in-out 24 alternate;
+  }
+
+  body:has(> .confetti) .tallies .field {
+    animation: shine 600ms ease-in-out 4 alternate;
+  }
+
+  .stage .awning .bulb:nth-child(even) {
+    animation-delay: -560ms;
+  }
+
+  /* The stars twinkle a few times when the page opens, and then hold still. */
+  .stars path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle 1.5s ease-in-out 6 alternate;
+  }
+
+  .stars path:nth-child(2n) {
+    animation-delay: -1.1s;
+  }
+
+  .stars path:nth-child(3n) {
+    animation-delay: -0.5s;
+  }
+
+  body:has(> .confetti) .mark .wheel {
+    animation: spin 2.4s cubic-bezier(0.15, 0.7, 0.2, 1);
+  }
+
+  .opening div {
+    animation: deal 520ms cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  }
+
+  .opening div:nth-child(2) {
+    animation-delay: 160ms;
+  }
+
+  .opening div:nth-child(3) {
+    animation-delay: 320ms;
+  }
+}
+
+/* Up in a rush, then down with a flutter. */
+@keyframes fly {
+  from {
+    transform: scale(0);
+    animation-timing-function: cubic-bezier(0.1, 0.8, 0.4, 1);
+  }
+
+  30% {
+    transform: translate(calc(0.8 * var(--x)), var(--up)) rotate3d(1, 0.5, 0.8, calc(0.4 * var(--turn)));
+    animation-timing-function: cubic-bezier(0.45, 0, 0.8, 0.6);
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--down)) rotate3d(1, 0.5, 0.8, var(--turn));
+  }
+}
+
+@keyframes pop-up {
+  from {
+    transform: translateY(45%);
+  }
+}
+
+@keyframes sway {
+  20%,
+  60% {
+    transform: rotate(-9deg);
+  }
+
+  40%,
+  80% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes pin-on {
+  from {
+    transform: scale(0) rotate(-120deg);
+  }
+}
+
+@keyframes burst {
+  from {
+    transform: scale(0.2) rotate(-200deg);
+  }
+}
+
+@keyframes run {
+  from {
+    opacity: 0.35;
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.5;
+    transform: scale(0.55) rotate(-20deg);
+  }
+}
+
+@keyframes shine {
+  to {
+    filter: brightness(1.35);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1080deg);
+  }
+}
+
+@keyframes hop {
+  0%,
+  22%,
+  100% {
+    transform: none;
+  }
+
+  9% {
+    transform: translateY(-0.4rem) rotate(-3deg);
+  }
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(3rem) rotate(-12deg);
+  }
+}
+
+/* --- The proof ------------------------------------------------------------- */
+
+/* The party stops here: a plain sheet, large type and nothing that moves. */
+details {
+  margin-top: 0.75rem;
+  border-radius: 1.25rem;
+  background: var(--stall);
+}
+
+section + details {
+  margin-top: 3rem;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 1.25rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A round sign that points to what opens. */
+summary::before {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: conic-gradient(from 240deg at 72% 50%, var(--coal) 60deg, #35092f00 0) 45% 50% / 44% 60% no-repeat, var(--lemon);
+  content: "";
+}
+
+details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+/* The STIX files are named only inside an open <details>, so a browser has
+   no reason to fetch them before a reader opens one. */
+details[open] .proof {
+  font-family: var(--proof);
+}
+
+details[open] math {
+  font-family: "STIX Two Math", math;
+}
+
+.proof {
+  padding: 0.5rem 1.1rem 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.proof p,
+.proof li {
+  max-width: none;
+  margin-bottom: 1rem;
+}
+
+.proof h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+/* A wide equation scrolls inside its wrapper. The <math> element itself gets
+   no width and no overflow: iOS Safari and narrow screens break it. */
+.math-block {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+
+/* Set from the left, like the text around it. Chromium centres a block of
+   math whatever its text-align, so there it is laid out inline in its
+   wrapper; a browser that does not know the value keeps it centred. */
+math[display="block"] {
+  display: inline math;
+  math-style: normal;
+  margin: 0;
+  text-align: left;
+}
+
+.math-block mtd {
+  padding: 0.2em 0.5em 0.2em 0;
+  text-align: left;
+}
+
+/* --- Page foot ------------------------------------------------------------- */
+
+footer {
+  margin-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.neighbours a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-right: 1.5rem;
+}
+
+/* --- Landing page ---------------------------------------------------------- */
+
+/* Behind the first stall, the upper half of a wheel of twelve. */
+.big-wheel {
+  display: block;
+  width: min(80%, 20rem);
+  margin: 1.75rem auto 0;
+}
+
+.big-wheel + .stage {
+  margin-top: 0;
+}
+
+.puzzles {
+  display: grid;
+  gap: 1rem;
+}
+
+/* A puzzle in the list is an admission ticket, and the whole of it is a link. */
+.puzzles li {
+  --stub: 6.75rem;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: var(--stub) 1fr;
+  align-items: center;
+  min-height: 6.5rem;
+  color: var(--coal);
+  filter: drop-shadow(0 0.25rem 0 var(--lemon-edge));
+}
+
+.puzzles li::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle, #35092f80 1.6px, #35092f00 2.1px) calc(var(--stub) - 4px) 0 / 8px 10px repeat-y,
+    linear-gradient(90deg, var(--white) var(--stub), var(--lemon) 0);
+  mask:
+    radial-gradient(circle at var(--stub) 0, #0000 0.6rem, #000 calc(0.6rem + 0.5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at var(--stub) 100%, #0000 0.6rem, #000 calc(0.6rem + 0.5px)) bottom / 100% 51% no-repeat;
+  content: "";
+}
+
+.puzzles div {
+  padding: 0.9rem 1rem 0.9rem 1.1rem;
+  line-height: 1.4;
+}
+
+.puzzles a {
+  font: 1.25rem/1.2 var(--paint);
+  text-decoration: none;
+}
+
+.puzzles a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  content: "";
+}
+
+.puzzles a:focus-visible {
+  outline: none;
+}
+
+.puzzles a:focus-visible::after {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.emblem {
+  width: 5.25rem;
+  margin: auto;
+}
+
+/* --- No such page ----------------------------------------------------------- */
+
+.lost {
+  text-align: center;
+}
+
+.lost .door {
+  width: 13rem;
+  margin: 1.5rem auto;
+}
+
+.lost .door text {
+  font-size: 11px;
+}

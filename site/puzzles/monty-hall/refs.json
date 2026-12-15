@@ -1,0 +1,39 @@
+[
+  {
+    "kind": "wikipedia",
+    "title": "Monty Hall problem",
+    "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem"
+  },
+  {
+    "kind": "primary",
+    "authors": "Selvin, S.",
+    "year": 1975,
+    "title": "A problem in probability",
+    "comment": "letter to the editor, where the puzzle was first posed",
+    "source": "The American Statistician",
+    "locator": "29(1), 67",
+    "doi": "10.1080/00031305.1975.10479121",
+    "crossrefTitle": "Letters to the Editor"
+  },
+  {
+    "kind": "primary",
+    "authors": "Selvin, S.",
+    "year": 1975,
+    "title": "On the Monty Hall problem",
+    "comment": "letter to the editor, which gives the puzzle its name",
+    "source": "The American Statistician",
+    "locator": "29(3), 134",
+    "doi": "10.1080/00031305.1975.10477398",
+    "crossrefTitle": "Letters to the Editor"
+  },
+  {
+    "kind": "primary",
+    "authors": "Rosenthal, J. S.",
+    "year": 2008,
+    "title": "Monty Hall, Monty Fall, Monty Crawl",
+    "comment": "what changes when the host guesses",
+    "source": "Math Horizons",
+    "locator": "16(1), 5–7",
+    "doi": "10.1080/10724117.2008.11974778"
+  }
+]
