@@ -575,7 +575,6 @@ legend,
 }
 
 .rooms {
-  margin-top: 1rem;
   text-wrap: pretty;
 }
 
@@ -583,6 +582,7 @@ legend,
    scrolled to its end would slide away under the thumb. */
 #resize:not([hidden]) ~ .rooms {
   min-height: 8.5rem;
+  margin-top: 1rem;
 }
 
 .counts b {
