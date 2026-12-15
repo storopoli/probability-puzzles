@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "wikipedia",
+    "title": "Gambler's ruin",
+    "url": "https://en.wikipedia.org/wiki/Gambler%27s_ruin"
+  },
+  {
+    "kind": "primary",
+    "authors": "Huygens, C.",
+    "year": 1657,
+    "title": "De ratiociniis in ludo aleae",
+    "comment": "the last of the five problems at the end is this one, with three dice and 12 coins each; he gives the odds and leaves the proof to the reader",
+    "source": "F. van Schooten, Exercitationum mathematicarum libri quinque",
+    "url": "https://archive.org/details/DeRatiociniisInLudoAleae"
+  },
+  {
+    "kind": "primary",
+    "authors": "Edwards, A. W. F.",
+    "year": 1983,
+    "title": "Pascal's problem: the 'gambler's ruin'",
+    "comment": "on Pascal, who posed the puzzle and solved it before Huygens",
+    "source": "International Statistical Review",
+    "locator": "51(1), 73–79",
+    "doi": "10.2307/1402732"
+  }
+]

@@ -261,7 +261,7 @@ button:active,
 }
 
 /* Once a longer run is on offer, that is the one to press first. */
-.stage:has(#player:not([hidden])) :is(#fill, #open) {
+.stage:has(#player:not([hidden])) :is(#fill, #open, #flip) {
   --candy: var(--teal);
   --candy-edge: var(--teal-edge);
   color: var(--coal);
@@ -972,7 +972,7 @@ legend,
 }
 
 /* As wide for every label, so that the actions next to it keep their places. */
-[data-entry*="sticker-album"] #player .pink-key {
+:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"]) #player .pink-key {
   min-width: 15rem;
 }
 
@@ -1067,7 +1067,8 @@ legend,
   stroke-width: 3;
 }
 
-.curve text {
+.curve text,
+#ends text {
   fill: var(--ink);
   font-size: 14px;
   font-weight: 600;
@@ -1079,6 +1080,83 @@ legend,
   margin-top: 0.75rem;
   font-weight: 700;
   text-wrap: pretty;
+}
+
+/* --- Gambler's ruin ----------------------------------------------------------- */
+
+[data-entry*="gamblers-ruin"] .awning .cherry {
+  fill: var(--tangerine);
+}
+
+[data-entry*="gamblers-ruin"] figure {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+/* Your coins, the coin in the air, and those of the house. */
+.table {
+  display: grid;
+  grid-template-columns: 1fr 4.5rem 1fr;
+  align-items: center;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.table p {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.table b {
+  display: block;
+  font: 2rem/1.1 var(--paint);
+}
+
+.coin {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.milling {
+  fill: none;
+  stroke: var(--lemon-edge);
+  stroke-width: 3;
+}
+
+:is(#heads, #sad) .grin {
+  stroke-width: 4;
+}
+
+#flip {
+  display: block;
+  min-width: 13rem;
+  min-height: 3rem;
+  margin: 0.75rem auto 1rem;
+}
+
+/* A path has the colour of the line it ends on. The others are thin, so that
+   they are seen through one another. */
+.lost,
+.won {
+  fill: none;
+  stroke: light-dark(var(--tangerine-edge), var(--tangerine));
+  stroke-width: 1;
+  stroke-linejoin: round;
+  opacity: 0.4;
+}
+
+.won {
+  stroke: light-dark(var(--teal-edge), var(--teal));
+  stroke-width: 1.5;
+  opacity: 0.8;
+}
+
+.lost.line,
+.won.line {
+  stroke-width: 3;
+  opacity: 1;
 }
 
 .hole {
@@ -1520,6 +1598,11 @@ h2[tabindex] {
     animation: shine 600ms ease-out;
   }
 
+  /* A coin goes up, turns over a few times and comes down on its side. */
+  .tossed {
+    animation: flip 480ms cubic-bezier(0.3, 0.3, 0.6, 1);
+  }
+
   /* And the guests toss their hats. */
   body:has(> .confetti) .people {
     --cheer: toss;
@@ -1635,6 +1718,16 @@ h2[tabindex] {
 @keyframes toss {
   to {
     transform: translateY(-9px) rotate(24deg);
+  }
+}
+
+@keyframes flip {
+  from {
+    transform: rotateX(1080deg);
+  }
+
+  45% {
+    transform: translateY(-2.5rem) rotateX(500deg) scale(1.15);
   }
 }
 

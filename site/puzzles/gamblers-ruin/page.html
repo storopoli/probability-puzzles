@@ -1,0 +1,92 @@
+<!-- art -->
+<svg hidden>
+  <g id="heads">
+    <circle class="lemon" r="29"/>
+    <circle class="milling" r="29"/>
+    <circle class="pupil" cx="-8.500" cy="-6" r="3.600"/>
+    <circle class="pupil" cx="8.500" cy="-6" r="3.600"/>
+    <path class="grin" d="M-13 5Q0 20 13 5"/>
+  </g>
+  <g id="tails">
+    <circle class="lemon" r="29"/>
+    <circle class="milling" r="29"/>
+    <path class="pupil" d="M0-19L19-3H14V15H-14V-3H-19Z"/>
+    <path class="lemon" d="M-5 15V3H5V15Z"/>
+  </g>
+  <g id="you"><use href="#heads" transform="scale(0.36)"/></g>
+  <g id="ends">
+    <path class="won line" d="M14 30H346"/>
+    <path class="lost line" d="M14 230H346"/>
+    <text x="14" y="14">The house is broke</text>
+    <text x="14" y="256">You are broke</text>
+  </g>
+  <g id="sad" transform="scale(0.36)">
+    <circle class="tangerine" r="29"/>
+    <circle class="milling" r="29"/>
+    <circle class="pupil" cx="-8.500" cy="-4" r="3.600"/>
+    <circle class="pupil" cx="8.500" cy="-4" r="3.600"/>
+    <path class="grin" d="M-12 15Q0 3 12 15"/>
+  </g>
+</svg>
+
+<!-- emblem -->
+<svg class="emblem" viewBox="0 0 96 76" aria-hidden="true">
+  <path class="teal" d="M4 4H92V11H4Z"/>
+  <path class="pink" d="M4 65H92V72H4Z"/>
+  <path class="violet" d="M8 47L20 35L27 42L41 24L53 39L59 33L83 61L76 66L58 44L52 50L41 36L28 53L20 45L13 52Z"/>
+  <circle class="lemon" cx="78" cy="56" r="11"/>
+  <circle class="pupil" cx="74.500" cy="54" r="1.600"/>
+  <circle class="pupil" cx="81.500" cy="54" r="1.600"/>
+  <path class="pupil" d="M73.500 61.500Q78 56 82.500 61.500Q78 58.500 73.500 61.500Z"/>
+</svg>
+
+<!-- stage -->
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="Your coins, a coin to flip, the coins of the house, and the path of your coins between two lines: you are broke, and the house is broke">
+  <div class="table" id="table">{{first.table}}</div>
+  <button type="button" class="pink-key" id="flip">Flip the coin</button>
+  <div id="chart">{{first.chart}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+</figure>
+
+<!-- static -->
+<figure>
+  <div class="table">{{last.table}}</div>
+  {{last.chart}}
+  <figcaption>The paths of 200 gamblers with 10 coins each, against a house with 90. The thick one is another game.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>A fair coin gives as much as it takes, so on average you end where you began, with 10 coins. But a game can only end at 0 or at 100. To average 10, it must end at 100 exactly 1 time in 10.</p>
+<p>So your chance is your share of all the coins: 10 in 100. A game takes 900 flips on average, but half of them are over within 220.</p>
+
+<!-- changed-answer -->
+<div data-rule="50/49">
+  <p>With 50 coins each and a coin that lands your way 49% of the time, you go broke 88% of the time. Each flip costs you only a fiftieth of a coin on average. But a game takes 1,904 flips on average, and that adds up to 38 of your 50 coins.</p>
+</div>
+<div data-rule="50/50">
+  <p>With 50 coins each and a fair coin, you and the house have the same chance. It takes 2,500 flips on average to see who goes broke.</p>
+</div>
+<div data-rule="10/49">
+  <p>With 10 coins against 90 and a coin that lands your way 49% of the time, you go broke 99% of the time. Each flip costs you only a fiftieth of a coin on average. But a game takes 454 flips on average, and that adds up to 9 of your 10 coins.</p>
+</div>
+
+<!-- rules -->
+<p>Share the coins out evenly, 50 each. Then take a coin that lands your way only 49 times in 100. You would hardly notice. How often do you go broke now?</p>
+<fieldset class="live">
+  <legend>Your coins, out of 100</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="coins" value="10" checked><span class="option">10</span></label>
+    <label class="choice"><input type="radio" name="coins" value="50"><span class="option">50</span></label>
+  </div>
+</fieldset>
+<fieldset class="live">
+  <legend>How often the coin lands your way</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="percent" value="50" checked><span class="option">50%</span></label>
+    <label class="choice"><input type="radio" name="percent" value="49"><span class="option">49%</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Play again from the first flip</a></p>
+</fieldset>
