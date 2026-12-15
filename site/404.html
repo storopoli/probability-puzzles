@@ -4,10 +4,13 @@
 {{head}}
 </head>
 <body>
+{{art}}
 <header></header>
-<main>
+<main class="lost">
 <h1 class="title">{{t.notFoundTitle}}</h1>
-<p>{{t.notFound}} <a class="skip" id="home" href="./">{{t.notFoundLink}}</a></p>
+<div class="door"><svg viewBox="0 0 100 150" aria-hidden="true"><g class="goat"><use href="#goat"/><text x="50" y="32" text-anchor="middle">404</text></g></svg></div>
+<p>{{t.notFound}}</p>
+<p><a class="key" id="home" href="./">{{t.notFoundLink}}</a></p>
 </main>
 </body>
 </html>

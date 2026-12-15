@@ -1,5 +1,8 @@
-Rubik
-Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik)
+Chango
+Copyright (c) 2011 Fontstage (info@fontstage.com), with Reserved Font Name "Chango"
+
+Figtree
+Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 
 STIX Two Text and STIX Two Math
 Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)

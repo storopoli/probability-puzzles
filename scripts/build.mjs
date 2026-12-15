@@ -88,13 +88,75 @@ export function renderReference(ref) {
 const optionValue = ({ num, den }) => `${num}-${den}`;
 const optionLabel = ({ num, den }) => `${num} in ${den}`;
 
-/** The site's mark: two discs and the part they share. */
-const MARK =
-  '<svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><circle class="blue" cx="16" cy="16" r="14"/><circle class="yellow" cx="32" cy="16" r="14"/><path class="both" d="M24 4.5A14 14 0 0 1 24 27.5A14 14 0 0 1 24 4.5Z"/></svg>';
+const round = (x) => Number(x.toFixed(1));
+
+/**
+ * A prize wheel around (0, 0): wedges in three colours, a rim with a peg at
+ * every join, and a hub. The small one is the site's mark, and the one on the
+ * landing page has a wedge for each of the twelve puzzles.
+ */
+function renderWheel(wedges) {
+  const at = (i, r) => {
+    const angle = (2 * Math.PI * i) / wedges;
+    return `${round(r * Math.sin(angle))} ${round(-r * Math.cos(angle))}`;
+  };
+  const each = (draw) => Array.from({ length: wedges }, (_, i) => draw(i)).join("");
+  const colours = ["pink", "lemon", "teal"];
+  return `<g class="wheel"><circle class="rim" r="50"/>${each(
+    (i) => `<path class="${colours[i % 3]}" d="M0 0L${at(i, 42)}A42 42 0 0 1 ${at(i + 1, 42)}Z"/>`,
+  )}${each((i) => {
+    const [cx, cy] = at(i, 46).split(" ");
+    return `<circle class="bulb" cx="${cx}" cy="${cy}" r="${wedges > 6 ? 1.6 : 3}"/>`;
+  })}<circle class="rim" r="11"/><circle class="lemon" r="6"/></g>`;
+}
+
+/** What the wheel stops at. */
+const POINTER = '<path class="pointer" d="M-9-56H9L0-37Z"/>';
+
+const MARK = `<svg class="mark" viewBox="-52 -58 104 110" aria-hidden="true">${renderWheel(6)}${POINTER}</svg>`;
+
+/** Only its upper half shows, behind the first stall of the landing page. */
+const WHEEL = `<svg class="big-wheel" viewBox="-54 -58 108 62" aria-hidden="true">${renderWheel(12)}${POINTER}</svg>`;
+
+/** Stars with four points, as [x, y, size, colour]. */
+const STARS = `<svg class="stars" viewBox="0 0 104 60" aria-hidden="true">${[
+  [84, 20, 15, "lemon"],
+  [56, 12, 7, "pink"],
+  [64, 40, 9, "teal"],
+  [96, 48, 6, "violet"],
+  [34, 26, 5, "lemon"],
+  [12, 14, 4, "tangerine"],
+]
+  .map(([x, y, r, colour]) => {
+    const q = round(r / 6);
+    return `<path class="${colour}" d="M${x} ${y - r}Q${x + q} ${y - q} ${x + r} ${y}Q${x + q} ${y + q} ${x} ${y + r}Q${x - q} ${y + q} ${x - r} ${y}Q${x - q} ${y - q} ${x} ${y - r}Z"/>`;
+  })
+  .join("")}</svg>`;
+
+/** The striped roof of a stall, with a bulb where two scallops meet. */
+function renderAwning(stripes = 11) {
+  const width = 32;
+  const colour = (i) => (i % 2 ? "cloth" : "cherry");
+  const each = (count, draw) => Array.from({ length: count }, (_, i) => draw(i)).join("");
+  return `<svg class="awning" viewBox="0 0 ${stripes * width} 50" aria-hidden="true">${each(
+    stripes,
+    (i) => {
+      const x = i * width;
+      // The roof narrows a little towards the top, as a canopy does.
+      const top = (edge) => round(16 + (edge * (stripes * width - 32)) / (stripes * width));
+      return `<path class="${colour(i)}" d="M${top(x)} 0H${top(x + width)}L${x + width} 26V32A16 16 0 0 1 ${x} 32V26Z"/>`;
+    },
+  )}<path class="fold" d="M0 26H${stripes * width}V30H0Z"/>${each(
+    stripes + 1,
+    (i) => `<circle class="bulb" cx="${Math.min(Math.max(i * width, 5), stripes * width - 5)}" cy="33" r="4"/>`,
+  )}</svg>`;
+}
+
+const AWNING = renderAwning();
 
 function renderPlayer() {
   return `<div class="controls">
-    <button type="button" data-action="play"></button>
+    <button type="button" class="pink-key" data-action="play"></button>
     <button type="button" class="quiet" data-action="skip">${strings.skipToResult}</button>
     <button type="button" class="quiet" data-action="reset">${strings.reset}</button>
   </div>`;
@@ -121,9 +183,10 @@ function renderHead({ title, description, up, entry }) {
 <meta property="og:type" content="website">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description)}">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1f">
-<link rel="preload" href="${up}fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#c9f4ee">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#35092f">
+<link rel="preload" href="${up}fonts/chango.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${up}fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}styles.css">
 <noscript><link rel="stylesheet" href="${up}noscript.css"></noscript>
 <link rel="icon" type="image/svg+xml" href="${up}icon.svg">
@@ -174,6 +237,8 @@ function renderPuzzle(puzzle, previous, next) {
       entry: `puzzles/${puzzle.slug}/main.js`,
     }),
     mark: MARK,
+    stars: STARS,
+    awning: AWNING,
     title: escapeHtml(puzzle.title),
     question: escapeHtml(puzzle.question),
     guess: { prompt: escapeHtml(puzzle.guess.prompt), options: options.join("") },
@@ -212,6 +277,9 @@ function renderHome(puzzles) {
   return fill(read(SITE, "index.html"), {
     t: strings,
     mark: MARK,
+    stars: STARS,
+    wheel: WHEEL,
+    awning: AWNING,
     head: renderHead({
       title: strings.siteName,
       description: strings.siteDescription,
@@ -236,7 +304,9 @@ function renderNotFound() {
   });
   const oneDeeper = `<link rel="stylesheet" href="../styles.css">
 <script type="module" src="../lib/boot.js"></script>`;
-  return fill(read(SITE, "404.html"), { t: strings, head: `${head}\n${oneDeeper}` });
+  // Whoever opens a door with nothing behind it gets the goat of Monty Hall.
+  const { art } = splitParts(read(SITE, "puzzles/monty-hall/page.html"));
+  return fill(read(SITE, "404.html"), { t: strings, art, head: `${head}\n${oneDeeper}` });
 }
 
 const listFiles = (folder) =>

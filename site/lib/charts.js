@@ -19,7 +19,7 @@ function rowsFor(count, height) {
 }
 
 /**
- * One dot per trial: successes filled from the left, then failures as rings.
+ * One bulb per trial: the lit ones, successes, from the left, then the unlit.
  *
  * Up to ten trials are a tally with room for ten. From there on the dots
  * shrink to fill the width, so the place where the filled dots end is the
@@ -32,13 +32,13 @@ function rowsFor(count, height) {
  * @param {object} field
  * @param {number} field.hits successes
  * @param {number} field.trials trials
- * @param {string} field.tone the colour of a success: blue, yellow or fog
+ * @param {string} field.tone the colour of a success: pink, lemon or fog
  * @param {number[]} field.marks shares to mark, between 0 and 1
  */
 export function dotField({ hits, trials, tone, marks }) {
   const isShort = isTally(trials);
-  const height = isShort ? ROW : 2 * ROW;
   const dots = Math.min(trials, DOT_LIMIT);
+  const height = ROW * (isShort ? 1 : dots < 100 ? 2 : 4);
   const filled = trials > dots ? Math.round((hits / trials) * dots) : hits;
   const rows = isShort ? 1 : rowsFor(dots, height);
   const pitch = isShort ? ROW : WIDTH / Math.ceil(dots / rows);
@@ -67,8 +67,9 @@ export function dotField({ hits, trials, tone, marks }) {
     isShort
       ? path("slot", 5, columns(trials, SLOTS))
       : `<path class="mark" d="${marks.map((m) => `M${round(m * WIDTH)} 0V${round(rows * pitch)}`).join("")}"/>`,
-    path("ring", size, columns(0, dots)),
+    path(`${tone} rim`, size, columns(0, filled)),
     path(tone, size - 2 * outline, columns(0, filled)),
+    path("ring", size, columns(filled, dots)),
     path("gap", size - 2 * outline, columns(filled, dots)),
     "</svg>",
   ].join("");

@@ -5,7 +5,7 @@
 </head>
 <body>
 {{art}}
-<header><a class="home" href="../">{{mark}}{{t.siteName}}</a></header>
+<header><a class="home" href="../">{{mark}}{{t.siteName}}</a>{{stars}}</header>
 <main>
 <h1 class="title">{{title}}</h1>
 <p class="question">{{question}}</p>
@@ -18,10 +18,12 @@
 </div>
 
 <section class="stage live" id="stage">
+{{awning}}
 {{stage}}
 </section>
 <noscript>
 <section class="stage">
+{{awning}}
 {{static}}
 </section>
 </noscript>

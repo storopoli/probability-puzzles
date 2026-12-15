@@ -27,15 +27,14 @@ export function start(document, window) {
     replay: game.queueRounds,
     reset: game.restart,
     render,
+    onEnd: () => page.celebrate($("tallies")),
   });
 
   function render() {
     const isPlaying = player.isPlaying();
     const round = isPlaying ? null : state.round;
     setText($("status"), isPlaying ? words.playing : words.prompt(round));
-    doors.forEach((door, i) => {
-      door.innerHTML = doorSvg(round, i);
-    });
+    doors.forEach((door, i) => setText(door, doorSvg(round, i), "innerHTML"));
     for (const choice of CHOICES) $(choice).hidden = !game.isUndecided();
     setEnabled(runButtons, !game.isUndecided());
 
@@ -58,8 +57,11 @@ export function start(document, window) {
   /** A move stops the automatic rounds, changes the game and draws it. */
   const move = (change) => (value) => {
     player.pause();
+    const { rounds } = state;
     change(value);
     player.draw();
+    const { outcome, final } = state.round ?? {};
+    if (state.rounds > rounds && outcome === "won") page.celebrate(doors[final]);
   };
 
   doors.forEach((door, i) => door.addEventListener("click", move(() => game.tapDoor(i))));

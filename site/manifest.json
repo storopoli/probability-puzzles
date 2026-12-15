@@ -26,8 +26,8 @@
   "id": "./",
   "scope": "./",
   "display": "standalone",
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#35092f",
+  "background_color": "#35092f",
   "dir": "ltr",
   "lang": "en"
 }
