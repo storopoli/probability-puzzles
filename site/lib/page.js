@@ -89,6 +89,8 @@ export function openPage(document, window) {
       $("fractions").classList.toggle("opening", isRevealed && $("answer").hidden);
       $("answer").hidden = !isRevealed;
       $("show-answer").hidden = isRevealed;
+      // Another set of rules, the proof and the reading come after the answer.
+      $("more").hidden = !isRevealed && !isChanged;
       $("answer-main").hidden = isChanged;
       $("answer-changed").hidden = !isChanged;
       const [num, den] = (guess ?? "").split("-");
@@ -103,9 +105,9 @@ export function openPage(document, window) {
 
 /**
  * A player tied to the buttons inside `root`, found by data-action: play,
- * step, skip, reset and speed. A page leaves out the ones it does not need.
- * The run pauses when `root` leaves the screen, and starts at half speed
- * when the reader prefers reduced motion.
+ * step, skip and reset. A page leaves out the ones it does not need. The run
+ * pauses when `root` leaves the screen, and goes at half speed when the
+ * reader prefers reduced motion.
  *
  * @param {object} options those of createPlayer(), and:
  * @param {string} options.label the Play button before a run starts
@@ -113,11 +115,9 @@ export function openPage(document, window) {
  */
 export function wirePlayer(window, { root, label, isWaiting, ...run }) {
   const control = (action) => root.querySelector(`[data-action="${action}"]`);
-  const speed = control("speed");
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) speed.value = "0.5";
   const player = createPlayer({
     ...run,
-    speed: Number(speed.value),
+    speed: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.5 : 1,
     now: () => window.performance.now(),
     requestFrame: (tick) => window.requestAnimationFrame(tick),
     cancelFrame: (frame) => window.cancelAnimationFrame(frame),
@@ -126,7 +126,6 @@ export function wirePlayer(window, { root, label, isWaiting, ...run }) {
       setText(control("play"), player.isPlaying() ? strings.pause : idle);
     },
   });
-  speed.addEventListener("change", () => player.setSpeed(Number(speed.value)));
   for (const action of ["play", "step", "skip", "reset"]) {
     control(action)?.addEventListener("click", player[action]);
   }

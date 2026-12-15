@@ -25,13 +25,15 @@ export function doorSvg(round, door) {
   return `<svg viewBox="0 0 100 140" role="img" aria-label="${words.door(door, content, isYours)}"><g class="${state}${tone ? ` ${tone}` : ""}${isYours ? " yours" : ""}"><use href="#${content || "closed"}"/><text x="54" y="62" text-anchor="middle">${door + 1}</text></g></svg>`;
 }
 
-/** The readout and the rows of dots, with marks to read long runs against. */
-export function tallies({ host, rounds, voided, stay, switch: switched }) {
+/** The readout and a row of dots for what has been played. */
+export function tallies({ rounds, voided, stay, switch: switched }) {
   const row = (text, hits, trials, tone) =>
-    `<p>${text}</p>${dotField({ hits, trials, tone, marks: MARKS })}${isTally(trials) ? "" : AXIS}`;
+    trials
+      ? `<p>${text}</p>${dotField({ hits, trials, tone, marks: MARKS })}${isTally(trials) ? "" : AXIS}`
+      : "";
   return [
     row(words.tally("Switched", switched), switched.won, switched.played, "blue"),
     row(words.tally("Stayed", stay), stay.won, stay.played, "yellow"),
-    host === "guesses" ? row(words.voided(voided), voided, rounds, "fog") : "",
+    row(words.voided(voided), voided, voided && rounds, "fog"),
   ].join("");
 }

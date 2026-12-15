@@ -3,3 +3,8 @@
 .live {
   display: none;
 }
+
+/* What a played game would have opened is open from the start. */
+#more[hidden] {
+  display: block !important;
+}

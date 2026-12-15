@@ -93,13 +93,9 @@ const MARK =
   '<svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><circle class="blue" cx="16" cy="16" r="14"/><circle class="yellow" cx="32" cy="16" r="14"/><path class="both" d="M24 4.5A14 14 0 0 1 24 27.5A14 14 0 0 1 24 4.5Z"/></svg>';
 
 function renderPlayer() {
-  const speeds = Object.entries(strings.speeds)
-    .sort(([a], [b]) => a - b)
-    .map(([value, name]) => `<option value="${value}"${value === "1" ? " selected" : ""}>${name}</option>`);
   return `<div class="controls">
     <button type="button" data-action="play"></button>
     <button type="button" class="quiet" data-action="skip">${strings.skipToResult}</button>
-    <select data-action="speed" aria-label="${strings.speed}">${speeds.join("")}</select>
     <button type="button" class="quiet" data-action="reset">${strings.reset}</button>
   </div>`;
 }

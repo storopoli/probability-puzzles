@@ -29,16 +29,12 @@ export const words = {
 
   roundsToGo: (n) =>
     n === 1
-      ? "Play one more round, then let the page play 1,000."
-      : `Play ${n} rounds, then let the page play 1,000.`,
+      ? "One more round, and the page can play 1,000 for you."
+      : `${n} more rounds, and the page can play 1,000 for you.`,
 
   /** The readout: one sentence above each row of dots. */
-  tally: (name, { won, played }) =>
-    played
-      ? `${name} ${times(played)}, won ${formatNumber(won)}.`
-      : `${name}: no rounds yet.`,
-  voided: (n) =>
-    n ? `The host showed the car ${times(n)}.` : "The host has not shown the car.",
+  tally: (name, { won, played }) => `${name} ${times(played)}, won ${formatNumber(won)}.`,
+  voided: (n) => `The host showed the car ${times(n)}.`,
 
   door: (door, content, isYours) =>
     `Door ${door + 1}, ${content ? `open: ${content}` : "closed"}${isYours ? ", yours" : ""}`,

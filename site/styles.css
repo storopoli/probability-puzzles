@@ -472,8 +472,18 @@ legend,
   }
 }
 
-.tallies {
+/* Stay and Switch come and go, and what is below them stays where it is. */
+.moves {
+  min-height: 3rem;
+}
+
+.tallies:not(:empty) {
   margin-top: 1.5rem;
+}
+
+.stage .note,
+footer {
+  font-size: 0.9375rem;
 }
 
 .tallies p {
@@ -608,6 +618,22 @@ figcaption {
     animation: settle 220ms ease-out;
   }
 
+  /* A car you won comes out with a bounce. */
+  .door .car.blue,
+  .door .car.yellow {
+    animation: win 480ms ease-out;
+  }
+
+  .door svg {
+    transition: transform 120ms;
+  }
+
+  @media (hover: hover) {
+    .door:hover svg {
+      transform: translateY(-4px);
+    }
+  }
+
   .opening .fraction span {
     animation: open-up 500ms ease-out backwards;
   }
@@ -628,6 +654,16 @@ figcaption {
 @keyframes settle {
   from {
     transform: scale(0.94);
+  }
+}
+
+@keyframes win {
+  from {
+    transform: scale(0.9);
+  }
+
+  55% {
+    transform: scale(1.07);
   }
 }
 
@@ -722,7 +758,6 @@ math[display="block"] {
 footer {
   margin-top: 3rem;
   padding-bottom: 3rem;
-  font-size: 1rem;
 }
 
 .neighbours a {

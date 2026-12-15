@@ -39,13 +39,13 @@
 <p class="status" id="status" role="status">Pick a door.</p>
 <figure aria-label="Three doors, and a dot for every round played">
   <div class="doors" id="doors">{{first.doors}}</div>
-  <div class="controls">
-    <button type="button" id="stay" aria-disabled="true">Stay</button>
-    <button type="button" id="switch" aria-disabled="true">Switch</button>
+  <div class="controls moves">
+    <button type="button" id="stay" hidden>Stay</button>
+    <button type="button" id="switch" hidden>Switch</button>
   </div>
   <div class="tallies" id="tallies" aria-live="polite">{{first.tallies}}</div>
 </figure>
-<p class="note" id="to-go">Play 10 rounds, then let the page play 1,000.</p>
+<p class="note" id="to-go" hidden></p>
 <div id="player" hidden>
   <fieldset>
     <legend>In the next 1,000 rounds</legend>

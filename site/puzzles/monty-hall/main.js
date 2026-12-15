@@ -6,6 +6,8 @@ import { exact } from "./sim.js";
 import { words } from "./strings.en.js";
 import { doorSvg, tallies } from "./view.js";
 
+const CHOICES = ["stay", "switch"];
+
 export function start(document, window) {
   const page = openPage(document, window);
   const $ = (id) => document.getElementById(id);
@@ -34,13 +36,13 @@ export function start(document, window) {
     doors.forEach((door, i) => {
       door.innerHTML = doorSvg(round, i);
     });
-    setEnabled([$("stay"), $("switch")], game.isUndecided());
+    for (const choice of CHOICES) $(choice).hidden = !game.isUndecided();
     setEnabled(runButtons, !game.isUndecided());
 
     $("tallies").setAttribute("aria-live", isPlaying ? "off" : "polite");
     setText($("tallies"), tallies(state), "innerHTML");
     setText($("to-go"), words.roundsToGo(HAND_ROUNDS - state.rounds));
-    $("to-go").hidden = state.unlocked;
+    $("to-go").hidden = state.unlocked || !state.rounds;
     $("player").hidden = !state.unlocked;
 
     const { won, played } = state.switch;
@@ -63,8 +65,11 @@ export function start(document, window) {
   };
 
   doors.forEach((door, i) => door.addEventListener("click", move(() => game.tapDoor(i))));
-  for (const choice of ["stay", "switch"]) {
-    $(choice).addEventListener("click", move(() => game.decide(choice)));
+  for (const choice of CHOICES) {
+    $(choice).addEventListener("click", () => {
+      move(game.decide)(choice);
+      doors[state.round.final]?.focus(); // the button is gone
+    });
   }
   page.onChoice("strategy", (value) => {
     strategy = value;
