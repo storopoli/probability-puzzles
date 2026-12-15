@@ -171,6 +171,18 @@ describe("puzzle pages", () => {
     }
   });
 
+  it("keep the answers off the edge of their boxes without JavaScript, as far as the proof", () => {
+    const css = (file) => readFileSync(join(SITE, file), "utf8");
+    const [, side] = css("styles.css").match(/\n\.proof \{\s*padding: \S+ (\S+) /);
+    assert.ok(css("noscript.css").includes(`details > :not(summary, .proof) {\n  margin-inline: ${side};`));
+    // The rule reaches what stands directly in a box, so no text may be loose in one.
+    for (const slug of PUBLISHED) {
+      for (const [, body] of withoutScript(read(`${slug}/index.html`)).matchAll(/<\/summary>([\s\S]*?)<\/details>/g)) {
+        assert.match(body, /^\s*<(p|div|ul)[ >]/, slug);
+      }
+    }
+  });
+
   it("preload every module they use, and no font of the proof", () => {
     for (const slug of PUBLISHED) {
       const html = read(`${slug}/index.html`);

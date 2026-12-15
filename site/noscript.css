@@ -15,3 +15,12 @@
 [data-rule] {
   margin-top: 1rem;
 }
+
+/* The answers are in boxes here, and need the margins that .proof has. */
+details > :not(summary, .proof) {
+  margin-inline: 1.1rem;
+}
+
+details > :last-child:not(.proof) {
+  padding-bottom: 0.75rem;
+}
