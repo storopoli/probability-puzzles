@@ -3,7 +3,7 @@
 import { createRng } from "../../lib/rng.js";
 import { dealRound, finishRound } from "./sim.js";
 
-export const HAND_ROUNDS = 10; // played by hand before 1,000 more are offered
+export const HAND_ROUNDS = 1; // played by hand before 1,000 more are offered
 const AUTO_ROUNDS = 1000;
 
 export function createGame(seed, host) {
