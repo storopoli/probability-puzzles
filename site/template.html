@@ -10,9 +10,9 @@
 <h1 class="title">{{title}}</h1>
 <p class="question">{{question}}</p>
 
-<div class="live" id="guess">
+<div class="live booth" id="guess">
   <fieldset>
-    <legend>{{guess.prompt}}</legend>
+    <legend><span class="call">{{t.guessFirst}}</span><span class="called">{{t.guessMade}}</span> {{guess.prompt}}</legend>
     <div class="options">{{guess.options}}</div>
   </fieldset>
 </div>
