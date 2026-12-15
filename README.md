@@ -12,7 +12,7 @@ works offline, and `node --test`. No framework, nothing at runtime, no
 third-party requests. Without JavaScript, every page is a complete illustrated
 article.
 
-Monty Hall and the birthday problem are ready. The others are added one at a
+Monty Hall, the birthday problem and the sticker album are ready. The others are added one at a
 time, in the order of [`puzzles.json`](puzzles.json).
 
 ## Development
@@ -58,7 +58,7 @@ Nothing else needs to change.
 
 | File | What it holds |
 |---|---|
-| `puzzle.json` | Title, question (at most 40 words), guess, parameters, `published` |
+| `puzzle.json` | Title, question (at most 40 words), guess (fractions, or counts without a `den`), parameters, `published` |
 | `page.html` | The parts of the page, each after a `<!-- name -->` comment: `art`, `emblem`, `stage`, `static`, `answer`, `changed-answer`, `rules` |
 | `math.html` | The derivation, with LaTeX between `$…$` and `$$…$$` |
 | `refs.json` | A Wikipedia article and at least one primary source |

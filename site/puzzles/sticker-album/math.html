@@ -1,0 +1,51 @@
+<p>An album has $n$ slots. Every sticker is printed in equal numbers, so each one is equally likely to turn up. A packet holds $s$ stickers, all different, and nobody swaps. We want the average number of packets that fills the album.</p>
+
+<h3>One sticker at a time</h3>
+
+<p>Start with $s = 1$. Alice has $k$ slots full, and $n - k$ are still empty. The next sticker is new with probability</p>
+
+$$p = \frac{n - k}{n}$$
+
+<p>Let $w$ be the average number of stickers she buys until a new one turns up. She always buys one. With probability $1 - p$ it is a duplicate, and she is back where she was:</p>
+
+$$w = 1 + (1 - p)\,w, \quad \text{so} \quad w = \frac{1}{p} = \frac{n}{n - k}$$
+
+<p>The first sticker is always new, and the album is full after the waits for $k = 0, 1, \dots, n - 1$. Averages add up, so the whole album takes</p>
+
+$$\begin{aligned} &\frac{n}{n} + \frac{n}{n - 1} + \dots + \frac{n}{2} + \frac{n}{1} \\ &\quad = n\left(1 + \frac{1}{2} + \dots + \frac{1}{n}\right) = n H_n \end{aligned}$$
+
+<p>The sum $H_n$ is called a harmonic number. For 980 slots it is about $7.465$, which makes 7,316 stickers.</p>
+
+<h3>Why the last few take so long</h3>
+
+<p>The waits get longer as the album fills. The last slot alone takes $n/1 = 980$ stickers, as many as there are in the album. The last ten take</p>
+
+$$980\left(1 + \frac{1}{2} + \dots + \frac{1}{10}\right) \approx 2870$$
+
+<p>That is 39% of the total. The first half of the album, 490 slots, takes only</p>
+
+$$980\left(\frac{1}{491} + \dots + \frac{1}{980}\right) \approx 679$$
+
+<p>which is close to $980 \ln 2$, and 9% of the total.</p>
+
+<h3>One album is not the average</h3>
+
+<p>A wait with chance $p$ has variance $(1 - p)/p^2$. The waits do not depend on each other, so their variances add up too. The sum is a little less than $n^2 \pi^2 / 6$, and its square root is the typical distance from the average: about 1,250 stickers for 980 slots. In packets of 7 that is about 180 packets.</p>
+
+<h3>Packets</h3>
+
+<p>Dividing by 7 gives $7316/7 \approx 1045$ packets. The true number is a little smaller, because a packet never holds the same sticker twice.</p>
+
+<p>Alice has $k$ slots full again, and opens a packet of $s$. Of all the packets there could be, count those with exactly $j$ new stickers: $j$ come from the $n - k$ she needs, and the other $s - j$ from the $k$ she has.</p>
+
+$$p_{k,j} = \frac{\binom{n - k}{j}\binom{k}{s - j}}{\binom{n}{s}}$$
+
+<p>Let $E_k$ be the average number of packets still to buy. One packet is opened, and then $k + j$ slots are full:</p>
+
+$$E_k = 1 + \sum_{j=0}^{s} p_{k,j}\,E_{k+j}$$
+
+<p>The term with $j = 0$ has $E_k$ in it again, so we take it to the left. A full album needs nothing more, so $E_n = 0$. From there we work back, one slot at a time, to the empty album:</p>
+
+$$E_k = \frac{1 + \displaystyle\sum_{j=1}^{s} p_{k,j}\,E_{k+j}}{1 - p_{k,0}}$$
+
+<p>For $n = 980$ and $s = 7$ the answer is $E_0 \approx 1042.4$ packets. For $s = 1$ the formula gives $n H_n$ again.</p>

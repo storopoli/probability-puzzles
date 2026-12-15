@@ -261,7 +261,7 @@ button:active,
 }
 
 /* Once a longer run is on offer, that is the one to press first. */
-.stage:has(#player:not([hidden])) #fill {
+.stage:has(#player:not([hidden])) :is(#fill, #open) {
   --candy: var(--teal);
   --candy-edge: var(--teal-edge);
   color: var(--coal);
@@ -665,6 +665,9 @@ legend,
 
 .door svg,
 .calendar,
+.packet,
+.album,
+.curve,
 .field {
   display: block;
   width: 100%;
@@ -944,6 +947,136 @@ legend,
   stroke-linecap: round;
 }
 
+/* --- The sticker album ------------------------------------------------------- */
+
+[data-entry*="sticker-album"] .awning .cherry {
+  fill: var(--teal);
+}
+
+/* On a wide screen the album, like the doors, keeps the size of a phone. */
+[data-entry*="sticker-album"] figure {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+#open {
+  display: block;
+  min-width: 13rem;
+  min-height: 3rem;
+  margin: 0.75rem auto 1.1rem;
+}
+
+/* As wide for every label, so that the actions next to it keep their places. */
+[data-entry*="sticker-album"] #player .pink-key {
+  min-width: 15rem;
+}
+
+/* The paper of the album is dark, so that the stickers shine and the slots
+   that are left show as holes. */
+.cover {
+  fill: var(--alcove);
+}
+
+.album .slot {
+  fill: var(--floor);
+}
+
+.album .gap text {
+  fill: var(--white);
+  opacity: 0.6;
+  font: 700 12px var(--talk);
+}
+
+:is(.packet, .album) g g text {
+  fill: var(--coal);
+  font: 800 10px var(--talk);
+  text-anchor: middle;
+}
+
+.packet {
+  overflow: visible;
+}
+
+.shirt {
+  fill: var(--white);
+}
+
+.face {
+  fill: #ffd9b8;
+}
+
+.badge {
+  fill: var(--lemon);
+  stroke: var(--coal);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+/* A duplicate hangs its head, and has no star. */
+.packet .again {
+  opacity: 0.5;
+  transform: rotate(-9deg) scale(0.85);
+}
+
+.counts + .curve {
+  margin-top: 0.75rem;
+}
+
+.counts:has(+ .curve) {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.counts p {
+  margin: 0;
+}
+
+.curve .line {
+  fill: none;
+  stroke: var(--pink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.guide {
+  fill: none;
+  stroke: var(--rim);
+  stroke-width: 1.5;
+}
+
+.curve .lemon {
+  stroke: var(--lemon-rim);
+}
+
+.bars {
+  stroke: light-dark(var(--teal-edge), var(--teal));
+  stroke-width: 3;
+}
+
+.curve text {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Three lines from the start, so that a longer number moves nothing. */
+#tally:not(:empty) {
+  min-height: 3lh;
+  margin-top: 0.75rem;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+
+.hole {
+  fill: none;
+  stroke: var(--fog);
+  stroke-dasharray: 3 2.5;
+}
+
 /* Room for the longest sentence, so the doors and the bulbs stay put between
    rounds. A short sentence stands in the middle of it. */
 .status {
@@ -1125,6 +1258,11 @@ h2[tabindex] {
   white-space: nowrap;
 }
 
+/* The unit of a count may take two lines. */
+.fraction + .about {
+  white-space: normal;
+}
+
 .about:empty {
   display: none;
 }
@@ -1154,6 +1292,10 @@ h2[tabindex] {
 
   .pair-of-keys button {
     font-size: 1rem;
+  }
+
+  #tally:not(:empty) {
+    min-height: 4lh;
   }
 }
 
@@ -1348,6 +1490,18 @@ h2[tabindex] {
 
   .calendar .pop {
     animation: pop 900ms ease-out;
+  }
+
+  /* New stickers fly out of the packet and land in their slots. */
+  .packet .new {
+    animation: drop 300ms cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  }
+
+  .album .new,
+  .album .fresh {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: shine 600ms ease-out;
   }
 
   /* And the guests toss their hats. */

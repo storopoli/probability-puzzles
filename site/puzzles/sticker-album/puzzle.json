@@ -1,0 +1,15 @@
+{
+  "slug": "sticker-album",
+  "title": "The sticker album",
+  "published": true,
+  "question": "A World Cup album has 980 slots. Every packet holds 7 different stickers, all equally common, and you swap with nobody. When is the album full?",
+  "summary": "980 slots, 7 stickers a packet. When is it full?",
+  "guess": {
+    "prompt": "About how many packets, on average?",
+    "options": [{ "num": 140 }, { "num": 300 }, { "num": 1000 }]
+  },
+  "params": {
+    "n": { "values": ["980", "50"], "initial": "980" },
+    "size": { "values": ["7", "1"], "initial": "7" }
+  }
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "kind": "wikipedia",
+    "title": "Coupon collector's problem",
+    "url": "https://en.wikipedia.org/wiki/Coupon_collector%27s_problem"
+  },
+  {
+    "kind": "primary",
+    "authors": "Newman, D. J., & Shepp, L.",
+    "year": 1960,
+    "title": "The Double Dixie Cup Problem",
+    "comment": "four pages on two children who trade pictures from ice cream cups: a second full set costs far less than the first",
+    "source": "The American Mathematical Monthly",
+    "locator": "67(1), 58–61",
+    "doi": "10.2307/2308930"
+  },
+  {
+    "kind": "primary",
+    "authors": "Erdős, P., & Rényi, A.",
+    "year": 1961,
+    "title": "On a classical problem of probability theory",
+    "comment": "how far a single collector can end up from the average, in a formula for large albums",
+    "source": "A Magyar Tudományos Akadémia Matematikai Kutató Intézetének Közleményei",
+    "locator": "6, 215–220",
+    "url": "https://static.renyi.hu/~p_erdos/1961-09.pdf"
+  }
+]
