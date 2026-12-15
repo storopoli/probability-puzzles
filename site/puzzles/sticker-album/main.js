@@ -54,7 +54,7 @@ export function start(document, window) {
       guess: game.currentGuess(),
       isRevealed: state.revealed,
       isChanged: rule !== "980/7",
-      run: albums.length ? { num: Math.round(mean), unit: words.inAlbums(albums.length) } : null,
+      run: albums.length ? { num: Math.round(mean), unit: albums.length > 1 ? words.average : words.one } : null,
       exact: { num: Math.round(average), unit: words.average },
     });
   }

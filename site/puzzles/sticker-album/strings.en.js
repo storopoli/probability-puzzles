@@ -41,6 +41,6 @@ export const words = {
     const [least, most] = [Math.min(...albums), Math.max(...albums)].map(formatNumber);
     return `${count(albums.length, "album")} filled, piled up by the packets they took. The luckiest took ${least}, the unluckiest ${most}.`;
   },
-  inAlbums: (n) => `in ${count(n, "album")}`,
+  one: "packets", // under the count of a single album
   average: "on average",
 };
