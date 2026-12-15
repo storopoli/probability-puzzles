@@ -74,6 +74,38 @@ export function dotField({ hits, trials, tone, marks }) {
   ].join("");
 }
 
+/**
+ * A grid of equal cells, one for each equally likely case. Each layer is
+ * drawn over the one before, as a single path.
+ *
+ * @param {object} grid
+ * @param {Record<string, [number, number][]>} grid.layers the cells of each
+ *   layer as [column, row], by class name, such as "cell" or "frame yellow"
+ * @param {number} grid.width the size of a cell
+ * @param {number} grid.height
+ * @param {number} [grid.left] where the first cell starts
+ * @param {number} [grid.top]
+ */
+export function cellGrid({ layers, width, height, left = 0, top = 0 }) {
+  const cell = ([column, row]) =>
+    `M${round(left + column * width)} ${round(top + row * height)}h${width}v${height}h${-width}z`;
+  return Object.entries(layers)
+    .filter(([, places]) => places.length)
+    .map(([name, places]) => `<path class="${name}" d="${places.map(cell).join("")}"/>`)
+    .join("");
+}
+
+/** What is written in the cells of a cellGrid(), each on its cell's colour. */
+export function cellLabels({ labels, width, height, left = 0, top = 0 }) {
+  return labels
+    .map(({ place: [column, row], text, tone = "gap" }) => {
+      const x = round(left + (column + 0.5) * width);
+      const y = round(top + (row + 0.5) * height);
+      return `<g class="${tone}"><text class="ink" x="${x}" y="${y}" dy=".36em" text-anchor="middle">${text}</text></g>`;
+    })
+    .join("");
+}
+
 /** A stacked fraction, such as 2 over 3, that is read out as "2 in 3". */
 export function fraction({ num, den }, format = String) {
   const [top, bottom] = [format(num), format(den)];
