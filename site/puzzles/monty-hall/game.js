@@ -13,6 +13,7 @@ export function createGame(seed, host) {
 
   /** Start the run over, with another seed or host if one is given. */
   function restart(changes) {
+    if (changes?.host) state.revealed = false; // a new question
     Object.assign(state, changes, {
       round: null,
       queued: 0,

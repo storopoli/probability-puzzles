@@ -284,6 +284,15 @@ describe("Monty Hall: the game", () => {
     assert.equal(game.state.revealed, true);
     assert.equal(game.state.unlocked, true);
   });
+
+  it("closes the answer for a new host, and keeps it open for a new seed", () => {
+    const game = createGame(1, "knows");
+    game.reveal();
+    game.restart({ seed: 2 });
+    assert.equal(game.state.revealed, true);
+    game.restart({ host: "guesses" });
+    assert.equal(game.state.revealed, false);
+  });
 });
 
 describe("Monty Hall: the figure", () => {

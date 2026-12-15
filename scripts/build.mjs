@@ -94,9 +94,9 @@ function renderPlayer() {
     .map(([value, name]) => `<option value="${value}"${value === "1" ? " selected" : ""}>${name}</option>`);
   return `<div class="controls">
     <button type="button" data-action="play"></button>
-    <button type="button" data-action="skip">${strings.skipToResult}</button>
+    <button type="button" class="quiet" data-action="skip">${strings.skipToResult}</button>
     <select data-action="speed" aria-label="${strings.speed}">${speeds.join("")}</select>
-    <button type="button" data-action="reset">${strings.reset}</button>
+    <button type="button" class="quiet" data-action="reset">${strings.reset}</button>
   </div>`;
 }
 

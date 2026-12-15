@@ -29,8 +29,8 @@ export const words = {
 
   roundsToGo: (n) =>
     n === 1
-      ? "Play one more round, then 1,000 more can be played for you."
-      : `Play ${n} rounds, then 1,000 more can be played for you.`,
+      ? "Play one more round, then let the page play 1,000."
+      : `Play ${n} rounds, then let the page play 1,000.`,
 
   /** The readout: one sentence above each row of dots. */
   tally: (name, { won, played }) =>

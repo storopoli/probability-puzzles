@@ -8,7 +8,7 @@ $$P(H = 3 \mid C = c) = \begin{cases} 1/2 & \text{if } c = 1 \\ 1 & \text{if } c
 
 <p>Bayes’ theorem weighs each place the car could be by how well it predicts what we saw. Every door starts with the same chance, $1/3$, which cancels:</p>
 
-$$P(C = 2 \mid H = 3) = \frac{1}{\frac{1}{2} + 1 + 0} = \frac{2}{3}.$$
+$$P(C = 2 \mid H = 3) = \frac{1}{1/2 + 1 + 0} = \frac{2}{3}.$$
 
 <p>The goat counts twice as much for door 2 as for door 1: with the car behind door 2 the host had to show it, and with the car behind door 1 they only happened to.</p>
 
@@ -20,7 +20,7 @@ $$P(G \mid C = c) = \begin{cases} 1/2 & \text{if } c = 1 \\ 1/2 & \text{if } c =
 
 <p>The goat is just as likely with the car behind door 1 as behind door 2, so it does not favour either:</p>
 
-$$P(C = 2 \mid G) = \frac{\frac{1}{2}}{\frac{1}{2} + \frac{1}{2} + 0} = \frac{1}{2}.$$
+$$P(C = 2 \mid G) = \frac{1/2}{1/2 + 1/2 + 0} = \frac{1}{2}.$$
 
 <p>You see the same goat behind the same door. How it came to be shown is part of the evidence.</p>
 
@@ -32,6 +32,6 @@ $$P(C = 2 \mid G) = \frac{\frac{1}{2}}{\frac{1}{2} + \frac{1}{2} + 0} = \frac{1}
 
 $$\underbrace{\frac{n - 1}{n} \cdot \frac{1}{n - 1}}_{\text{first pick wrong}} = \underbrace{\frac{1}{n} \cdot 1}_{\text{first pick right}}$$
 
-<p>Together they make up $2/n$ of all rounds, and the other $(n - 2)/n$ are void. So, in a round that counts,</p>
+<p>Together they make up $2/n$ of all rounds, and the other $(n - 2)/n$ are void. So, in a round that counts, switching wins with probability</p>
 
-$$P(\text{switching wins}) = \begin{cases} \dfrac{n - 1}{n} & \text{host knows} \\[1em] \dfrac{1}{2} & \text{host guesses.} \end{cases}$$
+$$\begin{cases} (n - 1)/n & \text{if the host knows,} \\ 1/2 & \text{if the host guesses.} \end{cases}$$
