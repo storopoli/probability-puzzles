@@ -261,7 +261,7 @@ button:active,
 }
 
 /* Once a longer run is on offer, that is the one to press first. */
-.stage:has(#player:not([hidden])) :is(#fill, #open, #flip) {
+.stage:has(#player:not([hidden])) :is(#fill, #open, #flip, #act) {
   --candy: var(--teal);
   --candy-edge: var(--teal-edge);
   color: var(--coal);
@@ -1157,6 +1157,128 @@ legend,
 .won.line {
   stroke-width: 3;
   opacity: 1;
+}
+
+/* --- 100 prisoners ------------------------------------------------------------ */
+
+[data-entry*="100-prisoners"] .awning .cherry {
+  fill: var(--lemon);
+}
+
+[data-entry*="100-prisoners"] figure {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+[data-entry*="100-prisoners"] .table {
+  grid-template-columns: 1fr 5.5rem 1fr;
+}
+
+/* What the prisoners agreed on, on a board under the awning. Both plans stand
+   in one place, so the stall keeps its height when the plan changes. */
+.plan {
+  display: grid;
+  max-width: 24rem;
+  margin: 0 auto 0.75rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--boards);
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.plan span {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.plan b {
+  color: var(--sign);
+  font-weight: 800;
+}
+
+body:has([name="plan"][value="random"]:checked) [data-plan="follow"],
+body:not(:has([name="plan"][value="random"]:checked)) [data-plan="random"] {
+  visibility: hidden;
+}
+
+.crate,
+.boxes,
+.loops {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.crate text {
+  fill: var(--coal);
+  font: 20px var(--paint);
+}
+
+/* As wide for every label, and narrow enough for the narrowest phones. */
+[data-entry*="100-prisoners"] #player .pink-key {
+  min-width: 16rem;
+  padding-inline: 1rem;
+}
+
+/* Three tickets in a row, also when one of them says 1 in 100. */
+@media (max-width: 22rem) {
+  [data-entry*="100-prisoners"] .booth .option {
+    padding-inline: 2rem 0.6rem;
+  }
+}
+
+#act {
+  display: block;
+  min-width: 14rem;
+  min-height: 3rem;
+  margin: 0.75rem auto 1.1rem;
+}
+
+.boxes text {
+  fill: var(--coal);
+  font: 700 14px var(--talk);
+}
+
+.boxes .gap {
+  fill: var(--boards);
+}
+
+.boxes .gap text {
+  fill: var(--ink);
+}
+
+.boxes .pink text {
+  fill: var(--on-pink);
+}
+
+.boxes .frame {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.few text {
+  font: 22px var(--paint);
+}
+
+.few use + text {
+  fill: var(--coal);
+}
+
+.loops text {
+  fill: var(--ink);
+  font: 700 14px var(--talk);
+}
+
+:is(.crate, .few, .loops) text {
+  text-anchor: middle;
+}
+
+.limit {
+  stroke: var(--ink);
+  stroke-width: 2;
 }
 
 .hole {

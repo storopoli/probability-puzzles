@@ -171,6 +171,18 @@ describe("puzzle pages", () => {
     }
   });
 
+  it("keep the answers off the edge of their boxes without JavaScript, as far as the proof", () => {
+    const css = (file) => readFileSync(join(SITE, file), "utf8");
+    const [, side] = css("styles.css").match(/\n\.proof \{\s*padding: \S+ (\S+) /);
+    assert.ok(css("noscript.css").includes(`details > :not(summary, .proof) {\n  margin-inline: ${side};`));
+    // The rule reaches what stands directly in a box, so no text may be loose in one.
+    for (const slug of PUBLISHED) {
+      for (const [, body] of withoutScript(read(`${slug}/index.html`)).matchAll(/<\/summary>([\s\S]*?)<\/details>/g)) {
+        assert.match(body, /^\s*<(p|div|ul)[ >]/, slug);
+      }
+    }
+  });
+
   it("preload every module they use, and no font of the proof", () => {
     for (const slug of PUBLISHED) {
       const html = read(`${slug}/index.html`);
@@ -192,7 +204,7 @@ describe("guesses", () => {
   });
 
   it("keep a heading over the tickets when the answer comes before a guess", () => {
-    for (const slug of ["monty-hall", "birthday", "sticker-album", "gamblers-ruin"]) {
+    for (const slug of ["monty-hall", "birthday", "sticker-album", "gamblers-ruin", "100-prisoners"]) {
       const [, legend] = read(`${slug}/index.html`).match(/<legend>(.*?)<\/legend>/s);
       assert.deepEqual(
         [...legend.matchAll(/<span class="(\w+)">/g)].map((match) => match[1]),
@@ -231,11 +243,14 @@ describe("size budgets, in bytes as written", () => {
   // curve with the spread of 1,000 albums on it, and guesses for each rule.
   // Gambler's ruin has a game played by hand and to its end, and the paths of
   // 200 others over it.
+  // The 100 prisoners have three kinds of run in one player, two plans, each
+  // with a figure of its own, and a prison of 10 that shows what is in a box.
   const EXCEPTIONS = {
     "monty-hall": 10.25 * KB,
     birthday: 14.5 * KB,
     "sticker-album": 13.25 * KB,
     "gamblers-ruin": 10.25 * KB,
+    "100-prisoners": 14.25 * KB,
   };
 
   it("shared code is at most 24 KB", () => {
