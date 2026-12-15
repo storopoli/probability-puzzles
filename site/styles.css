@@ -978,7 +978,7 @@ legend,
 }
 
 .album .slot {
-  fill: var(--floor);
+  fill: light-dark(var(--floor), var(--stall));
 }
 
 .album .gap text {
@@ -1267,6 +1267,11 @@ h2[tabindex] {
 /* The unit of a count may take two lines. */
 .fraction + .about {
   white-space: normal;
+}
+
+#run-fraction .about {
+  display: block;
+  margin-top: 0.5rem;
 }
 
 .about:empty {
