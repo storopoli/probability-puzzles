@@ -1255,9 +1255,8 @@ h2[tabindex] {
     animation: run 560ms ease-in-out 24 alternate;
   }
 
-  body:has(> .confetti) .tallies .pink,
-  body:has(> .confetti) .tallies .lemon {
-    animation: run 700ms ease-in-out 4 alternate-reverse;
+  body:has(> .confetti) .tallies .field {
+    animation: shine 600ms ease-in-out 4 alternate;
   }
 
   .stage .awning .bulb:nth-child(even) {
@@ -1379,6 +1378,12 @@ h2[tabindex] {
   from {
     opacity: 0.5;
     transform: scale(0.55) rotate(-20deg);
+  }
+}
+
+@keyframes shine {
+  to {
+    filter: brightness(1.35);
   }
 }
 

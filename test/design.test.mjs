@@ -170,7 +170,7 @@ describe("stylesheet", () => {
 
   it("ends every movement, and lets no light blink more than three times a second", () => {
     assert.doesNotMatch(css, /infinite/);
-    for (const [, name, ms] of css.matchAll(/animation: (run|twinkle) ([\d.]+m?s)/g)) {
+    for (const [, name, ms] of css.matchAll(/animation: (run|twinkle|shine) ([\d.]+m?s)/g)) {
       const length = ms.endsWith("ms") ? Number.parseFloat(ms) : 1000 * Number.parseFloat(ms);
       // There and back is one blink.
       assert.ok(2 * length >= 1000 / 3, `${name} ${ms}`);
