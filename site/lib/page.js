@@ -70,13 +70,15 @@ export function openPage(document, window) {
      * @param {number} state.seed
      * @param {Record<string, string | number>} state.values the parameters
      * @param {string} [state.guess] the option picked: "2-3", or "140" for a count
+     * @param {string} [state.unit] of a guess that is a count
      * @param {boolean} state.isRevealed whether the answer is open
      * @param {boolean} state.isChanged whether the rules are the changed ones
      * @param {{ num: number, den?: number, unit?: string, about?: string } | null} state.run
      *   what happened: a fraction, or a count with its unit
-     * @param {{ num: number, den?: number, unit?: string }} state.exact the exact answer
+     * @param {{ num: number, den?: number, unit?: string } | { words: string, unit?: string }} state.exact
+     *   the exact answer, in words if it is no number
      */
-    show({ seed, values, guess, isRevealed, isChanged, run, exact }) {
+    show({ seed, values, guess, unit, isRevealed, isChanged, run, exact }) {
       const address = writeAddress(seed, values);
       if (address !== window.location.search) {
         window.history.replaceState(null, "", address);
@@ -106,7 +108,7 @@ export function openPage(document, window) {
       const [num, den] = (guess ?? "").split("-");
       const show = (id, value, missing) =>
         setText($(id), value ? fraction(value, formatNumber) : missing, "innerHTML");
-      show("guess-fraction", guess && { num, den }, strings.noGuess);
+      show("guess-fraction", guess && { num, den, unit }, strings.noGuess);
       show("run-fraction", run, strings.noRun);
       // A long run is hard to read as it stands, so it is also given roughly:
       // in the words of the puzzle, or as the nearest simple fraction.

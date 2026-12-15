@@ -172,4 +172,12 @@ describe("fraction", () => {
       '<span class="fraction">1,042</span> <span class="about">on average</span>',
     );
   });
+
+  it("can be words, for an answer that is no number", () => {
+    const never = () => assert.fail("there is no number to write");
+    assert.equal(
+      fraction({ words: "No limit", unit: "to the average" }, never),
+      '<span class="fraction">No limit</span> <span class="about">to the average</span>',
+    );
+  });
 });
