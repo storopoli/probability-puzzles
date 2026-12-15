@@ -1328,6 +1328,11 @@ body:not(:has([name="clue"][value="tuesday"]:checked)) [data-clue="tuesday"] {
   overflow: visible;
 }
 
+/* Without JavaScript there are two squares, one under the other. */
+figcaption + .kinds {
+  margin-top: 1.5rem;
+}
+
 .mystery {
   fill: var(--violet);
 }

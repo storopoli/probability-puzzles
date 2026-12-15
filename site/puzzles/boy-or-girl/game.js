@@ -6,7 +6,8 @@ import { daysFor, fits, sexOf } from "./sim.js";
 export const RUN = 1000; // families in a long run
 
 export function createGame(seed, clue = "any") {
-  const guesses = {}; // a guess belongs to the clue it was made for
+  const guesses = {}; // a guess belongs to a clue, and so does an answer
+  const seen = {};
   const state = { seed, clue, unlocked: false };
   let rng;
 
@@ -24,16 +25,21 @@ export function createGame(seed, clue = "any") {
 
   /** Start over, with another seed or clue. */
   function restart(changes) {
-    if (changes?.clue) state.revealed = false; // a new question
     Object.assign(state, changes);
+    state.revealed = seen[state.clue] ?? false;
     rng = createRng(state.seed, "boy-or-girl");
     clear();
   }
+
+  const reveal = () => {
+    state.revealed = seen[state.clue] = true;
+  };
 
   restart();
   return {
     state,
     restart,
+    reveal,
     isDone: () => !state.queued,
 
     /** One family by hand. After a long run, the count goes on. */
@@ -46,15 +52,12 @@ export function createGame(seed, clue = "any") {
     step() {
       meet();
       state.queued -= 1;
-      state.revealed ||= !state.queued;
+      if (!state.queued) reveal();
     },
 
     guess(value) {
       guesses[state.clue] = value;
     },
     currentGuess: () => guesses[state.clue],
-    reveal() {
-      state.revealed = true;
-    },
   };
 }

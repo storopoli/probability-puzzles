@@ -1,11 +1,11 @@
 // The figure: the last family, and a dot for every family on a square of all
-// the kinds there are. The build draws the square itself: see static.mjs.
+// kinds. The build draws the square itself: see static.mjs.
 
 import { formatNumber } from "../../strings.en.js";
 import { fits, sexOf } from "./sim.js";
 import { words } from "./strings.en.js";
 
-/** The square, its cells, the dots that fill a cell from below, and where the newest lands. */
+/** The square, its cells, the dots that fill them from below, and where the newest lands. */
 export const layout = (clue) =>
   clue === "tuesday"
     ? { left: 42, top: 36, width: 22.7, height: 22, across: 4, pitch: 4.6, room: 16, rise: 11 }

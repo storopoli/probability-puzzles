@@ -1,4 +1,4 @@
-<p>Boys and girls are equally likely, so are the seven days of the week, and the two children have nothing to do with each other. A clue is a question that you ask of every family. You keep the families where the answer is yes.</p>
+<p>Boys and girls are equally likely, so are the seven days of the week, and the two children are independent: one tells you nothing about the other. A clue is a question that you ask of every family. You keep the families where the answer is yes.</p>
 
 <h3>Four kinds of family</h3>
 
@@ -8,11 +8,11 @@ $$BB, \quad BG, \quad GB, \quad GG$$
 
 <p>“At least one is a boy” keeps $BB$, $BG$ and $GB$. They were equally likely before, and the clue fits each of them, so they still are. One of the three is $BB$:</p>
 
-$$P(BB \mid \text{at least one boy}) = \frac{1/4}{3/4} = \frac{1}{3}$$
+$$\begin{aligned} &P(BB \mid \text{at least one boy}) \\ &= \frac{1/4}{3/4} = \frac{1}{3} \end{aligned}$$
 
 <p>“The older one is a boy” keeps only $BB$ and $BG$:</p>
 
-$$P(BB \mid \text{older is a boy}) = \frac{1/4}{2/4} = \frac{1}{2}$$
+$$\begin{aligned} &P(BB \mid \text{older is a boy}) \\ &= \frac{1/4}{2/4} = \frac{1}{2} \end{aligned}$$
 
 <h3>The boy born on a Tuesday</h3>
 
@@ -32,15 +32,15 @@ $$7 + 7 - 1 = 13$$
 
 <p>Take a fact that each child has with probability $p$, boy or girl, whatever the other child is like. The clue is “at least one is a boy with this fact”. One child is such a boy with probability $p/2$. Both are with probability $p^2/4$, which must not be counted twice:</p>
 
-$$P(\text{clue}) = \frac{p}{2} + \frac{p}{2} - \frac{p^2}{4} = \frac{4p - p^2}{4}$$
+$$\begin{aligned} P(\text{clue}) &= \frac{p}{2} + \frac{p}{2} - \frac{p^2}{4} \\ &= \frac{4p - p^2}{4} \end{aligned}$$
 
 <p>In a family of two boys, each has the fact with probability $p$, and both do with probability $p^2$. Two boys have probability $\frac{1}{4}$, so</p>
 
-$$P(BB \text{ and clue}) = \frac{1}{4}\left(p + p - p^2\right) = \frac{2p - p^2}{4}$$
+$$\begin{aligned} &P(BB \text{ and clue}) \\ &= \frac{1}{4}\left(p + p - p^2\right) \\ &= \frac{2p - p^2}{4} \end{aligned}$$
 
 <p>Divide the second by the first, and $p$ cancels once:</p>
 
-$$P(BB \mid \text{clue}) = \frac{2p - p^2}{4p - p^2} = \frac{2 - p}{4 - p}$$
+$$\begin{aligned} P(BB \mid \text{clue}) &= \frac{2p - p^2}{4p - p^2} \\ &= \frac{2 - p}{4 - p} \end{aligned}$$
 
 <p>If every child has the fact, $p = 1$, the clue is the first one and this is $\frac{1}{3}$. For a Tuesday, $p = \frac{1}{7}$ gives $\frac{13}{27}$. As $p$ goes to $0$, it goes to $\frac{2}{4} = \frac{1}{2}$. Two children with a rare fact are so rare that the overlap hardly counts. A rare fact almost points at one child, as “the older one” does.</p>
 

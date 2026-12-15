@@ -220,7 +220,7 @@ describe("boy or girl: the game", () => {
     assert.deepEqual([state.families.length, state.queued, game.isDone()], [41, 0, true]);
   });
 
-  it("closes the answer for a new clue, and keeps it open for a new seed", () => {
+  it("closes the answer for a new clue, and keeps it open for a new seed and for a clue that was answered", () => {
     const game = createGame(1);
     const { state } = game;
     game.reveal();
@@ -229,6 +229,8 @@ describe("boy or girl: the game", () => {
     assert.deepEqual([state.seed, state.revealed], [2, true]);
     game.restart({ clue: "tuesday" });
     assert.deepEqual([state.clue, state.revealed, state.families, state.kept], ["tuesday", false, [], 0]);
+    game.restart({ clue: "any" });
+    assert.equal(state.revealed, true, "or the rules would close under the finger that changed them");
   });
 
   it("keeps a guess for the clue it was made for", () => {
@@ -393,13 +395,12 @@ describe("boy or girl: the words", () => {
   it("give the count of two boys as a part of those the clue fits", () => {
     assert.equal(status("any", [], { queued: 12, isMany: true }), "Meeting 1,000 families.");
     assert.equal(status("any", [], { queued: 0, isMany: true, kept: 762, both: 237 }), "The clue fits 762 of 1,000. In 237 of those, both are boys.");
-    const parts = read("page.html").split(/<!-- (?:changed-)?answer -->/);
-    for (const part of parts.slice(1)) assert.match(part, /^\s*<p>These are shares of the families that the clue fits, not of all families\.<\/p>/);
+    assert.equal(read("page.html").match(/<p>The answer is a share of the families that the clue fits, not of all families\./g).length, CLUES.length);
     assert.equal(words.percent(237 / 762), "≈ 31%");
   });
 
   it("give the numbers of the exact answers", () => {
-    const html = read("page.html").replace(/\s+/g, " ");
+    const html = read("page.html").replace(/\s+|&nbsp;/g, " ");
     assert.match(html, /27 tiles and not 28\. In the same way, 7 \+ 7 − 1 = 13 of them have two boys\. That is 48%\./);
     assert.equal(Math.round(100 * value(answer("tuesday"))), 48);
     assert.match(html, /one given day of the year, it is 729 in 1,459\./);
