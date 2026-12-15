@@ -972,7 +972,7 @@ legend,
 }
 
 /* As wide for every label, so that the actions next to it keep their places. */
-:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"], [data-entry*="boy-or-girl"], [data-entry*="polya-urn"]) #player .pink-key {
+:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"], [data-entry*="boy-or-girl"], [data-entry*="polya-urn"], [data-entry*="st-petersburg"]) #player .pink-key {
   min-width: 15rem;
 }
 
@@ -1547,6 +1547,177 @@ body:not(:has([name="pool"][value="first"]:checked)) [data-pool="first"] {
   stroke-width: 1.5;
 }
 
+/* --- The St. Petersburg paradox ---------------------------------------------------- */
+
+[data-entry*="st-petersburg"] .awning .cherry:nth-child(4n + 1) {
+  fill: var(--teal);
+}
+
+[data-entry*="st-petersburg"] figure {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+/* "St. Petersburg" stays on one line. */
+[data-entry*="st-petersburg"] .title {
+  font-size: min(8vw, 3.1rem);
+}
+
+/* One rule at a time on the board, in the place that all three share. */
+body:not(:has([name="bank"][value="unlimited"]:checked)) [data-bank="unlimited"],
+body:not(:has([name="bank"][value="1024"]:checked)) [data-bank="1024"],
+body:not(:has([name="bank"][value="1048576"]:checked)) [data-bank="1048576"] {
+  visibility: hidden;
+}
+
+/* A slot for every flip, over what heads would pay there. */
+.strip {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.strip text {
+  fill: var(--ink);
+  font: 700 14px var(--talk);
+  text-anchor: middle;
+}
+
+.strip .now text {
+  fill: var(--coal);
+  font-weight: 900;
+}
+
+.strip g:not(.now) use:first-child {
+  display: none;
+}
+
+#tails text {
+  fill: var(--coal);
+  font: 15px var(--paint);
+  text-anchor: middle;
+}
+
+.strip .most {
+  font: 32px var(--paint);
+}
+
+#slot {
+  fill: var(--boards);
+  stroke: var(--fog);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+[data-entry*="st-petersburg"] :is(#heads, #tails) circle:first-child {
+  stroke: var(--coal);
+  stroke-width: 1;
+}
+
+.tally {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.tally p {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tally b {
+  display: block;
+  font: 1.375rem/1.2 var(--paint);
+}
+
+/* Words on the path stand on a strip of the wall. */
+[data-entry*="st-petersburg"] .curve text {
+  paint-order: stroke;
+  stroke: var(--stall);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+/* Twenty lines, not two hundred, so each can be stronger. */
+[data-entry*="st-petersburg"] .thin {
+  opacity: 0.55;
+}
+
+.guessed,
+.exactly {
+  fill: none;
+  stroke: light-dark(var(--teal-edge), var(--teal));
+  stroke-width: 2.5;
+  stroke-dasharray: 8 5;
+}
+
+.exactly {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: none;
+}
+
+.curve text.exactly {
+  text-anchor: end;
+}
+
+.curve text:is(.guessed, .exactly) {
+  font-weight: 800;
+  stroke-dasharray: none;
+}
+
+@media (max-width: 25rem) {
+  [data-entry*="st-petersburg"] :is(.strip, .curve) text:not(.most, #tails text) {
+    font-size: 16px;
+  }
+}
+
+/* "At 1,000 coins a game, you would be…" takes three lines on these phones. */
+@media (max-width: 23rem) {
+  [data-entry*="st-petersburg"] .status {
+    min-height: 4.2em;
+  }
+}
+
+/* What each prize adds to the average. */
+.adds {
+  width: 100%;
+  max-width: 28rem;
+  margin: 1rem 0;
+  border-collapse: collapse;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.adds :is(td, th) {
+  padding: 0.5rem 0.25rem;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--rim);
+}
+
+.adds th {
+  padding-left: 0;
+  text-align: left;
+}
+
+/* A million games and "1 in 16" fit on the narrowest phones. */
+@media (max-width: 22rem) {
+  .adds {
+    font-size: 0.8125rem;
+  }
+
+  .adds td {
+    padding-inline: 0.125rem;
+  }
+
+  .tally b {
+    font-size: 1.15rem;
+  }
+}
+
 /* Room for the longest sentence, so the doors and the bulbs stay put between
    rounds. A short sentence stands in the middle of it. */
 .status {
@@ -1957,7 +2128,7 @@ h2[tabindex] {
   }
 
   /* A birthday drops onto its day, and a match jumps out of the calendar. */
-  :is(.calendar, .urn) .new {
+  :is(.calendar, .urn, .strip) .new {
     transform-box: fill-box;
     transform-origin: center;
     animation: drop 300ms cubic-bezier(0.3, 1.6, 0.5, 1);
