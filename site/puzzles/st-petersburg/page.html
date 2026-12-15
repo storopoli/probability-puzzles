@@ -1,0 +1,115 @@
+<!-- art -->
+<svg hidden>
+  <g id="slot"><circle r="17"/></g>
+  <g id="heads">
+    <circle class="lemon" r="17.500"/>
+    <circle class="pupil" cx="-5.500" cy="-4" r="2.400"/>
+    <circle class="pupil" cx="5.500" cy="-4" r="2.400"/>
+    <path class="grin" d="M-8 3Q0 12 8 3"/>
+  </g>
+  <g id="tails">
+    <circle class="violet" r="17.500"/>
+    <text y="5">×2</text>
+  </g>
+  <g id="pays"><rect class="lemon" x="-21" y="26" width="42" height="20" rx="10"/></g>
+  <g id="levels">
+    <path class="guide" d="M52 26H352M52 66H352M52 106H352M52 146H352M52 186H352M52 206H352M202 26V206"/>
+    <text x="0" y="13">average prize</text>
+    <text x="45" y="31" text-anchor="end">1,024</text>
+    <text x="45" y="71" text-anchor="end">256</text>
+    <text x="45" y="111" text-anchor="end">64</text>
+    <text x="45" y="151" text-anchor="end">16</text>
+    <text x="45" y="191" text-anchor="end">4</text>
+    <text x="52" y="226">1 game</text>
+    <text x="202" y="226" text-anchor="middle">1,000</text>
+    <text x="352" y="226" text-anchor="end">1,000,000</text>
+  </g>
+  <g id="tip"><circle r="6"/></g>
+</svg>
+
+<!-- emblem -->
+<svg class="emblem" viewBox="0 0 96 76" aria-hidden="true">
+  <path class="rim" d="M6 70H90V74H6Z"/>
+  <g class="stack">
+    <rect class="lemon" x="8" y="59" width="22" height="9" rx="4"/>
+    <rect class="tangerine" x="37" y="59" width="22" height="9" rx="4"/>
+    <rect class="lemon" x="37" y="49" width="22" height="9" rx="4"/>
+    <rect class="lemon" x="66" y="59" width="22" height="9" rx="4"/>
+    <rect class="tangerine" x="66" y="49" width="22" height="9" rx="4"/>
+    <rect class="lemon" x="66" y="39" width="22" height="9" rx="4"/>
+    <rect class="tangerine" x="66" y="29" width="22" height="9" rx="4"/>
+  </g>
+  <circle class="violet" cx="19" cy="42" r="11"/>
+  <circle class="violet" cx="48" cy="29" r="11"/>
+  <circle class="lemon" cx="77" cy="13" r="12"/>
+  <circle class="pupil" cx="73.500" cy="10.500" r="1.700"/>
+  <circle class="pupil" cx="80.500" cy="10.500" r="1.700"/>
+  <path class="pupil" d="M71.500 15.500Q77 24 82.500 15.500Q77 19.500 71.500 15.500Z"/>
+</svg>
+
+<!-- stage -->
+<p class="plan">
+  <span data-bank="unlimited"><b>The rule:</b> flip until the coin lands heads. The prize starts at 2 coins and doubles with every tails.</span>
+  <span data-bank="1024"><b>The rule:</b> flip until the coin lands heads. The prize starts at 2 coins and doubles with every tails, but stops at 1,024.</span>
+  <span data-bank="1048576"><b>The rule:</b> flip until the coin lands heads. The prize starts at 2 coins and doubles with every tails, but stops at 1,048,576.</span>
+</p>
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="The flips of the last game, with what heads would pay at each, and the average prize of all your games as a path. Both scales of the path go up by multiplying: from 1 game to 1,000 to 1,000,000, and from 4 coins to 16, 64, 256 and 1,024.">
+  <div id="strip">{{first.strip}}</div>
+  <button type="button" class="pink-key" id="flip">Flip the coin</button>
+  <div class="tally">
+    <p><b id="games">0</b> games</p>
+    <p><b id="average">?</b> coins on average</p>
+  </div>
+  <div id="chart">{{first.chart}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+</figure>
+
+<!-- static -->
+<p class="plan"><span><b>The rule:</b> flip until the coin lands heads. The prize starts at 2 coins and doubles with every tails.</span></p>
+<figure>
+  {{last.strip}}
+  <div class="tally">
+    <p><b>{{last.games}}</b> games</p>
+    <p><b>{{last.average}}</b> coins on average</p>
+  </div>
+  {{last.chart}}
+  <figcaption>The average prize of 21 players, from their first game to their millionth. The thick line is the player counted above. Both scales go up by multiplying.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>No price is high enough. Each prize is twice as large as the one before and half as likely, so every prize adds 1 coin to the average:</p>
+<div>
+  <table class="adds">
+    <tr><th scope="row">Prize</th><td>2</td><td>4</td><td>8</td><td>16</td><td>…</td></tr>
+    <tr><th scope="row">Chance</th><td>1 in 2</td><td>1 in 4</td><td>1 in 8</td><td>1 in 16</td><td>…</td></tr>
+    <tr><th scope="row">Adds</th><td>1</td><td>1</td><td>1</td><td>1</td><td>…</td></tr>
+  </table>
+</div>
+<p>The prizes never stop, so the sum passes every number. If a fair price is the average prize, then any price you name is too low.</p>
+<p>But would you pay 30 coins? Half of all games pay 2 coins, and three in four pay 4 or less. At 30 coins a game, you lose money in 15 games out of 16. Saying no is right too.</p>
+<p>The average of your own games shows how both can be true. It sits low until a rare long run of tails lifts it. The more you play, the longer the longest run gets, so the average never settles. But it grows slowly, typically by about 1 coin each time you double the number of games. You would have to play about 200 million games for an even chance of an average above 30.</p>
+
+<!-- changed-answer -->
+<div data-rule="1024">
+  <p>With 1,024 coins in the bank, there is a fair price. The ten prizes from 2 to 1,024 still add 1 coin each. After more than nine tails in a row the bank pays 1,024 and no more, and all those games together add 1 coin. That makes 11.</p>
+  <p>So the average has a place to settle. Play a million games, send in 20 more players, and every path ends close to 11.</p>
+</div>
+<div data-rule="1048576">
+  <p>A bank with 1,048,576 coins has about a thousand times as many as one with 1,024. Yet the fair price is only 10 coins higher: 21. There are 20 prizes from 2 to 1,048,576, and each adds 1 coin. The longer runs of tails together add 1 more.</p>
+  <p>With 1,073,741,824 coins in the bank, the fair price would be 31. To make the game worth 100 coins, the bank would need a number of coins with 30 digits.</p>
+</div>
+
+<!-- rules -->
+<p>No real bank can pay every prize. Suppose the bank has only so many coins, and whoever wins more than that gets all of them. What is a fair price now?</p>
+<fieldset class="live">
+  <legend>Coins in the bank</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="bank" value="unlimited" checked><span class="option">No limit</span></label>
+    <label class="choice"><input type="radio" name="bank" value="1024"><span class="option">1,024</span></label>
+    <label class="choice"><input type="radio" name="bank" value="1048576"><span class="option">1,048,576</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Play again from the first flip</a></p>
+</fieldset>
