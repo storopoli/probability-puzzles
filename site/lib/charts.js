@@ -124,6 +124,24 @@ export function cellLabels({ labels, width, height, left = 0, top = 0 }) {
 }
 
 /**
+ * A path as a line, from its start to the step `upTo`. The steps are squeezed
+ * towards the right, by their square root, so that the first ones show. A long
+ * path keeps one point in every `1 / points` of the width.
+ *
+ * @param {(step: number, value: number, end: number) => string} spot where a
+ *   value is drawn, on a scale of `end` steps
+ */
+export function trace(path, upTo, end, points, spot) {
+  const line = [];
+  for (let i = 0, last = -1; last < upTo; i += 1) {
+    const step = Math.min(upTo, Math.floor(end * (i / points) ** 2));
+    if (step > last) line.push(spot(step, path[step], end));
+    last = step;
+  }
+  return `M${line.join("L")}`;
+}
+
+/**
  * A caption and its field of dots. Nothing at all before the first trial.
  *
  * @param {string} caption the readout, in words

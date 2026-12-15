@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { cellGrid, cellLabels, dotField, dotRow, fraction, isTally } from "../site/lib/charts.js";
+import { cellGrid, cellLabels, dotField, dotRow, fraction, isTally, trace } from "../site/lib/charts.js";
 import { assertWellFormed, countDots, countElements } from "./markup.mjs";
 
 const draw = (hits, trials) =>
@@ -126,6 +126,25 @@ describe("the marks of a field", () => {
       [90, "1 in 4"],
       [270, "3 in 4"],
     ]);
+  });
+});
+
+describe("trace", () => {
+  const spot = (step, value, end) => `${step}/${end} ${value}`;
+  const points = (...args) => trace(...args, spot).slice(1).split("L");
+
+  it("draws every step of a short path, as far as it has come", () => {
+    assert.deepEqual(points([5, 6, 7, 6], 3, 4, 80), ["0/4 5", "1/4 6", "2/4 7", "3/4 6"]);
+    assert.deepEqual(points([5, 6, 7, 6], 1, 4, 80), ["0/4 5", "1/4 6"]);
+    assert.deepEqual(points([5, 6], 0, 4, 80), ["0/4 5"]);
+  });
+
+  it("thins a long path towards its end, and keeps the first and the last step", () => {
+    const path = Array.from({ length: 10001 }, (_, i) => i);
+    const steps = points(path, 10000, 10000, 100).map((point) => Number(point.split(" ")[1]));
+    assert.deepEqual(steps.slice(0, 4), [0, 1, 4, 9]);
+    assert.equal(steps.length, 101);
+    assert.equal(steps.at(-1), 10000);
   });
 });
 

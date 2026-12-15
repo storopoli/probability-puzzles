@@ -245,12 +245,15 @@ describe("size budgets, in bytes as written", () => {
   // 200 others over it.
   // The 100 prisoners have three kinds of run in one player, two plans, each
   // with a figure of its own, and a prison of 10 that shows what is in a box.
+  // Pólya's urn has an urn that shows every ball in it, and under it the paths
+  // of 200 others with a tally of where they ended.
   const EXCEPTIONS = {
     "monty-hall": 10.25 * KB,
     birthday: 14.5 * KB,
     "sticker-album": 13.25 * KB,
-    "gamblers-ruin": 10.25 * KB,
+    "gamblers-ruin": 9.75 * KB,
     "100-prisoners": 14.25 * KB,
+    "polya-urn": 9.5 * KB,
   };
 
   it("shared code is at most 24 KB", () => {

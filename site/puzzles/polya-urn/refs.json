@@ -1,0 +1,27 @@
+[
+  {
+    "kind": "wikipedia",
+    "title": "Pólya urn model",
+    "url": "https://en.wikipedia.org/wiki/P%C3%B3lya_urn_model"
+  },
+  {
+    "kind": "primary",
+    "authors": "Eggenberger, F., & Pólya, G.",
+    "year": 1923,
+    "title": "Über die Statistik verketteter Vorgänge",
+    "comment": "in German; presents the urn and tests it on deaths from smallpox in Switzerland, which it fits far better than independent draws do",
+    "source": "Zeitschrift für Angewandte Mathematik und Mechanik",
+    "locator": "3(4), 279–289",
+    "doi": "10.1002/zamm.19230030407"
+  },
+  {
+    "kind": "primary",
+    "authors": "Pólya, G.",
+    "year": 1930,
+    "title": "Sur quelques points de la théorie des probabilités",
+    "comment": "in French and free to read; pages 135 to 137 build the urn as the simplest picture of an epidemic, in which every case makes the next one more likely",
+    "source": "Annales de l’institut Henri Poincaré",
+    "locator": "1(2), 117–161",
+    "url": "https://www.numdam.org/item/AIHP_1930__1_2_117_0/"
+  }
+]

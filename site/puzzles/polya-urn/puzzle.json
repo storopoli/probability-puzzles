@@ -1,0 +1,19 @@
+{
+  "slug": "polya-urn",
+  "title": "Pólya’s urn",
+  "published": true,
+  "question": "An urn holds one pink ball and one yellow ball. Draw one at random, put it back, and add one more of the same colour. Stop at 100 balls. How likely is it that at least 75 are pink?",
+  "summary": "Draw a ball, add one like it. Does one colour take over?",
+  "guess": {
+    "prompt": "How often are 75 or more pink?",
+    "options": [
+      { "num": 1, "den": 100 },
+      { "num": 1, "den": 10 },
+      { "num": 1, "den": 4 }
+    ]
+  },
+  "params": {
+    "start": { "values": ["1", "10"], "initial": "1" },
+    "pool": { "values": ["all", "first"], "initial": "all" }
+  }
+}

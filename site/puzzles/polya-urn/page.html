@@ -1,0 +1,102 @@
+<!-- art -->
+<svg hidden>
+  <g id="pink">
+    <circle class="pink" r="9.300"/>
+    <ellipse class="plate" cx="-3" cy="-4" rx="2.600" ry="1.800"/>
+  </g>
+  <g id="yellow">
+    <circle class="lemon" r="9.300"/>
+    <ellipse class="plate" cx="-3" cy="-4" rx="2.600" ry="1.800"/>
+  </g>
+  <g id="ring"><circle r="11"/></g>
+  <g id="jar">
+    <path class="glass" d="M22 9H98V16Q110 19 110 31V108Q110 120 98 120H22Q10 120 10 108V31Q10 19 22 16Z"/>
+    <ellipse class="teal" cx="60" cy="9" rx="44" ry="7.500"/>
+    <ellipse class="alcove" cx="60" cy="9" rx="37" ry="4"/>
+  </g>
+  <g id="levels">
+    <path class="zone" d="M14 20H346V70H14Z"/>
+    <path class="guide" d="M14 20H346M14 70H346M14 120H346M14 170H346M14 220H346"/>
+    <text x="14" y="14">all pink</text>
+    <text x="14" y="238">all yellow</text>
+    <text x="236" y="238" text-anchor="end">100 balls</text>
+    <text x="250" y="14">pink balls</text>
+    <text x="250" y="38">75 or more</text>
+    <text x="250" y="88">50 to 74</text>
+    <text x="250" y="138">25 to 49</text>
+    <text x="250" y="188">under 25</text>
+  </g>
+  <g id="tip"><circle r="6"/></g>
+</svg>
+
+<!-- emblem -->
+<svg class="emblem" viewBox="0 0 96 76" aria-hidden="true">
+  <path class="glass" d="M24 8H72V13Q82 16 82 26V64Q82 74 72 74H24Q14 74 14 64V26Q14 16 24 13Z"/>
+  <ellipse class="teal" cx="48" cy="8" rx="29" ry="6.500"/>
+  <ellipse class="pupil" cx="48" cy="8" rx="23" ry="3"/>
+  <circle class="pink" cx="27" cy="62" r="9.500"/>
+  <circle class="lemon" cx="48" cy="62" r="9.500"/>
+  <circle class="pink" cx="69" cy="62" r="9.500"/>
+  <circle class="pink" cx="37.500" cy="44" r="9.500"/>
+  <circle class="pink" cx="58.500" cy="44" r="9.500"/>
+  <circle class="lemon" cx="48" cy="26" r="9.500"/>
+</svg>
+
+<!-- stage -->
+<p class="plan">
+  <span data-pool="all"><b>The rule:</b> draw a ball, put it back, and add one more of the same colour.</span>
+  <span data-pool="first"><b>The rule:</b> draw a starting ball, put it back, and add one more of the same colour.</span>
+</p>
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="The urn with its balls, how many are pink and how many yellow, and the share of pink after every draw as a path. On the right, four levels for the pink balls out of 100: under 25, 25 to 49, 50 to 74, and 75 or more.">
+  <div class="table" id="urn">{{first.urn}}</div>
+  <button type="button" class="pink-key" id="act">Draw a ball</button>
+  <div id="chart">{{first.chart}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+</figure>
+
+<!-- static -->
+<p class="plan"><span><b>The rule:</b> draw a ball, put it back, and add one more of the same colour.</span></p>
+<figure>
+  <div class="table">{{last.urn}}</div>
+  {{last.chart}}
+  <figcaption>The share of pink in 200 urns, from the first draw to 100 balls, and how many urns ended at each level. The thick line is the urn above.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>Every draw makes its own colour more likely. If the first ball is pink, the chance of 75 or more pink balls goes up to 44%. If it is yellow, it drops to 6%. So the first few draws decide most of it, and after them each urn settles at a level of its own.</p>
+<p>Those levels are spread evenly. The urn can end with any number of pink balls from 1 to 99, and all 99 numbers are equally likely. In 25 of them, 75 or more are pink. That is about 1 in 4. With a fair coin for the colours, it would be about 1 in 5 million.</p>
+<p>Why equally likely? Because the order of the draws does not matter. Here are three pink and three yellow draws in two orders, with the chance of each draw:</p>
+<div class="orders">{{orders}}</div>
+<p>The numbers on top are the same in both rows, only in another order. The numbers below are the same too. Both rows come to 1 in 140.</p>
+
+<!-- changed-answer -->
+<div data-rule="10/all">
+  <p>With ten of each colour, one more ball hardly changes the odds: from 10 in 20 to 11 in 21. Luck has time to even out before it counts. The urns still settle at different levels, but 71% of them end with 40 to 60 pink balls.</p>
+</div>
+<div data-rule="1/first">
+  <p>If you only draw the starting balls, the new ones have no say in the next draw. Each draw is a fair coin flip, and 98 coin flips stay close to half. 75 or more pink balls come up about 1 time in 5 million. Most people expect that from the first urn too. But there, every new ball can be drawn as well.</p>
+</div>
+<div data-rule="10/first">
+  <p>If you start with ten of each colour and only draw those, each draw is a fair coin flip again. The urns all end close to half, and 75 or more pink balls come up about 1 time in 142 million.</p>
+</div>
+
+<!-- rules -->
+<p>Suppose the urn starts with ten balls of each colour. Or suppose you only ever draw the starting balls. New balls still go in, but they are never drawn. How often are 75 or more of the 100 balls pink now?</p>
+<fieldset class="live">
+  <legend>Balls of each colour at the start</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="start" value="1" checked><span class="option">1</span></label>
+    <label class="choice"><input type="radio" name="start" value="10"><span class="option">10</span></label>
+  </div>
+</fieldset>
+<fieldset class="live">
+  <legend>You draw from</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="pool" value="all" checked><span class="option">All the balls</span></label>
+    <label class="choice"><input type="radio" name="pool" value="first"><span class="option">Only the starting balls</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Play again from the first draw</a></p>
+</fieldset>
