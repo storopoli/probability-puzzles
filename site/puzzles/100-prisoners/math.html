@@ -1,0 +1,51 @@
+<p>There are $n$ prisoners and $n$ boxes, and each prisoner may open $n/2$ of them. Every way to put the numbers in the boxes is equally likely, and there are $n!$ ways.</p>
+
+<h3>Where the numbers lead</h3>
+
+<p>Alice has number $a$. She opens box $a$, finds a number, opens the box with that number, and so on. Every number is in only one box. So only one box can send her to any other, and no box can send her back into the middle of her path.</p>
+
+<p>There are $n$ boxes, so her path must end. It can only end by coming back to its start, box $a$. The box that sends her there is the one that holds $a$, her own number. Such a closed path is called a cycle. On this page it is a loop.</p>
+
+<p>So Alice finds her number exactly when she has come all the way round, and that takes as many boxes as her cycle is long.</p>
+
+<h3>One cycle decides for everyone</h3>
+
+<p>If Bob’s box is on Alice’s cycle, he walks round the same boxes from another start, and needs as many tries as she does. They both succeed or they both fail. Every box is on one cycle. So all $n$ prisoners find their number exactly when no cycle is longer than $n/2$.</p>
+
+<h3>How likely is a long cycle?</h3>
+
+<p>Take a length $k$ greater than $n/2$. Two cycles that long do not fit in $n$ boxes, so there is at most one. To count the ways to have it, choose its $k$ boxes, put them in a circle, and fill the other $n - k$ boxes in any way:</p>
+
+$$\begin{aligned} &\binom{n}{k} \cdot (k - 1)! \cdot (n - k)! \\ &= \frac{n!\,(k - 1)!\,(n - k)!}{k!\,(n - k)!} \\ &= \frac{n!}{k} \end{aligned}$$
+
+<p>There are $(k - 1)!$ circles and not $k!$, because a circle is the same from whichever box you start. Divide by all $n!$ ways, and the chance of a cycle of length $k$ is</p>
+
+$$\frac{1}{k}$$
+
+<p>At most one of these long cycles can be there. So their chances add up to the chance that the prisoners fail:</p>
+
+$$\frac{1}{n/2 + 1} + \frac{1}{n/2 + 2} + \dots + \frac{1}{n}$$
+
+<p>For $n = 100$ this is $\frac{1}{51} + \dots + \frac{1}{100} = 0.688$. They all go free with probability $0.312$.</p>
+
+<h3>However many prisoners</h3>
+
+<p>The sum is close to the area under the curve $1/x$ between $n/2$ and $n$. It grows with $n$ but stays below that area, which is the same for every $n$:</p>
+
+$$\int_{n/2}^{n} \frac{dx}{x} = \ln n - \ln \frac{n}{2} = \ln 2$$
+
+<p>So the chance to go free falls as $n$ grows, but never below $1 - \ln 2 = 0.307$.</p>
+
+<h3>Boxes at random</h3>
+
+<p>If Alice opens $n/2$ boxes at random, her number is in one of them with probability $\frac{1}{2}$. How Bob, Carol and Dave do has nothing to do with her. The chances multiply, to $(1/2)^n$. For $n = 100$ that is less than $1$ in $10^{30}$.</p>
+
+<h3>The answer</h3>
+
+<p>If they follow the numbers, all $n$ prisoners go free with probability</p>
+
+$$1 - \sum_{k = n/2 + 1}^{n} \frac{1}{k}$$
+
+<p>If they open boxes at random, it is</p>
+
+$$\left(\frac{1}{2}\right)^n$$

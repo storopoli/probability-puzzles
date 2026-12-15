@@ -1,0 +1,27 @@
+[
+  {
+    "kind": "wikipedia",
+    "title": "100 prisoners problem",
+    "url": "https://en.wikipedia.org/wiki/100_prisoners_problem"
+  },
+  {
+    "kind": "primary",
+    "authors": "Gál, A., & Miltersen, P. B.",
+    "year": 2003,
+    "title": "The cell probe complexity of succinct data structures",
+    "comment": "where the puzzle first appears, as a remark about coloured slips of paper in boxes; how to win is left as an exercise",
+    "source": "Automata, Languages and Programming (ICALP 2003)",
+    "locator": "332–344",
+    "doi": "10.1007/3-540-45061-0_28"
+  },
+  {
+    "kind": "primary",
+    "authors": "Curtin, E., & Warshauer, M.",
+    "year": 2006,
+    "title": "The locker puzzle",
+    "comment": "four pages with wallets in lockers, and a short proof that no other plan does better",
+    "source": "The Mathematical Intelligencer",
+    "locator": "28(1), 28–31",
+    "doi": "10.1007/BF02986999"
+  }
+]

@@ -1,0 +1,104 @@
+<!-- art -->
+<svg hidden>
+  <g id="crate">
+    <path class="teal" d="M-31 4H31V31A4 4 0 0 1 27 35H-27A4 4 0 0 1-31 31Z"/>
+    <path class="fold" d="M-31 4H31V7H-31Z"/>
+  </g>
+  <g id="shut">
+    <use href="#crate"/>
+    <rect class="tangerine" x="-34" y="-12" width="68" height="16" rx="5"/>
+    <circle class="lemon" cy="-4" r="4.500"/>
+  </g>
+  <g id="open">
+    <path class="tangerine" d="M-31 0L-35-14A3.500 3.500 0 0 1-32-18L32-18A3.500 3.500 0 0 1 35-14L31 0Z"/>
+    <path class="cover" d="M-31 0H31V9H-31Z"/>
+    <path class="cloth popup" d="M-26-35H26V8H-26Z"/>
+    <use href="#crate"/>
+  </g>
+  <g id="paper">
+    <rect class="cloth" x="-25" y="8" width="50" height="36" rx="3"/>
+  </g>
+  <g id="cap">
+    <circle class="lemon" r="29"/>
+    <path class="cloth" d="M-27-11A29 29 0 0 1 27-11Z"/>
+    <path class="pupil" d="M-24.500-15.500A29 29 0 0 1-19.500-21.500H19.500A29 29 0 0 1 24.500-15.500ZM-13-26A29 29 0 0 1 13-26Z"/>
+    <rect class="pupil" x="-31" y="-13" width="62" height="6" rx="3"/>
+    <circle class="pupil" cx="-9" cy="2" r="3.600"/>
+    <circle class="pupil" cx="9" cy="2" r="3.600"/>
+  </g>
+  <g id="glad">
+    <use href="#cap"/>
+    <path class="grin" d="M-13 10Q0 25 13 10"/>
+  </g>
+  <g id="sad">
+    <use href="#cap"/>
+    <path class="grin" d="M-11 19Q0 8 11 19"/>
+  </g>
+</svg>
+
+<!-- emblem -->
+<svg class="emblem" viewBox="0 0 96 76" aria-hidden="true">
+  <path class="tangerine" d="M14 40L6 24A4 4 0 0 1 10 18H86A4 4 0 0 1 90 24L82 40Z"/>
+  <circle class="lemon" cx="48" cy="32" r="22"/>
+  <path class="pink" d="M27.500 24A22 22 0 0 1 68.500 24Z"/>
+  <path class="gap" d="M30.500 18.500A22 22 0 0 1 35 14H61A22 22 0 0 1 65.500 18.500Z"/>
+  <circle class="pupil" cx="41" cy="33" r="2.800"/>
+  <circle class="pupil" cx="55" cy="33" r="2.800"/>
+  <path class="teal" d="M12 42H84V68A5 5 0 0 1 79 73H17A5 5 0 0 1 12 68Z"/>
+  <path class="fold" d="M12 42H84V46H12Z"/>
+  <path class="lemon" d="M48 49L50.900 55.200L57.700 56L52.700 60.600L54 67.300L48 64L42 67.300L43.300 60.600L38.300 56L45.100 55.200Z"/>
+</svg>
+
+<!-- stage -->
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="A box close up, all the boxes with the opened ones lit, and the opened boxes as one bar for each loop, against a line at the number of tries">
+  <div class="table" id="close-up">{{first.closeUp}}</div>
+  <button type="button" class="pink-key" id="act">Open box 1</button>
+  <div id="grid">{{first.grid}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+  <div class="tallies" id="panel">{{first.panel}}</div>
+</figure>
+
+<!-- static -->
+<figure>
+  {{last.grid}}
+  <div class="tallies">{{last.panel}}</div>
+  <div class="tallies">{{last.tally}}</div>
+  <figcaption>First one prison, in which a loop of 77 boxes was too long. Then one bulb for each of 1,001 prisons, lit when all 100 went free.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>The plan: open the box with your own number, then the box with the number you find there, and so on. The numbers lead you round a loop of boxes, and the last box of the loop holds your number.</p>
+<p>So the prisoners do not win or lose one by one. Everyone on a loop of 50 or less finds their number. Everyone on a longer loop fails. About 7 times in 10 there is a longer loop. The other 3 times in 10, all 100 go free.</p>
+<p>Each prisoner still finds their number only half the time. The plan makes them fail together.</p>
+
+<!-- changed-answer -->
+<div data-rule="random/100">
+  <p>Each prisoner still finds their number half the time. But now they succeed or fail one by one, and all 100 must be lucky at once. That is like 100 heads in a row. Run 1,000 prisons a second, and you would still wait far longer than the age of the universe.</p>
+</div>
+<div data-rule="random/10">
+  <p>Each of the 10 finds their number half the time, whatever the others do. All of them must be lucky at once, like 10 heads in a row: 1 time in 1,024.</p>
+</div>
+<div data-rule="follow/10">
+  <p>With 10 boxes and 5 tries, all go free when no loop is longer than 5. That happens 35% of the time. More prisoners hardly make it worse. With a million of them it would still be 31%.</p>
+</div>
+
+<!-- rules -->
+<p>Suppose each prisoner opens boxes at random. How often do they all go free now? Or send in only 10 prisoners, with 5 tries each. Then you can see every number and follow the loops by eye.</p>
+<fieldset class="live">
+  <legend>The plan</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="plan" value="follow" checked><span class="option">Follow the numbers</span></label>
+    <label class="choice"><input type="radio" name="plan" value="random"><span class="option">Open at random</span></label>
+  </div>
+</fieldset>
+<fieldset class="live">
+  <legend>Prisoners and boxes</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="n" value="100" checked><span class="option">100</span></label>
+    <label class="choice"><input type="radio" name="n" value="10"><span class="option">10</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Play again from the closed boxes</a></p>
+</fieldset>

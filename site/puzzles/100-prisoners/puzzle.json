@@ -1,0 +1,19 @@
+{
+  "slug": "100-prisoners",
+  "title": "100 prisoners",
+  "published": true,
+  "question": "100 boxes hide the numbers of 100 prisoners. One by one, each opens 50 boxes to find their own. They may plan ahead, but then cannot talk. If all succeed, all go free. Do they stand a chance?",
+  "summary": "100 boxes, 50 tries each. Can they all find their number?",
+  "guess": {
+    "prompt": "How often do they all go free?",
+    "options": [
+      { "num": 1, "den": 100 },
+      { "num": 3, "den": 10 },
+      { "num": 1, "den": 2 }
+    ]
+  },
+  "params": {
+    "plan": { "values": ["follow", "random"], "initial": "follow" },
+    "n": { "values": ["100", "10"], "initial": "100" }
+  }
+}
