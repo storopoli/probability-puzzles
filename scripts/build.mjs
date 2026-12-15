@@ -88,6 +88,10 @@ export function renderReference(ref) {
 const optionValue = ({ num, den }) => `${num}-${den}`;
 const optionLabel = ({ num, den }) => `${num} in ${den}`;
 
+/** The site's mark: two discs and the part they share. */
+const MARK =
+  '<svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><circle class="blue" cx="16" cy="16" r="14"/><circle class="yellow" cx="32" cy="16" r="14"/><path class="both" d="M24 4.5A14 14 0 0 1 24 27.5A14 14 0 0 1 24 4.5Z"/></svg>';
+
 function renderPlayer() {
   const speeds = Object.entries(strings.speeds)
     .sort(([a], [b]) => a - b)
@@ -123,7 +127,7 @@ function renderHead({ title, description, up, entry }) {
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1a3a">
-<link rel="preload" href="${up}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${up}fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}styles.css">
 <noscript><link rel="stylesheet" href="${up}noscript.css"></noscript>
 <link rel="icon" type="image/svg+xml" href="${up}icon.svg">
@@ -173,6 +177,8 @@ function renderPuzzle(puzzle, previous, next) {
       up: "../",
       entry: `puzzles/${puzzle.slug}/main.js`,
     }),
+    mark: MARK,
+    title: escapeHtml(puzzle.title),
     question: escapeHtml(puzzle.question),
     guess: { prompt: escapeHtml(puzzle.guess.prompt), options: options.join("") },
     art: part("art"),
@@ -209,6 +215,7 @@ function renderHome(puzzles) {
   );
   return fill(read(SITE, "index.html"), {
     t: strings,
+    mark: MARK,
     head: renderHead({
       title: strings.siteName,
       description: strings.siteDescription,

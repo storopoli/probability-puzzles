@@ -311,14 +311,18 @@ describe("Monty Hall: the figure", () => {
     ]);
   });
 
-  it("colours only a car that was won, or one shown by accident", () => {
-    const tones = (state) => show(state).map((svg) => svg.match(/<g class="(\w+)/)[1]);
-    assert.deepEqual(tones(null), ["gap", "gap", "gap"]);
-    assert.deepEqual(tones(round), ["gap", "gap", "gap"]);
-    assert.deepEqual(tones(finishRound(round, "switch")), ["gap", "blue", "gap"]);
-    assert.deepEqual(tones(finishRound(round, "stay")), ["gap", "gap", "gap"]);
-    assert.deepEqual(tones(finishRound({ ...round, pick: 1, closed: 0 }, "stay")), ["gap", "yellow", "gap"]);
-    assert.deepEqual(tones({ ...round, closed: 2, opened: [1], outcome: "void" }), ["gap", "fog", "gap"]);
+  it("says what state each door is in, for the stylesheet to colour", () => {
+    const states = (state) => show(state).map((svg) => svg.match(/<g class="([^"]+)"/)[1]);
+    assert.deepEqual(states(null), ["closed", "closed", "closed"]);
+    assert.deepEqual(states(round), ["picked yours", "closed", "goat"]);
+    assert.deepEqual(states(finishRound(round, "stay")), ["goat yours", "car", "goat"]);
+  });
+
+  it("floods only a car that was won, or one shown by accident", () => {
+    const states = (state) => show(state).map((svg) => svg.match(/<g class="([^"]+)"/)[1]);
+    assert.deepEqual(states(finishRound(round, "switch")), ["goat", "car blue yours", "goat"]);
+    assert.deepEqual(states(finishRound({ ...round, pick: 1, closed: 0 }, "stay")), ["goat", "car yellow yours", "goat"]);
+    assert.deepEqual(states({ ...round, closed: 2, opened: [1], outcome: "void" }), ["goat yours", "car fog", "goat"]);
   });
 
   it("uses only symbols that page.html defines", () => {

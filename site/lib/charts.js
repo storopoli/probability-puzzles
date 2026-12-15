@@ -43,7 +43,7 @@ export function dotField({ hits, trials, tone, marks }) {
   const rows = isShort ? 1 : rowsFor(dots, height);
   const pitch = isShort ? ROW : WIDTH / Math.ceil(dots / rows);
   const size = 0.8 * pitch;
-  const outline = 0.2 + 0.07 * pitch;
+  const outline = 0.2 + 0.05 * pitch;
 
   // Dots `from` to `to` - 1, counted down the columns from the left.
   const columns = (from, to, spacing = pitch, perColumn = rows) => {

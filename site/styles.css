@@ -1,14 +1,13 @@
 /* Probability puzzles.
 
-   Two voices: Archivo for the game, STIX Two for the proof. Two inks, blue
-   and yellow, used only for outcomes; everything else is ink on paper. A box
-   is drawn only around a case (a door, a dot) or a control. */
+   The look of a box of game pieces: blue and yellow, each piece with a navy
+   outline and soft corners, played on one tinted board. Rubik sets the game
+   and STIX Two sets the proof. */
 
 @font-face {
-  font-family: "Archivo";
-  src: url("./fonts/archivo.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-family: "Rubik";
+  src: url("./fonts/rubik.woff2") format("woff2");
+  font-weight: 300 900;
   font-display: swap;
 }
 
@@ -36,18 +35,22 @@
 :root {
   color-scheme: light dark;
   --paper: light-dark(#ffffff, #0e1a3a);
-  --ink: light-dark(#000000, #eef1f8);
+  --ink: light-dark(#0e1a3a, #eef1f8);
   --blue: light-dark(#1663d6, #7aa5ff);
   --yellow: light-dark(#ffd21f, #ffd21f);
   /* Where blue and yellow overlap: the two inks printed over each other. */
   --both: light-dark(#16521a, #8fe0a0);
   --fog: light-dark(#6b7280, #9aa3b5);
-  /* What lies on a ground of blue, yellow or fog: dark in both schemes. */
-  --on-colour: light-dark(#000000, #0e1a3a);
-  /* The frame of a case, which keeps its colour on any ground. */
-  --frame: var(--ink);
+  /* The board a game is played on, and the soft line around a control. */
+  --board: light-dark(#edf3fe, #17275c);
+  --line: light-dark(#c9d5f2, #3b4e93);
+  /* The lower edge of a blue button, which it sinks onto when pressed. */
+  --shade: light-dark(#0d4296, #4a7be0);
+  /* What lies on blue or on fog. On yellow it is always navy. */
+  --on-blue: light-dark(#ffffff, #0e1a3a);
+  --navy: #0e1a3a;
 
-  --game: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --game: "Rubik", "Helvetica Neue", Arial, sans-serif;
   --proof: "STIX Two Text", "Times New Roman", serif;
 }
 
@@ -66,17 +69,16 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1.125rem/1.45 var(--game);
+  font: 1.0625rem/1.55 var(--game);
 }
 
-/* One column, set from the left. On a phone its margins are equal; on a wide
-   screen it keeps its width and the left margin grows. */
+/* One column in the middle of the page. */
 header,
 main,
 footer {
-  max-width: 44rem;
-  margin-left: clamp(1.25rem, 12vw - 2rem, 9rem);
-  margin-right: 1.25rem;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
 
 [hidden] {
@@ -94,7 +96,7 @@ fieldset {
 }
 
 p {
-  max-width: 36rem;
+  max-width: 34rem;
 }
 
 p + p,
@@ -110,14 +112,17 @@ ul {
   list-style: none;
 }
 
-a {
+/* A link is underlined with a stroke of the yellow marker. */
+a,
+.quiet {
   color: inherit;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
+  text-decoration: underline var(--yellow) 0.16em;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.22em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--blue);
   outline-offset: 3px;
 }
 
@@ -126,35 +131,46 @@ a {
 .home {
   display: inline-flex;
   align-items: center;
+  gap: 0.6rem;
   min-height: 2.75rem;
-  margin-top: 0.5rem;
-  font-size: 1.125rem;
+  margin: 0.75rem 0 0;
+  font-size: 1.0625rem;
   font-weight: 600;
   text-decoration: none;
 }
 
-/* The question is the headline: condensed, so a long one can still be the
-   biggest thing on a phone. */
-.question {
+/* The site's mark: two discs and the part they share. */
+.mark {
+  width: 2.25rem;
+}
+
+.title {
   max-width: none;
-  margin: 1rem 0 1.5rem;
-  font-size: clamp(2.5rem, 1.6rem + 5vw, 3.75rem);
-  font-stretch: 62%;
-  font-weight: 800;
-  line-height: 1;
-  word-spacing: 0.08em;
+  margin: 1.75rem 0 0.75rem;
+  font-size: clamp(2.5rem, 1.8rem + 3.4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
+.question {
+  margin-bottom: 1.75rem;
+  font-size: clamp(1.25rem, 1.12rem + 0.6vw, 1.4375rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
 h2 {
-  margin: 0 0 1rem;
+  margin: 0 0 0.75rem;
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 section {
-  margin-top: 3.5rem;
+  margin-top: 3rem;
 }
 
 /* --- Controls ------------------------------------------------------------ */
@@ -162,20 +178,23 @@ section {
 .controls {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem 1rem;
   margin-top: 1rem;
 }
 
+/* A control is a key with a lower edge, which it sinks onto when pressed. */
 button,
 select,
 .option {
   min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--line);
+  border-radius: 0.875rem;
   background: var(--paper);
+  box-shadow: 0 3px 0 var(--line);
   color: var(--ink);
-  font: 600 1.125rem/1.2 var(--game);
+  font: 600 1.0625rem/1.2 var(--game);
 }
 
 button,
@@ -185,30 +204,45 @@ label {
   touch-action: manipulation;
 }
 
+button:active,
+.choice:active .option,
+a.option:active {
+  box-shadow: none;
+  transform: translateY(3px);
+}
+
+/* The one thing to press next. */
+[data-action="play"] {
+  border-color: var(--shade);
+  background: var(--blue);
+  box-shadow: 0 3px 0 var(--shade);
+  color: var(--on-blue);
+}
+
 /* Still focusable while it has nothing to do, so the keyboard keeps its place. */
 [aria-disabled="true"] {
-  border-color: var(--fog);
-  color: var(--fog);
+  box-shadow: none;
+  opacity: 0.45;
   cursor: default;
 }
 
-/* A second-rank action is set like a link, so that the one box in a row of
+/* A second-rank action is set like a link, so that the one key in a row of
    actions is the one to press first. */
 .quiet {
   padding-inline: 0;
   border: 0;
+  background: none;
+  box-shadow: none;
   font-weight: 400;
-  text-decoration: underline 2px;
-  text-underline-offset: 0.2em;
 }
 
-/* A row of choices, marked like the boxes on a betting slip. Solid ink means
-   "yours", here and on the door you picked, so no button is ever solid. The
-   native radio button lies invisible over its box. */
+/* A row of choices. The native radio button lies invisible over its key, and
+   the chosen key is filled with ink. */
 legend,
 .prompt {
   margin-bottom: 0.75rem;
   padding: 0;
+  font-weight: 600;
 }
 
 .options {
@@ -238,22 +272,25 @@ legend,
 }
 
 .choice input:disabled + .option {
-  border-color: var(--fog);
-  color: var(--fog);
+  box-shadow: none;
+  opacity: 0.45;
 }
 
 .choice input:checked + .option {
+  border-color: var(--ink);
   background: var(--ink);
+  box-shadow: none;
   color: var(--paper);
+  opacity: 1;
 }
 
 .choice input:focus-visible + .option {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--blue);
   outline-offset: 3px;
 }
 
 .options + p {
-  margin-top: 0.25rem;
+  margin-top: 0.5rem;
 }
 
 .skip {
@@ -264,13 +301,17 @@ legend,
 
 /* --- The figure ---------------------------------------------------------- */
 
-/* Classes for shapes: filled with paper, ink, or an outcome. */
-.gap {
-  fill: var(--paper);
+/* The board: the one tinted part of a page, where its game is played. */
+.stage {
+  margin: 2rem -0.75rem 0;
+  padding: 1.25rem 0.75rem 1.5rem;
+  border-radius: 1.5rem;
+  background: var(--board);
 }
 
-.ink {
-  fill: var(--ink);
+/* Classes for shapes, by what fills them. */
+.gap {
+  fill: var(--paper);
 }
 
 .blue {
@@ -281,56 +322,106 @@ legend,
   fill: var(--yellow);
 }
 
+.both {
+  fill: var(--both);
+}
+
 .fog {
   fill: var(--fog);
 }
 
-.leaf {
-  fill: var(--paper);
+.frame {
   stroke: var(--ink);
-  stroke-width: 4;
   stroke-linejoin: round;
+}
+
+/* The parts of a door. A <use> passes down only what is inherited, so the
+   state of a door reaches its parts as custom properties. */
+.panel {
+  fill: var(--panel);
+  stroke: var(--ink);
+  stroke-width: var(--weight);
+}
+
+.inset {
+  fill: none;
+  stroke: var(--figure);
+  stroke-width: 2;
+  opacity: 0.35;
+}
+
+.knob {
+  fill: var(--knob);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.figure {
+  fill: var(--figure);
+}
+
+.hole {
+  fill: var(--panel);
 }
 
 .line {
   fill: none;
-  stroke: var(--ink);
+  stroke: var(--figure);
   stroke-width: 5;
   stroke-linecap: round;
 }
 
-.frame {
-  stroke: var(--frame);
+.leaf {
+  fill: var(--blue);
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
 }
 
-.door,
-.emblem {
-  stroke-width: 4;
+/* A closed door is blue and yours is yellow. An open doorway is paper, and a
+   car you won floods it with the colour of your move. */
+.door g {
+  --panel: var(--blue);
+  --figure: var(--on-blue);
+  --knob: var(--yellow);
+  --weight: 3;
 }
 
-.yours {
-  stroke-width: 8;
+.door .picked {
+  --panel: var(--yellow);
+  --figure: var(--navy);
+  --knob: var(--navy);
 }
 
-/* A doorway flooded with an outcome: its contents turn dark, and the gaps in
-   them show the flood. */
+.door .goat,
+.door .car {
+  --panel: var(--paper);
+  --figure: var(--ink);
+}
+
 .door .blue {
-  --ink: var(--on-colour);
-  --paper: var(--blue);
+  --panel: var(--blue);
+  --figure: var(--on-blue);
 }
 
 .door .yellow {
-  --ink: var(--on-colour);
-  --paper: var(--yellow);
+  --panel: var(--yellow);
+  --figure: var(--navy);
 }
 
 .door .fog {
-  --ink: var(--on-colour);
-  --paper: var(--fog);
+  --panel: var(--fog);
+  --figure: var(--on-blue);
 }
 
-.stage {
-  margin-top: 2rem;
+.door .yours {
+  --weight: 6;
+}
+
+/* On a wide screen the pieces keep the size they have on a phone. */
+.doors,
+.tallies {
+  max-width: 28rem;
 }
 
 .doors {
@@ -344,6 +435,9 @@ legend,
   min-height: 0;
   padding: 0;
   border: 0;
+  border-radius: 1rem;
+  background: none;
+  box-shadow: none;
 }
 
 .door svg,
@@ -354,23 +448,27 @@ legend,
 }
 
 .door text {
-  font-family: var(--game);
-  font-size: 48px;
-  font-stretch: 62%;
-  font-weight: 800;
+  fill: var(--figure);
+  font: 700 44px var(--game);
+}
+
+.emblem {
+  stroke-width: 3;
 }
 
 /* Room for the longest sentence, so the doors and the dots stay put between
    rounds: two lines, or three on the narrowest phones. */
 .status {
-  min-height: 2.9em;
+  min-height: 3.1em;
   margin-bottom: 0.75rem;
+  font-size: 1.125rem;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 @media (max-width: 22rem) {
   .status {
-    min-height: 4.35em;
+    min-height: 4.5em;
   }
 }
 
@@ -383,7 +481,8 @@ legend,
   font-weight: 600;
 }
 
-/* In a dot field the shapes are lines, so the outcome colours the stroke. */
+/* In a dot field the shapes are lines, so the outcome colours the stroke: a
+   token for each win, an empty one for each loss. */
 .field .ring {
   stroke: var(--ink);
 }
@@ -409,8 +508,7 @@ legend,
 .axis {
   position: relative;
   height: 1.5rem;
-  font-size: 1rem;
-  font-stretch: 75%;
+  font-size: 0.875rem;
 }
 
 .axis li {
@@ -437,10 +535,11 @@ figcaption {
 
 /* --- The answer ---------------------------------------------------------- */
 
+/* Three tiles: your guess, your run and, on yellow, the exact answer. */
 .fractions {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
+  gap: 0.75rem;
   margin-bottom: 1.5rem;
 }
 
@@ -448,37 +547,67 @@ figcaption {
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
+  align-items: center;
+  padding: 1rem 0.5rem 0.75rem;
+  border-radius: 1.25rem;
+  background: var(--board);
+  text-align: center;
+}
+
+.fractions div:last-child {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+.fractions dt {
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
 .fractions dd {
   display: flex;
   align-items: center;
-  min-height: 7.5rem;
+  min-height: 6.5rem;
   margin: 0;
 }
 
 .fraction {
   display: inline-flex;
   flex-direction: column;
-  font-size: clamp(2.5rem, 1.7rem + 4vw, 3.75rem);
-  font-stretch: 62%;
-  font-weight: 800;
+  font-size: clamp(1.75rem, 1.2rem + 3vw, 2.75rem);
+  font-weight: 700;
   line-height: 1;
   text-align: center;
 }
 
 .fraction span + span {
-  margin-top: 0.08em;
-  padding-top: 0.12em;
-  border-top: 0.08em solid var(--ink);
+  margin-top: 0.14em;
+  padding-top: 0.16em;
+  border-top: 0.09em solid;
 }
 
 .none {
   color: var(--fog);
+  font-size: 0.9375rem;
 }
 
-/* The one composed moment: each fraction opens out from its bar, in turn. */
+/* What moves: a key sinks when pressed, an opened door settles, and the
+   fractions open out from their bars, in turn, when the answer appears. */
 @media (prefers-reduced-motion: no-preference) {
+  button,
+  .option {
+    transition:
+      transform 80ms,
+      box-shadow 80ms;
+  }
+
+  .door .goat,
+  .door .car {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: settle 220ms ease-out;
+  }
+
   .opening .fraction span {
     animation: open-up 500ms ease-out backwards;
   }
@@ -493,6 +622,12 @@ figcaption {
 
   .opening div:nth-child(3) .fraction span {
     animation-delay: 700ms;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(0.94);
   }
 }
 
@@ -513,17 +648,21 @@ figcaption {
 /* --- The proof ----------------------------------------------------------- */
 
 details {
-  margin-top: 1.5rem;
+  margin-top: 0.75rem;
 }
 
 section + details {
-  margin-top: 3.5rem;
+  margin-top: 3rem;
 }
 
+/* What opens a part of the page is a key as wide as the column. */
 summary {
-  padding: 0.5rem 0;
-  font-size: 1.5rem;
-  font-weight: 700;
+  padding: 0.8rem 1.1rem;
+  border: 2px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: 0 3px 0 var(--line);
+  font-size: 1.1875rem;
+  font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
 }
@@ -539,8 +678,7 @@ details[open] math {
 }
 
 .proof {
-  max-width: 38rem;
-  padding: 0.5rem 0 1rem;
+  padding: 1.25rem 0 0.75rem;
   font-size: 1.25rem;
   line-height: 1.5;
 }
@@ -564,9 +702,9 @@ details[open] math {
   overflow-x: auto;
 }
 
-/* Set from the left, like everything else on the page. Chromium centres a
-   block of math whatever its text-align, so there it is laid out inline in
-   its wrapper; a browser that does not know the value keeps it centred. */
+/* Set from the left, like the text around it. Chromium centres a block of
+   math whatever its text-align, so there it is laid out inline in its
+   wrapper; a browser that does not know the value keeps it centred. */
 math[display="block"] {
   display: inline math;
   math-style: normal;
@@ -582,8 +720,9 @@ math[display="block"] {
 /* --- Page foot ----------------------------------------------------------- */
 
 footer {
-  margin-top: 3.5rem;
+  margin-top: 3rem;
   padding-bottom: 3rem;
+  font-size: 1rem;
 }
 
 .neighbours a {
@@ -597,24 +736,36 @@ footer {
 
 .puzzles {
   display: grid;
-  gap: 1.5rem;
+  gap: 0.75rem;
 }
 
+/* A puzzle in the list is a key too: the whole row is its link. */
 .puzzles li {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: 0 3px 0 var(--line);
 }
 
 .puzzles a {
-  display: inline-block;
-  padding: 0.5rem 0;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.2;
+  text-decoration: none;
+}
+
+.puzzles a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.25rem;
+  content: "";
 }
 
 .emblem {
   flex: none;
-  width: 5.5rem;
+  width: 4.5rem;
 }

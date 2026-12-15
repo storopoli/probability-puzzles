@@ -1,5 +1,5 @@
-Archivo
-Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+Rubik
+Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik)
 
 STIX Two Text and STIX Two Math
 Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)

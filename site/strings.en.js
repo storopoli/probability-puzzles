@@ -10,8 +10,8 @@ export const strings = {
   siteName: "Probability puzzles",
   siteDescription:
     "Probability questions that fool almost everyone. Play each one in the browser before you read why.",
-  intro:
-    "Questions that fool almost everyone. Play each one before you read why.",
+  hook: "Questions that fool almost everyone.",
+  intro: "Play each one before you read why.",
   today: "Today’s question",
   allPuzzles: "All the puzzles",
   skipGuess: "Skip the guess",
