@@ -1,7 +1,7 @@
 // The birthday problem on the page: passes taps to the game and draws its state.
 
 import { openPage, setText, wirePlayer } from "../../lib/page.js";
-import { createGame, HAND_ROOMS } from "./game.js";
+import { createGame } from "./game.js";
 import { exact, rounded } from "./sim.js";
 import { words } from "./strings.en.js";
 import { calendar, circleOfPeople, tally } from "./view.js";
@@ -57,8 +57,6 @@ export function start(document, window) {
     $("resize").hidden = !state.canResize;
     setText($("size"), String(state.n));
     setText($("tally"), tally(state), "innerHTML");
-    setText($("to-go"), words.roomsToGo(HAND_ROOMS - state.rooms));
-    $("to-go").hidden = state.unlocked || !state.rooms;
     $("player").hidden = !state.unlocked;
 
     const { seed, n, days, rooms, matched } = state;

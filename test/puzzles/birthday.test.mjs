@@ -120,7 +120,7 @@ describe("Birthday: the game", () => {
     assert.equal(game.state.room.length, 1);
   });
 
-  it("offers 1,000 rooms after three, and they bring the answer", () => {
+  it("offers 1,000 rooms after the first, and they bring the answer", () => {
     const game = createGame(1);
     const { state } = game;
     for (let i = 0; i < HAND_ROOMS; i += 1) {
@@ -133,7 +133,7 @@ describe("Birthday: the game", () => {
       assert.equal(state.revealed, false);
       game.fillNext();
     }
-    assert.equal(state.rooms, 1003);
+    assert.equal(state.rooms, 1000 + HAND_ROOMS);
     assert.equal(state.revealed, true);
     assert.ok(game.isFull() && state.isAutomatic, "the last room stays on show");
   });
@@ -351,8 +351,6 @@ describe("Birthday: the words", () => {
     const readout = (changes) => words.tally(stateOf([], changes));
     assert.equal(readout({ rooms: 1003, matched: 512 }), "1,003 rooms filled, 512 with a match.");
     assert.equal(readout({ rooms: 1, matched: 0 }), "1 room filled, 0 with a match.");
-    assert.equal(words.roomsToGo(2), "2 more rooms, then the page can fill 1,000.");
-    assert.equal(words.roomsToGo(1), "One more room, then the page can fill 1,000.");
   });
 
   it("give the result for the room on show, and say that it is rounded", () => {

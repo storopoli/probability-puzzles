@@ -3,7 +3,7 @@
 
 import { createRng } from "../../lib/rng.js";
 
-export const HAND_ROOMS = 3; // filled by hand before 1,000 more are offered
+export const HAND_ROOMS = 1; // filled by hand before 1,000 more are offered
 const AUTO_ROOMS = 1000;
 // By the number of days: the smallest room where a match is likelier than not.
 export const EVEN_ROOMS = { 365: 23, 30: 7, 7: 4 };

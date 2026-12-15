@@ -47,8 +47,6 @@ export const words = {
   /** What is written in a cell that is large enough. */
   cell: (day, days) => (days === 7 ? weekday(day).slice(0, 3) : day + 1),
 
-  roomsToGo: (n) =>
-    `${n === 1 ? "One more room" : `${n} more rooms`}, then the page can fill 1,000.`,
   tally: ({ rooms, matched }) =>
     `${count(rooms, "room")} filled, ${formatNumber(matched)} with a match.`,
 
