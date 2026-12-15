@@ -72,7 +72,7 @@ export function openPage(document, window) {
      * @param {string} [state.guess] the option picked: "2-3", or "140" for a count
      * @param {boolean} state.isRevealed whether the answer is open
      * @param {boolean} state.isChanged whether the rules are the changed ones
-     * @param {{ num: number, den?: number, unit?: string } | null} state.run
+     * @param {{ num: number, den?: number, unit?: string, about?: string } | null} state.run
      *   what happened: a fraction, or a count with its unit
      * @param {{ num: number, den?: number, unit?: string }} state.exact the exact answer
      */
@@ -108,9 +108,10 @@ export function openPage(document, window) {
         setText($(id), value ? fraction(value, formatNumber) : missing, "innerHTML");
       show("guess-fraction", guess && { num, den }, strings.noGuess);
       show("run-fraction", run, strings.noRun);
-      // A long run is hard to read as it stands, so it is also given roughly.
+      // A long run is hard to read as it stands, so it is also given roughly:
+      // in the words of the puzzle, or as the nearest simple fraction.
       const near = run?.den > 10 && nearestFraction(run.num / run.den);
-      setText($("run-about"), near ? strings.about(near) : "");
+      setText($("run-about"), run?.about || (near ? strings.about(near) : ""));
       show("exact-fraction", exact);
     },
   };

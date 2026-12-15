@@ -1,0 +1,19 @@
+{
+  "slug": "gamblers-ruin",
+  "title": "Gambler’s ruin",
+  "published": true,
+  "question": "You have 10 coins and the house has 90. Each flip of a fair coin moves one coin from the loser to the winner, until one side has nothing. Will it be you?",
+  "summary": "10 coins against 90, and a fair coin. Who goes broke?",
+  "guess": {
+    "prompt": "How often do you go broke?",
+    "options": [
+      { "num": 1, "den": 2 },
+      { "num": 3, "den": 4 },
+      { "num": 9, "den": 10 }
+    ]
+  },
+  "params": {
+    "coins": { "values": ["10", "50"], "initial": "10" },
+    "percent": { "values": ["50", "49"], "initial": "50" }
+  }
+}

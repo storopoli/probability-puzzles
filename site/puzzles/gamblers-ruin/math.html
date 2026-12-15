@@ -1,0 +1,57 @@
+<p>Alice has $a$ coins and the house has $b$, so there are $n = a + b$ on the table. Each flip is won with probability $p$ and lost with probability $q = 1 - p$. Let $R_k$ be the chance that Alice goes broke when she has $k$ coins. We want $R_a$.</p>
+
+<h3>One flip at a time</h3>
+
+<p>After one flip Alice has $k + 1$ coins or $k - 1$, and the game goes on as if it began there. So, for every $k$ between $0$ and $n$,</p>
+
+$$R_k = p\,R_{k+1} + q\,R_{k-1}$$
+
+<p>At the two ends the game is over: $R_0 = 1$ and $R_n = 0$.</p>
+
+<h3>A fair coin</h3>
+
+<p>With $p = q = \frac{1}{2}$, each $R_k$ is halfway between its two neighbours. Only a straight line does that. It falls from $1$ to $0$ in $n$ equal steps:</p>
+
+$$R_k = 1 - \frac{k}{n}$$
+
+<p>For $a = 10$ and $n = 100$ the chance of ruin is $\frac{90}{100}$. The chance to win is $\frac{a}{n}$, Alice’s share of all the coins.</p>
+
+<h3>A biased coin</h3>
+
+<p>Since $p + q = 1$, the left side is also $p\,R_k + q\,R_k$. Put the terms with $p$ on one side and those with $q$ on the other:</p>
+
+$$p\,(R_k - R_{k+1}) = q\,(R_{k-1} - R_k)$$
+
+<p>So the steps are no longer equal. Each is $r = q/p$ times the one before. If the first step is $d$, the next are $dr$, $dr^2$ and so on. All $n$ of them together lead from $1$ down to $0$:</p>
+
+$$\begin{aligned} 1 &= d\,(1 + r + \dots + r^{n-1}) \\ &= d\,\frac{1 - r^n}{1 - r} \end{aligned}$$
+
+<p>The first $a$ steps lead from $1$ down to $R_a$. That part of the way is the chance to win, $W$:</p>
+
+$$\begin{aligned} W &= 1 - R_a \\ &= d\,\frac{1 - r^a}{1 - r} = \frac{1 - r^a}{1 - r^n} \end{aligned}$$
+
+<p>With 50 coins each, the bottom is $(1 - r^{50})(1 + r^{50})$, so that $W = 1/(1 + r^{50})$. For $p = 0.49$ the ratio $r$ is only $1.041$, but $r^{50}$ is $7.39$. Alice wins 1 time in $8.39$ and goes broke 88% of the time. It is the number of coins in the exponent that ruins her.</p>
+
+<h3>How long it takes</h3>
+
+<p>Let $T_k$ be the average number of flips still to come when Alice has $k$ coins. At the two ends none are, so $T_0 = T_n = 0$. Between them one flip is made, and then the game goes on:</p>
+
+$$T_k = 1 + p\,T_{k+1} + q\,T_{k-1}$$
+
+<p>For a fair coin the solution is $T_k = k\,(n - k)$. It is $0$ at both ends, and halfway between its two neighbours is</p>
+
+$$\begin{aligned} &\tfrac{1}{2}(k + 1)(n - k - 1) \\ &\quad + \tfrac{1}{2}(k - 1)(n - k + 1) \\ &= k\,(n - k) - 1 \end{aligned}$$
+
+<p>which is one flip less, as it should be. From $a$ coins that makes $a\,b$ flips: $10 \times 90 = 900$.</p>
+
+<p>For a biased coin, count what the flips cost. Each one costs Alice $q - p$ coins on average. She begins with $a$ coins, and ends with $n$ if she wins and none if she does not, which is $nW$ on average. The cost of one flip, times the average number of flips, is the difference:</p>
+
+$$(q - p)\,T_a = a - n\,W$$
+
+<p>Put $(k - nW_k)/(q - p)$ in the equation for $T_k$, where $W_k = 1 - R_k$, and you will see that it fits.</p>
+
+<h3>The answer</h3>
+
+<p>For a fair coin, $R_a = \dfrac{b}{a + b}$ and $T_a = a\,b$. For any other coin, $r = q/p$ and</p>
+
+$$\begin{aligned} R_a &= 1 - \frac{1 - r^a}{1 - r^{a+b}} \\ T_a &= \frac{a - (a + b)(1 - R_a)}{q - p} \end{aligned}$$

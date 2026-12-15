@@ -192,7 +192,7 @@ describe("guesses", () => {
   });
 
   it("keep a heading over the tickets when the answer comes before a guess", () => {
-    for (const slug of ["monty-hall", "birthday", "sticker-album"]) {
+    for (const slug of ["monty-hall", "birthday", "sticker-album", "gamblers-ruin"]) {
       const [, legend] = read(`${slug}/index.html`).match(/<legend>(.*?)<\/legend>/s);
       assert.deepEqual(
         [...legend.matchAll(/<span class="(\w+)">/g)].map((match) => match[1]),
@@ -229,10 +229,13 @@ describe("size budgets, in bytes as written", () => {
   // and since the owner asked for them, the days of the month over its year.
   // The sticker album has an album of 980 slots and one of 50 with pictures, a
   // curve with the spread of 1,000 albums on it, and guesses for each rule.
+  // Gambler's ruin has a game played by hand and to its end, and the paths of
+  // 200 others over it.
   const EXCEPTIONS = {
     "monty-hall": 10.25 * KB,
     birthday: 14.5 * KB,
     "sticker-album": 13.25 * KB,
+    "gamblers-ruin": 10.25 * KB,
   };
 
   it("shared code is at most 24 KB", () => {
