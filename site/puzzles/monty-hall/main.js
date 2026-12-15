@@ -15,13 +15,12 @@ export function start(document, window) {
   const runButtons = $("player").querySelectorAll('[data-action="play"], [data-action="skip"]');
   const game = createGame(page.seed, page.values.host);
   const { state } = game;
-  let strategy = "switch";
 
   const player = wirePlayer(window, {
     root: $("stage"),
     label: words.offer,
     rate: 250,
-    step: () => game.playNext(strategy),
+    step: game.playNext,
     isDone: () => !game.canPlayNext(),
     isWaiting: () => state.queued > 0,
     replay: game.queueRounds,
@@ -72,7 +71,7 @@ export function start(document, window) {
     });
   }
   page.onChoice("strategy", (value) => {
-    strategy = value;
+    state.auto = value;
   });
   page.onChoice("host", move((host) => game.restart({ host })));
   page.onChoice("guess", move(game.guess));

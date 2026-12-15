@@ -119,9 +119,10 @@ describe("Monty Hall: one round", () => {
 /** Play 1,000 rounds at a time with one rule, as the page does. */
 function play(seed, host, strategy, batches) {
   const game = createGame(seed, host);
+  game.state.auto = strategy;
   for (let i = 0; i < batches; i += 1) {
     game.queueRounds();
-    while (game.canPlayNext()) game.playNext(strategy);
+    while (game.canPlayNext()) game.playNext();
   }
   return game.state;
 }
@@ -223,10 +224,11 @@ describe("Monty Hall: the game", () => {
     assert.equal(state.unlocked, true);
     assert.equal(state.revealed, false);
 
+    state.auto = "stay";
     game.queueRounds();
     while (game.canPlayNext()) {
       assert.equal(state.revealed, false);
-      game.playNext("stay");
+      game.playNext();
     }
     assert.equal(state.stay.played, 1000);
     assert.equal(state.revealed, true);
@@ -240,7 +242,7 @@ describe("Monty Hall: the game", () => {
     assert.equal(game.state.queued, 0);
     game.decide("stay");
     game.queueRounds();
-    game.playNext("stay");
+    game.playNext();
     openRound(game);
     assert.equal(game.canPlayNext(), false);
     game.decide("stay");
@@ -340,6 +342,30 @@ describe("Monty Hall: the figure", () => {
       "Stayed once, won 0.",
       "The host showed the car once.",
     ]);
+  });
+
+  it("keeps the row that 1,000 rounds are filling at one height, and no other row", () => {
+    const boxes = (state) => [...tallies(state).matchAll(/viewBox="([^"]+)"/g)].map(([, box]) => box);
+    for (const host of HOSTS) {
+      const game = createGame(3, host);
+      for (const strategy of ["stay", "switch"]) {
+        do game.tapDoor(0);
+        while (!game.isUndecided());
+        game.decide(strategy);
+      }
+      const before = boxes(game.state);
+      game.state.auto = "switch";
+      game.queueRounds();
+      game.playNext();
+      const [switched, stayed, ...voided] = boxes(game.state);
+      assert.equal(stayed, before[1], "the row of rounds stayed is as it was");
+      while (game.canPlayNext()) {
+        game.playNext();
+        assert.deepEqual(boxes(game.state).slice(0, 2), [switched, stayed]);
+        assert.deepEqual(boxes(game.state).slice(2), game.state.voided ? [switched] : voided);
+      }
+      assert.notEqual(switched, before[0]);
+    }
   });
 
   it("draws one dot per round under the cap of 1,500 elements", () => {

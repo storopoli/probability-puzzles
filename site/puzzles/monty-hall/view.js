@@ -2,14 +2,11 @@
 // game's state to markup, used live by main.js and by the build for readers
 // without JavaScript. Pink is a win by switching, lemon a win by staying.
 
-import { dotField, isTally } from "../../lib/charts.js";
+import { dotRow } from "../../lib/charts.js";
 import { words } from "./strings.en.js";
 
 const TONES = { switch: "pink", stay: "lemon" };
 const MARKS = [1 / 3, 1 / 2, 2 / 3];
-const AXIS =
-  '<ul class="axis" aria-hidden="true"><li class="third">1 in 3</li><li class="half">1 in 2</li><li class="two-thirds">2 in 3</li></ul>';
-
 /**
  * One door, drawn with the symbols in page.html: closed, or open on a goat or
  * the car. The stylesheet colours it by its state: yours has a lit frame and
@@ -25,15 +22,19 @@ export function doorSvg(round, door) {
   return `<svg viewBox="0 0 100 150" role="img" aria-label="${words.door(door, content, isYours)}"><g class="${state}${tone ? ` ${tone}` : ""}${isYours ? " yours" : ""}"><use href="#${content || "closed"}"/><text x="50" y="36" text-anchor="middle">${door + 1}</text></g></svg>`;
 }
 
-/** The readout and a row of dots for what has been played. */
-export function tallies({ rounds, voided, stay, switch: switched }) {
-  const row = (text, hits, trials, tone) =>
-    trials
-      ? `<p>${text}</p>${dotField({ hits, trials, tone, marks: MARKS })}${isTally(trials) ? "" : AXIS}`
-      : "";
+/**
+ * The readout and a row of dots for what has been played. A row that the
+ * 1,000 rounds are filling has room for them all from the start.
+ */
+export function tallies({ rounds, voided, stay, switch: switched, queued = 0, auto }) {
+  const row = (caption, { won, played }, tone, filledBy) => {
+    const room = played + (auto === filledBy ? queued : 0);
+    return dotRow(caption, { hits: won, trials: played, tone, marks: MARKS, room });
+  };
   return [
-    row(words.tally("Switched", switched), switched.won, switched.played, "pink"),
-    row(words.tally("Stayed", stay), stay.won, stay.played, "lemon"),
-    row(words.voided(voided), voided, voided && rounds, "fog"),
+    row(words.tally("Switched", switched), switched, "pink", "switch"),
+    row(words.tally("Stayed", stay), stay, "lemon", "stay"),
+    // Either strategy can meet a host who shows the car.
+    row(words.voided(voided), { won: voided, played: voided && rounds }, "fog", auto),
   ].join("");
 }
