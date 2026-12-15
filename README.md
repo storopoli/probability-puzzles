@@ -7,13 +7,13 @@ Every page opens with a question and a figure to play with. The full
 derivation is on the same page, closed until you ask for it, with links to
 Wikipedia and to the original papers.
 
-Plain HTML, about 30 KB of hand-written JavaScript, a service worker so it
+Plain HTML, at most 40 KB of hand-written JavaScript a page, a service worker so it
 works offline, and `node --test`. No framework, nothing at runtime, no
 third-party requests. Without JavaScript, every page is a complete illustrated
 article.
 
-The first puzzle, Monty Hall, is ready. The others are added one at a time, in
-the order of [`puzzles.json`](puzzles.json).
+Monty Hall and the birthday problem are ready. The others are added one at a
+time, in the order of [`puzzles.json`](puzzles.json).
 
 ## Development
 

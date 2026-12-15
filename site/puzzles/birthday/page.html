@@ -1,0 +1,81 @@
+<!-- art -->
+<svg hidden>
+  <g id="guest">
+    <g class="hat">
+      <path class="cone" d="M-6.5-6.5L0-19L6.5-6.5Q0-3.5-6.5-6.5Z"/>
+      <circle class="lemon" cy="-19" r="2.2"/>
+    </g>
+    <circle class="pupil" cx="-3.5" cy="-0.5" r="1.5"/>
+    <circle class="pupil" cx="3.5" cy="-0.5" r="1.5"/>
+    <path class="grin" d="M-4 3Q0 7.5 4 3"/>
+  </g>
+</svg>
+
+<!-- emblem -->
+<svg class="emblem" viewBox="0 0 96 76" aria-hidden="true">
+  <path class="lemon" d="M48 1Q55 10 48 15Q41 10 48 1Z"/>
+  <path class="teal" d="M45 15H51V32H45Z"/>
+  <path class="pink" d="M8 44H88V68A6 6 0 0 1 82 74H14A6 6 0 0 1 8 68Z"/>
+  <path class="violet" d="M8 42A12 12 0 0 1 20 30H76A12 12 0 0 1 88 42V48a5 5 0 0 1-10 0a5 5 0 0 1-10 0a5 5 0 0 1-10 0a5 5 0 0 1-10 0a5 5 0 0 1-10 0a5 5 0 0 1-10 0a5 5 0 0 1-10 0a5 5 0 0 1-10 0Z"/>
+  <circle class="lemon" cx="20" cy="63" r="4"/>
+  <circle class="teal" cx="39" cy="63" r="4"/>
+  <circle class="lemon" cx="57" cy="63" r="4"/>
+  <circle class="teal" cx="76" cy="63" r="4"/>
+</svg>
+
+<!-- stage -->
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="A calendar with the birthdays in the room, the people with a line for every pair, and a bulb for every room filled">
+  <div id="calendar">{{first.calendar}}</div>
+  <div class="pair-of-keys" id="actions">
+    <button type="button" class="pink-key" id="fill" data-action="play">Fill the room</button>
+    <button type="button" id="add">Add a person</button>
+    <button type="button" id="skip" data-action="skip" hidden>Skip</button>
+  </div>
+  <label class="slider" id="resize" hidden>Room for <output id="size">23</output> people
+    <input type="range" name="n" min="2" max="80" value="23">
+  </label>
+  <div class="people" id="people">{{first.people}}</div>
+  <div class="rooms">
+    <div id="player" hidden>
+      {{player}}
+    </div>
+    <div class="tallies" id="tally" aria-live="polite">{{first.tally}}</div>
+  </div>
+</figure>
+
+<!-- static -->
+<figure>
+  {{last.calendar}}
+  <div class="people">{{last.people}}</div>
+  <div class="tallies">{{last.tally}}</div>
+  <figcaption>One bulb for each room, lit when two people matched. {{last.status}}</figcaption>
+</figure>
+
+<!-- answer -->
+<div data-days="365">
+  <p>A match needs a pair, not a person. Each pair has only 1 chance in 365 of sharing a birthday, but pairs grow much faster than people.</p>
+  <p>{{results.year}}</p>
+</div>
+
+<!-- changed-answer -->
+<div data-days="30">
+  <p>With 30 days, each pair has 1 chance in 30. Far fewer pairs are enough, and so is a much smaller room.</p>
+  <p>{{results.month}}</p>
+</div>
+<div data-days="7">
+  <p>With 7 weekdays, each pair has 1 chance in 7. From 8 people on there are not enough weekdays to go round, so two of them must share one.</p>
+  <p>{{results.week}}</p>
+</div>
+
+<!-- rules -->
+<p>Now ask only for the day of the month, out of 30. Or only for the weekday. The room gets smaller too. How likely is a match?</p>
+<fieldset class="live">
+  <legend>The calendar</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="days" value="365" checked><span class="option">365 days</span></label>
+    <label class="choice"><input type="radio" name="days" value="30"><span class="option">30 days</span></label>
+    <label class="choice"><input type="radio" name="days" value="7"><span class="option">7 days</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Play again from the empty room</a></p>
+</fieldset>

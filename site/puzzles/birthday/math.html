@@ -1,0 +1,45 @@
+<p>Take $n$ people and a year of $d$ days. Every day is equally likely, nobody’s birthday depends on anybody else’s, and 29 February is left out. We want the chance that at least two people share a day.</p>
+
+<h3>Count the rooms without a match</h3>
+
+<p>“At least two” covers one pair, several pairs, three people on one day, and more. Its opposite is a single case: all the birthdays are different. So we find the chance of that and take it from 1.</p>
+
+<p>Let the people come in one at a time. The first can have any birthday. The second must miss one day, which happens with probability $364/365$. The third must miss two days, the fourth three, and so on. Person 23 must miss 22 days. All of it has to happen, so the chances multiply:</p>
+
+$$\begin{aligned} P(\text{no match}) &= \frac{364}{365} \cdot \frac{363}{365} \cdots \frac{343}{365} \\ &\approx 0.493 \end{aligned}$$
+
+<p>The chance of a match is what is left: $1 - 0.493 = 0.507$. With 22 people it is $0.476$, so 23 is the smallest room where a match is more likely than not.</p>
+
+<h3>Why 23 is enough</h3>
+
+<p>The tempting answer, $23/365$ or about 1 in 16, is close to the answer to another question: whether somebody else in the room has <em>your</em> birthday. Only the 22 pairs you are part of count for that. For a match between any two people, every pair counts:</p>
+
+$$\binom{23}{2} = \frac{23 \cdot 22}{2} = 253$$
+
+<p>One pair fails to match with probability $364/365$. If the pairs were independent, all 253 would fail with probability</p>
+
+$$\left(\frac{364}{365}\right)^{253} \approx 0.4995$$
+
+<p>That is close to $0.493$ but not the same, because pairs are not independent: if Alice matches Bob and Bob matches Carol, then Alice matches Carol.</p>
+
+<h3>A formula for the back of an envelope</h3>
+
+<p>When $x$ is small, $1 - x$ is close to $e^{-x}$. Person $k + 1$ must miss $k$ days, which has probability $1 - k/d$. Multiplying the exponentials adds up the exponents, and $1 + 2 + \dots + (n - 1)$ is again the number of pairs:</p>
+
+$$P(\text{no match}) \approx \exp\left(-\frac{n(n - 1)}{2d}\right)$$
+
+<p>So the chance of a match is about</p>
+
+$$1 - \exp\left(-\frac{n(n - 1)}{2d}\right)$$
+
+<p>For 23 people and 365 days the exponent is $-253/365$, and the formula gives 0.500. The true value is a little higher, because $1 - x$ is always below $e^{-x}$.</p>
+
+<p>Setting the formula to $1/2$ gives $n \approx 1.18\sqrt{d}$ for the room you need. It grows with the square root of the number of days, which is why it is so much smaller than the year.</p>
+
+<h3>Any room and any year</h3>
+
+<p>Without the approximation, $n$ people and $d$ days give a match with probability</p>
+
+$$1 - \prod_{k=1}^{n-1} \left(1 - \frac{k}{d}\right)$$
+
+<p>When there are more people than days, the product contains the factor $1 - d/d = 0$, and a match is certain.</p>

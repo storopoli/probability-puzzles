@@ -51,10 +51,10 @@ export function openPage(document, window) {
     /** Throw confetti from an element, when the reader has something to celebrate. */
     celebrate: party,
 
-    /** Call listen(value) when the reader picks one of a row of choices. */
+    /** Call listen(value) when the reader picks a choice or moves a slider. */
     onChoice(name, listen) {
       for (const input of inputs(name)) {
-        input.addEventListener("change", () => listen(input.value));
+        input.addEventListener("input", () => listen(input.value));
       }
     },
     onNewSeed: (listen) => onClick("new-seed", () => listen(freshSeed(window.crypto))),
@@ -88,7 +88,10 @@ export function openPage(document, window) {
         input.disabled = isRevealed;
       }
       for (const [name, value] of Object.entries(values)) {
-        for (const input of inputs(name)) input.checked = input.value === value;
+        for (const input of inputs(name)) {
+          if (input.type === "range") input.value = value;
+          else input.checked = input.value === String(value);
+        }
       }
 
       // The fractions open out once, when the answer first appears.

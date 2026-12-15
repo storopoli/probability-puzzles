@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { dotField, dotRow, fraction, isTally } from "../site/lib/charts.js";
+import { cellGrid, cellLabels, dotField, dotRow, fraction, isTally } from "../site/lib/charts.js";
 import { assertWellFormed, countDots, countElements } from "./markup.mjs";
 
 const draw = (hits, trials) =>
@@ -54,6 +54,35 @@ describe("dotField", () => {
       assert.ok(countElements(svg) < 10);
       assert.ok(svg.length < 6000, `${svg.length} characters`);
     }
+  });
+});
+
+describe("cellGrid", () => {
+  const size = { width: 12, height: 22, gap: 2, radius: 3, left: 5, top: 1 };
+
+  it("draws the cells of a layer as one path, and skips an empty layer", () => {
+    const layers = { gap: [[0, 0], [2, 1]], pink: [], "frame lemon": [[2, 1]] };
+    const shape = "h4q3 0 3 3v14q0 3-3 3h-4q-3 0-3-3v-14q0-3 3-3z";
+    assert.equal(
+      cellGrid({ ...size, layers }),
+      `<path class="gap" d="M9 2${shape}M33 24${shape}"/><path class="frame lemon" d="M33 24${shape}"/>`,
+    );
+  });
+
+  it("stays small for an album of 980", () => {
+    const gap = Array.from({ length: 980 }, (_, i) => [i % 35, Math.floor(i / 35)]);
+    const svg = cellGrid({ layers: { gap }, width: 10.2, height: 10.2, gap: 1.5, radius: 2.5 });
+    assertWellFormed(svg);
+    assert.equal(countElements(svg), 1);
+    assert.doesNotMatch(svg, /\.\d{3}/);
+  });
+
+  it("has labels in the middle of their cells, on the colour of each", () => {
+    const labels = [{ place: [0, 0], text: 1 }, { place: [2, 1], text: 2, tone: "pink" }];
+    const svg = cellLabels({ ...size, labels });
+    assertWellFormed(svg);
+    assert.match(svg, /<g class="gap"><text x="11" y="12"[^>]*>1</);
+    assert.match(svg, /<g class="pink"><text x="35" y="34"[^>]*>2</);
   });
 });
 

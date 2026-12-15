@@ -8,3 +8,8 @@
 #more[hidden] {
   display: block !important;
 }
+
+/* An answer for each number of days, where the live page shows one at a time. */
+[data-days] {
+  margin-top: 1rem;
+}

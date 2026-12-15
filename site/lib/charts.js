@@ -88,6 +88,42 @@ export function dotField({ hits, trials, tone, marks, room = trials }) {
 }
 
 /**
+ * A grid of equal cells with soft corners, one for each equally likely case.
+ * Each layer is drawn over the one before, as a single path.
+ *
+ * @param {object} grid
+ * @param {Record<string, [number, number][]>} grid.layers the cells of each
+ *   layer as [column, row], by class name, such as "gap" or "frame lemon"
+ * @param {number} grid.width from one cell to the next
+ * @param {number} grid.height
+ * @param {number} grid.gap the space between two cells
+ * @param {number} grid.radius of a corner
+ * @param {number} [grid.left] where the grid starts
+ * @param {number} [grid.top]
+ */
+export function cellGrid({ layers, width, height, gap, radius: r, left = 0, top = 0 }) {
+  const [across, down] = [width, height].map((size) => round(size - gap - 2 * r));
+  const shape = `h${across}q${r} 0 ${r} ${r}v${down}q0 ${r}-${r} ${r}h-${across}q-${r} 0-${r}-${r}v-${down}q0-${r} ${r}-${r}z`;
+  const cell = ([column, row]) =>
+    `M${round(left + column * width + gap / 2 + r)} ${round(top + row * height + gap / 2)}${shape}`;
+  return Object.entries(layers)
+    .filter(([, places]) => places.length)
+    .map(([name, places]) => `<path class="${name}" d="${places.map(cell).join("")}"/>`)
+    .join("");
+}
+
+/** What is written in the cells of a cellGrid(), each on its cell's colour. */
+export function cellLabels({ labels, width, height, left = 0, top = 0 }) {
+  return labels
+    .map(({ place: [column, row], text, tone = "gap" }) => {
+      const x = round(left + (column + 0.5) * width);
+      const y = round(top + (row + 0.5) * height);
+      return `<g class="${tone}"><text x="${x}" y="${y}" dy=".36em" text-anchor="middle">${text}</text></g>`;
+    })
+    .join("");
+}
+
+/**
  * A caption and its field of dots. Nothing at all before the first trial.
  *
  * @param {string} caption the readout, in words

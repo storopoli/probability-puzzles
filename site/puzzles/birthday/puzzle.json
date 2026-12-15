@@ -1,0 +1,19 @@
+{
+  "slug": "birthday",
+  "title": "The birthday problem",
+  "published": true,
+  "question": "Twenty-three people are in a room. Do two of them share a birthday?",
+  "summary": "Twenty-three people. Do two share a birthday?",
+  "guess": {
+    "prompt": "How likely is a match?",
+    "options": [
+      { "num": 1, "den": 16 },
+      { "num": 1, "den": 4 },
+      { "num": 1, "den": 2 }
+    ]
+  },
+  "params": {
+    "n": { "min": 2, "max": 80, "initial": 23 },
+    "days": { "values": ["365", "30", "7"], "initial": "365" }
+  }
+}
