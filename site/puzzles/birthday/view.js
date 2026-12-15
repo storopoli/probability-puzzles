@@ -1,7 +1,7 @@
 // The figure: the days as a calendar, the people as a circle with a line for
-// every pair, and a dot for every room. Pure functions from the game's state
+// every pair, and a bulb for every room. Pure functions from the game's state
 // to markup, used live by main.js and by the build for readers without
-// JavaScript. Blue is a day one person holds, yellow a day that is shared.
+// JavaScript. Pink is a day one person holds, lemon a day that is shared.
 
 import { cellGrid, cellLabels, dotField, isTally } from "../../lib/charts.js";
 import { formatNumber } from "../../strings.en.js";
@@ -27,7 +27,7 @@ function layout(days) {
   return { places, left: 31, width: 10.6, height: 16, gap: 1.8, radius: 2.5 };
 }
 
-/** The days, with a blue piece on each one held and a yellow one on a match. */
+/** The days, with a pink light on each one held and a lemon one on a match. */
 export function calendar({ room, n, days }) {
   const { places, ...size } = layout(days);
   const { height, gap } = size;
@@ -39,15 +39,15 @@ export function calendar({ room, n, days }) {
     ...size,
     layers: {
       gap: places,
-      blue: at(room.slice(0, -1)),
-      "blue new": at(room.slice(-1)),
-      [`frame yellow${isNews ? " pop" : ""}`]: at(shared),
+      pink: at(room.slice(0, -1)),
+      "pink new": at(room.slice(-1)),
+      [`frame lemon${isNews ? " pop" : ""}`]: at(shared),
     },
   });
 
   const months = () =>
     MONTHS.map((_, row) => `<text y="${row * height + 13.5}">${words.month(row * 31)}</text>`).join("");
-  const toneOf = (day) => (shared.includes(day) ? "yellow" : room.includes(day) ? "blue" : "gap");
+  const toneOf = (day) => (shared.includes(day) ? "lemon" : room.includes(day) ? "pink" : "gap");
   const numbers = () =>
     cellLabels({
       ...size,
@@ -79,12 +79,13 @@ function circle({ room, n }) {
     lines("pair", thin, pairs),
     // The pairs the last person brought, until the room is full.
     lines("slot", thin, room.length < n ? pairs.slice(pairCount(room.length - 1)) : []),
-    lines("ring", thick, matches),
-    lines("yellow", 0.55 * thick, matches),
+    lines("lemon rim", thick, matches),
+    lines("lemon", 0.55 * thick, matches),
     dots("slot", size / 4, upTo(n).slice(room.length)),
-    dots("ring", size, people),
-    dots("blue", 0.8 * size, people),
-    dots("yellow", 0.8 * size, matches.flat()),
+    dots("pink rim", size, people),
+    dots("pink", 0.8 * size, people),
+    dots("lemon rim", size, matches.flat()),
+    dots("lemon", 0.8 * size, matches.flat()),
     "</svg>",
   ].join("");
 }
@@ -101,10 +102,10 @@ export function circleOfPeople(state) {
   return `${circle(state)}<div class="counts">${count(people, words.people(people))}${count(pairs, words.pairs(pairs))}</div>`;
 }
 
-/** A dot for every room filled, yellow when two people matched. */
+/** A bulb for every room filled, lit when two people matched. */
 export function tally(state) {
   const { rooms, matched } = state;
   if (!rooms) return "";
-  const field = dotField({ hits: matched, trials: rooms, tone: "yellow", marks: MARKS });
+  const field = dotField({ hits: matched, trials: rooms, tone: "lemon", marks: MARKS });
   return `<p>${words.tally(state)}</p>${field}${isTally(rooms) ? "" : AXIS}`;
 }

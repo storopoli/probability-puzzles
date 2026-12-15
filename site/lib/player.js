@@ -16,6 +16,8 @@ const LONGEST_FRAME = 100; // a tab that was asleep does not jump ahead
  * @param {() => void} options.reset starts the run over
  * @param {() => void} [options.replay] what Play does to a run that has ended
  * @param {() => void} [options.onChange] called after every drawing and change
+ * @param {() => void} [options.onEnd] called when a run has been played or
+ *   skipped to its end, after the last drawing
  * @param {number} options.rate steps per second at normal speed
  * @param {number} [options.speed] multiplies the rate
  * @param {() => number} options.now the clock, in milliseconds
@@ -29,6 +31,7 @@ export function createPlayer({
   reset,
   replay = reset,
   onChange = () => {},
+  onEnd = () => {},
   rate,
   speed = 1,
   now,
@@ -53,6 +56,7 @@ export function createPlayer({
     for (; owed >= 1 && !isDone(); owed -= 1) step();
     if (isDone()) {
       pause();
+      onEnd();
       return;
     }
     if (time - lastDraw >= RENDER_EVERY) draw();
@@ -88,8 +92,10 @@ export function createPlayer({
     /** Skip to the result. */
     skip() {
       if (isDone()) replay();
+      const isRun = !isDone();
       while (!isDone()) step();
       frame === null ? draw() : pause();
+      if (isRun) onEnd();
     },
     reset() {
       pause();

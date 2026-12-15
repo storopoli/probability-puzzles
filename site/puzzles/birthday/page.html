@@ -1,21 +1,33 @@
+<!-- art -->
+<svg hidden>
+  <g id="guest">
+    <path class="hat" d="M-6.5-6.5L0-19L6.5-6.5Q0-3.5-6.5-6.5Z"/>
+    <circle class="lemon" cy="-19" r="2.2"/>
+    <circle class="pupil" cx="-3.5" cy="-0.5" r="1.5"/>
+    <circle class="pupil" cx="3.5" cy="-0.5" r="1.5"/>
+    <path class="grin" d="M-4 3Q0 7.5 4 3"/>
+  </g>
+</svg>
+
 <!-- emblem -->
-<svg class="emblem" viewBox="0 0 100 56" aria-hidden="true">
-  <rect class="frame gap" x="4" y="4" width="20" height="22" rx="5"/>
-  <rect class="frame blue" x="28" y="4" width="20" height="22" rx="5"/>
-  <rect class="frame yellow" x="52" y="4" width="20" height="22" rx="5"/>
-  <rect class="frame gap" x="76" y="4" width="20" height="22" rx="5"/>
-  <rect class="frame blue" x="4" y="30" width="20" height="22" rx="5"/>
-  <rect class="frame gap" x="28" y="30" width="20" height="22" rx="5"/>
-  <rect class="frame gap" x="52" y="30" width="20" height="22" rx="5"/>
-  <rect class="frame blue" x="76" y="30" width="20" height="22" rx="5"/>
+<svg class="emblem" viewBox="0 0 96 76" aria-hidden="true">
+  <path class="lemon" d="M48 1Q55 10 48 15Q41 10 48 1Z"/>
+  <path class="teal" d="M45 15H51V32H45Z"/>
+  <path class="violet" d="M18 38A8 8 0 0 1 26 30H70A8 8 0 0 1 78 38V50H18Z"/>
+  <path class="pink" d="M8 56A8 8 0 0 1 16 48H80A8 8 0 0 1 88 56V74H8Z"/>
+  <path class="cloth" d="M18 37Q18 46 25 46T33 40T41 46T48 40T56 46T63 40T71 46T78 37V36A6 6 0 0 0 72 30H24A6 6 0 0 0 18 36Z"/>
+  <circle class="lemon" cx="20" cy="62" r="4"/>
+  <circle class="teal" cx="39" cy="62" r="4"/>
+  <circle class="lemon" cx="57" cy="62" r="4"/>
+  <circle class="teal" cx="76" cy="62" r="4"/>
 </svg>
 
 <!-- stage -->
 <p class="status" id="status" role="status">{{first.status}}</p>
-<figure aria-label="A calendar with the birthdays in the room, the people with a line for every pair, and a dot for every room filled">
+<figure aria-label="A calendar with the birthdays in the room, the people with a line for every pair, and a bulb for every room filled">
   <div id="calendar">{{first.calendar}}</div>
   <div class="pair-of-keys" id="actions">
-    <button type="button" id="fill" data-action="play">Fill the room</button>
+    <button type="button" class="pink-key" id="fill" data-action="play">Fill the room</button>
     <button type="button" id="add">Add a person</button>
     <button type="button" id="skip" data-action="skip" hidden>Skip</button>
   </div>
@@ -36,7 +48,7 @@
   {{last.calendar}}
   <div class="people">{{last.people}}</div>
   <div class="tallies">{{last.tally}}</div>
-  <figcaption>One dot for each room, filled when two people matched. {{last.status}}</figcaption>
+  <figcaption>One bulb for each room, lit when two people matched. {{last.status}}</figcaption>
 </figure>
 
 <!-- answer -->

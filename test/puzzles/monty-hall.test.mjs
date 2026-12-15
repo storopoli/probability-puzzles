@@ -318,16 +318,17 @@ describe("Monty Hall: the figure", () => {
     assert.deepEqual(states(finishRound(round, "stay")), ["goat yours", "car", "goat"]);
   });
 
-  it("floods only a car that was won, or one shown by accident", () => {
+  it("puts a burst behind only a car that was won, or one shown by accident", () => {
     const states = (state) => show(state).map((svg) => svg.match(/<g class="([^"]+)"/)[1]);
-    assert.deepEqual(states(finishRound(round, "switch")), ["goat", "car blue yours", "goat"]);
-    assert.deepEqual(states(finishRound({ ...round, pick: 1, closed: 0 }, "stay")), ["goat", "car yellow yours", "goat"]);
+    assert.deepEqual(states(finishRound(round, "switch")), ["goat", "car pink yours", "goat"]);
+    assert.deepEqual(states(finishRound({ ...round, pick: 1, closed: 0 }, "stay")), ["goat", "car lemon yours", "goat"]);
     assert.deepEqual(states({ ...round, closed: 2, opened: [1], outcome: "void" }), ["goat yours", "car fog", "goat"]);
   });
 
   it("uses only symbols that page.html defines", () => {
     const used = [null, round, finishRound(round, "switch")].flatMap(show).join("");
-    for (const [, id] of used.matchAll(/href="#([^"]+)"/g)) assert.ok(symbols.includes(id), id);
+    const inside = readFileSync(new URL("page.html", FOLDER), "utf8").split("<!-- emblem -->")[0];
+    for (const [, id] of (used + inside).matchAll(/href="#([^"]+)"/g)) assert.ok(symbols.includes(id), id);
   });
 
   it("shows a row of dots only for what has been played", () => {
@@ -347,8 +348,8 @@ describe("Monty Hall: the figure", () => {
       const markup = tallies(state) + show(state.round).join("");
       assertWellFormed(markup);
       assert.ok(countElements(markup) < 1500);
-      const { blue } = countDots(markup);
-      assert.equal(blue, state.switch.won);
+      const { pink } = countDots(markup);
+      assert.equal(pink, state.switch.won);
       assert.equal(countDots(markup).fog ?? 0, state.voided);
     }
   });

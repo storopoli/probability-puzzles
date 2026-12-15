@@ -38,7 +38,7 @@ Every address in the built site is relative, so it works in either place.
 | `site/template.html` | The page that every puzzle fills in |
 | `site/styles.css` | The one stylesheet |
 | `site/strings.en.js` | The words that all pages share |
-| `site/lib/` | Shared code: seeded generator, player, charts, page wiring |
+| `site/lib/` | Shared code: seeded generator, player, charts, confetti, page wiring |
 | `site/puzzles/<slug>/` | Everything that belongs to one puzzle |
 | `scripts/` | The build, the development server, the checks and the icons |
 | `test/` | The tests; those of a puzzle are in `test/puzzles/<slug>.test.mjs` |

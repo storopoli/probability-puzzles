@@ -19,7 +19,10 @@ export function assertWellFormed(markup) {
 
 export const countElements = (markup) => [...markup.matchAll(/<\w/g)].length;
 
-/** Dots in a field by class: each dashed line has one dot per dash. */
+/**
+ * Bulbs in a field by class: each dashed line has one bulb per dash. A lit
+ * bulb is drawn twice, and its rim ("pink rim") is not counted.
+ */
 export function countDots(svg) {
   const counts = {};
   for (const [, name, d, gap] of svg.matchAll(

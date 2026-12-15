@@ -216,7 +216,7 @@ describe("Birthday: the figure", () => {
   });
 
   it("puts a day in the row of its month", () => {
-    const top = (day) => Number(calendar(stateOf([day])).match(/"blue new" d="M[\d.]+ ([\d.]+)/)[1]);
+    const top = (day) => Number(calendar(stateOf([day])).match(/"pink new" d="M[\d.]+ ([\d.]+)/)[1]);
     // 31 January, 1 February, 28 February, 1 March, 31 December
     const rows = [30, 31, 58, 59, 364].map((day) => Math.round((top(day) - top(0)) / 16));
     assert.deepEqual(rows, [0, 1, 1, 2, 11]);
@@ -224,24 +224,24 @@ describe("Birthday: the figure", () => {
 
   it("is an empty calendar until somebody comes in", () => {
     const svg = calendar(stateOf([]));
-    for (const name of ["blue", "blue new", "frame yellow", "frame yellow pop"]) {
+    for (const name of ["pink", "pink new", "frame lemon", "frame lemon pop"]) {
       assert.deepEqual(parts(svg, name), [], name);
     }
   });
 
-  it("colours a day one person holds blue, and a shared day yellow in a frame", () => {
+  it("colours a day one person holds pink, and a shared day lemon in a frame", () => {
     const svg = calendar(stateOf([4, 8, 4, 100]));
-    assert.deepEqual(parts(svg, "blue"), [3]);
-    assert.deepEqual(parts(svg, "blue new"), [1], "the last person");
-    assert.deepEqual(parts(svg, "frame yellow"), [1]);
+    assert.deepEqual(parts(svg, "pink"), [3]);
+    assert.deepEqual(parts(svg, "pink new"), [1], "the last person");
+    assert.deepEqual(parts(svg, "frame lemon"), [1]);
     const week = calendar(stateOf([0, 2, 0], { n: 4, days: 7 }));
-    assert.match(week, /<g class="yellow"><text[^>]*>Mon</);
-    assert.match(week, /<g class="blue"><text[^>]*>Wed</);
+    assert.match(week, /<g class="lemon"><text[^>]*>Mon</);
+    assert.match(week, /<g class="pink"><text[^>]*>Wed</);
     assert.match(week, /<g class="gap"><text[^>]*>Tue</);
   });
 
   it("lets a match jump out when it happens and when the room is full, not in between", () => {
-    const jumps = (room, n = 23) => parts(calendar(stateOf(room, { n })), "frame yellow pop").length;
+    const jumps = (room, n = 23) => parts(calendar(stateOf(room, { n })), "frame lemon pop").length;
     assert.equal(jumps([4, 8, 4]), 1);
     assert.equal(jumps([4, 8, 4, 100]), 0);
     assert.equal(jumps([4, 8, 4, 100], 4), 1);
@@ -252,7 +252,7 @@ describe("Birthday: the figure", () => {
     assert.equal(circleOfPeople(stateOf([])), "");
     assert.equal(circleOfPeople(stateOf([5])), "");
     const first = circleOfPeople(stateOf([5, 9]));
-    assert.deepEqual(parts(first, "blue"), [2]);
+    assert.deepEqual(parts(first, "pink"), [2]);
     assert.deepEqual(parts(first, "slot"), [1, 21], "a line, and the places left");
     assert.match(first, /<b>2<\/b> people<.*<b>1<\/b> pair</);
   });
@@ -273,16 +273,17 @@ describe("Birthday: the figure", () => {
     assert.deepEqual(parts(full, "slot"), []);
   });
 
-  it("joins two who match in yellow, on an outline", () => {
+  it("joins two who match in lemon, with a rim", () => {
     const circle = circleOfPeople(stateOf([4, 8, 4, 100]));
-    assert.deepEqual(parts(circle, "ring"), [1, 4], "the line, then everybody");
-    assert.deepEqual(parts(circle, "yellow"), [1, 2], "the line, then the two");
+    assert.deepEqual(parts(circle, "lemon rim"), [1, 2], "the line, then the two");
+    assert.deepEqual(parts(circle, "pink rim"), [4], "everybody");
+    assert.deepEqual(parts(circle, "lemon"), [1, 2], "the line, then the two");
   });
 
   it("has no row of dots before the first room is full", () => {
     assert.equal(tally(stateOf([])), "");
     assert.equal(tally(stateOf([1, 2, 3])), "");
-    assert.deepEqual(countDots(tally(stateOf([], { rooms: 1, matched: 1 }))), { slot: 9, ring: 1, yellow: 1 });
+    assert.deepEqual(countDots(tally(stateOf([], { rooms: 1, matched: 1 }))), { slot: 9, lemon: 1 });
   });
 
   it("is well-formed and under the cap of 1,500 elements, however full", () => {
@@ -317,7 +318,7 @@ describe("Birthday: the figure", () => {
 
   it("has a dot for every room, filled when there was a match", () => {
     const { state } = play(1);
-    assert.deepEqual(countDots(tally(state)), { ring: 1000, yellow: 470, gap: 530 });
+    assert.deepEqual(countDots(tally(state)), { lemon: 470, ring: 530, gap: 530 });
     assert.match(tally(state), /1 in 4[\s\S]*1 in 2[\s\S]*3 in 4/);
   });
 });

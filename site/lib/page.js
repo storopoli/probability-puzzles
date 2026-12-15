@@ -3,6 +3,7 @@
 
 import { formatNumber, strings } from "../strings.en.js";
 import { fraction } from "./charts.js";
+import { celebrate } from "./confetti.js";
 import { createPlayer } from "./player.js";
 import { freshSeed } from "./rng.js";
 import { nearestFraction } from "./stats.js";
@@ -32,6 +33,7 @@ export function openPage(document, window) {
   const { search } = window.location;
   const params = JSON.parse(document.documentElement.dataset.params);
   const { seed, values } = readAddress(search, params);
+  const party = (element) => celebrate(document, window, element);
 
   onClick("copy-link", async () => {
     try {
@@ -46,6 +48,8 @@ export function openPage(document, window) {
     seed: seed ?? freshSeed(window.crypto),
     values,
     guess: readGuess(search, inputs("guess").map((input) => input.value)),
+    /** Throw confetti from an element, when the reader has something to celebrate. */
+    celebrate: party,
 
     /** Call listen(value) when the reader picks a choice or moves a slider. */
     onChoice(name, listen) {
@@ -58,6 +62,7 @@ export function openPage(document, window) {
       onClick("show-answer", () => {
         listen();
         $("answer-heading").focus();
+        party($("exact-fraction"));
       }),
 
     /**
