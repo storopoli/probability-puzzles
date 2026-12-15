@@ -12,8 +12,8 @@ works offline, and `node --test`. No framework, nothing at runtime, no
 third-party requests. Without JavaScript, every page is a complete illustrated
 article.
 
-Monty Hall, the birthday problem, the sticker album and gambler's ruin are
-ready. The others are added one at a time, in the order of
+Monty Hall, the birthday problem, the sticker album, gambler's ruin and the 100
+prisoners are ready. The others are added one at a time, in the order of
 [`puzzles.json`](puzzles.json).
 
 ## Development
