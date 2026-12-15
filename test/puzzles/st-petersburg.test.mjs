@@ -286,6 +286,14 @@ describe("St. Petersburg: the figure", () => {
     assert.match(strip(state), new RegExp(`>${(2 ** most).toLocaleString("en")}<.*>the biggest prize, after ${most - 1} tails in a row<`));
   });
 
+  it("does not call a prize the bank cut short the biggest prize of its run of tails", () => {
+    const { state } = run(createGame(1, 1024), 2);
+    const most = state.me.counts.findLastIndex(Boolean);
+    assert.ok(2 ** most > 1024);
+    assert.match(strip(state), new RegExp(`>1,024<.*>all the bank has, after ${most - 1} tails in a row<`));
+    assert.match(strip({ ...state, me: { ...state.me, counts: state.me.counts.fill(0, 11) } }), />1,024<.*>the biggest prize, after 9 tails in a row</);
+  });
+
   it("draws the average at its level, games from left to right by powers of ten", () => {
     const game = run(createGame(1), 2);
     const { me } = game.state;

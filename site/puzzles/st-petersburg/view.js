@@ -21,7 +21,7 @@ export function strip({ length, flips, isByHand, me, bank }) {
     }
   } else {
     const most = me.counts.findLastIndex(Boolean);
-    inside = `<text class="most" x="180" y="34">${formatNumber(prize(most, bank))}</text><text x="180" y="59">${words.biggest(most - 1)}</text>`;
+    inside = `<text class="most" x="180" y="34">${formatNumber(prize(most, bank))}</text><text x="180" y="59">${words.biggest(most - 1, 2 ** most > bank)}</text>`;
   }
   return `<svg class="strip" viewBox="0 0 360 66" aria-hidden="true">${inside}</svg>`;
 }

@@ -9,7 +9,7 @@ export const words = {
   tenth,
   guessed: (guess) => `your guess: ${formatNumber(guess)}`,
   exactly: (mean) => `exact: ${mean}`,
-  biggest: (tails) => `the biggest prize, after ${tails} tails in a row`,
+  biggest: (tails, isAll) => `${isAll ? "all the bank has" : "the biggest prize"}, after ${tails} tails in a row`,
 
   offer: ({ me: { games } }) =>
     games < 1000 ? "Play 1,000 games" : games < MILLION ? "Play a million games" : "Send in 20 more players",
