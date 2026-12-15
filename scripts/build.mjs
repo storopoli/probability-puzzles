@@ -18,7 +18,7 @@ import { pathToFileURL } from "node:url";
 import temml from "temml";
 
 import { fraction } from "../site/lib/charts.js";
-import { strings } from "../site/strings.en.js";
+import { formatNumber, strings } from "../site/strings.en.js";
 import { validateOrder, validatePuzzle, validateRefs } from "./validate.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -181,8 +181,8 @@ function renderPuzzle(puzzle, previous, next) {
     answer: part("answer"),
     "changed-answer": part("changed-answer"),
     answers: {
-      main: `<p>${fraction(puzzle.static.answers.main)}</p>`,
-      changed: `<p>${fraction(puzzle.static.answers.changed)}</p>`,
+      main: `<p>${fraction(puzzle.static.answers.main, formatNumber)}</p>`,
+      changed: `<p>${fraction(puzzle.static.answers.changed, formatNumber)}</p>`,
     },
     rules: part("rules"),
     math: puzzle.math.trim(),
