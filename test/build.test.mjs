@@ -249,7 +249,7 @@ describe("size budgets, in bytes as written", () => {
     "monty-hall": 10.25 * KB,
     birthday: 14.5 * KB,
     "sticker-album": 13.25 * KB,
-    "gamblers-ruin": 10.25 * KB,
+    "gamblers-ruin": 9.75 * KB,
     "100-prisoners": 14.25 * KB,
   };
 
