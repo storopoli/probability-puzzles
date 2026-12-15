@@ -1174,6 +1174,35 @@ legend,
   grid-template-columns: 1fr 5.5rem 1fr;
 }
 
+/* What the prisoners agreed on, on a board under the awning. Both plans stand
+   in one place, so the stall keeps its height when the plan changes. */
+.plan {
+  display: grid;
+  max-width: 24rem;
+  margin: 0 auto 0.75rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--boards);
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.plan span {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.plan b {
+  color: var(--sign);
+  font-weight: 800;
+}
+
+body:has([name="plan"][value="random"]:checked) [data-plan="follow"],
+body:not(:has([name="plan"][value="random"]:checked)) [data-plan="random"] {
+  visibility: hidden;
+}
+
 .crate,
 .boxes,
 .loops {

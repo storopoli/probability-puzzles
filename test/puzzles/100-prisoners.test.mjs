@@ -461,6 +461,14 @@ describe("100 prisoners: the words", () => {
     assert.ok(2 ** 100 / 1000 > 1e6 * 13.8e9 * 365.25 * 86400);
   });
 
+  it("state each plan in the stall, before a box is opened", () => {
+    const [stage] = read("page.html").match(/<!-- stage -->[^]*?<!-- static -->/);
+    const plans = attributes(stage, "data-plan");
+    assert.deepEqual(plans, attributes(read("page.html"), "value").filter((value) => plans.includes(value)));
+    assert.deepEqual(plans, ["follow", "random"]);
+    assert.ok(stage.indexOf("data-plan") < stage.indexOf('id="status"'));
+  });
+
   it("have an answer on the page for every changed rule", () => {
     assert.deepEqual(attributes(read("page.html"), "data-rule").sort(), ["follow/10", "random/10", "random/100"]);
   });
