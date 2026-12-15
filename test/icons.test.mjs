@@ -7,6 +7,7 @@ import { encodePng, rasterise, readMark } from "../scripts/render-icons.mjs";
 
 const load = (name) => readFileSync(new URL(`../site/${name}`, import.meta.url));
 const mark = readMark(load("icon.svg").toString());
+const GROUND = [0x35, 0x09, 0x2f];
 
 /** The size and the pixels of a PNG written by render-icons.mjs. */
 function decode(png) {
@@ -26,29 +27,35 @@ describe("icons", () => {
     "icon-512-maskable.png": 512,
   };
 
-  it("have their sizes, with blue, yellow and the overlap where they belong", () => {
+  it("have their sizes, with the wheel of three colours on its dark ground", () => {
     for (const [name, size] of Object.entries(sizes)) {
       const { width, height, pixel } = decode(load(name));
       assert.deepEqual([width, height], [size, size], name);
-      const middle = size / 2;
-      assert.deepEqual(pixel(middle, middle), [0x16, 0x52, 0x1a], name);
-      assert.deepEqual(pixel(Math.floor(size * 0.25), middle), [0x16, 0x63, 0xd6], name);
-      assert.deepEqual(pixel(Math.floor(size * 0.75), middle), [0xff, 0xd2, 0x1f], name);
-      assert.deepEqual(pixel(0, 0), [255, 255, 255], name);
+      // Half way out from the hub, clockwise from the top, in the middle of each wedge.
+      const wedge = (i) => {
+        const angle = (Math.PI * (2 * i + 1)) / 6;
+        const at = (f) => Math.floor(size / 2 + size * 0.2 * f(angle));
+        return pixel(at(Math.sin), Math.floor(size / 2 - size * 0.2 * Math.cos(angle)));
+      };
+      const [pink, lemon, teal] = [[0xff, 0x6a, 0xa8], [0xff, 0xd1, 0x29], [0x1c, 0xc4, 0xb2]];
+      assert.deepEqual([0, 1, 2, 3, 4, 5].map(wedge), [pink, lemon, teal, pink, lemon, teal], name);
+      assert.deepEqual(pixel(size / 2, size / 2), GROUND, name);
+      assert.deepEqual(pixel(0, 0), GROUND, name);
     }
   });
 
   it("are what the script draws from icon.svg today", () => {
-    assert.deepEqual(decode(encodePng(rasterise(mark, 32, 1.04), 32)).pixel(9, 4), decode(load("favicon-32x32.png")).pixel(9, 4));
-    const drawn = encodePng(rasterise(mark, 192, 1), 192);
-    assert.deepEqual(inflateSync(drawn.subarray(41, -16)), inflateSync(load("icon-192.png").subarray(41, -16)));
+    for (const [name, size, scale] of [["favicon-32x32.png", 32, 1.04], ["icon-192.png", 192, 1]]) {
+      const drawn = encodePng(rasterise(mark, size, scale), size);
+      assert.deepEqual(inflateSync(drawn.subarray(41, -16)), inflateSync(load(name).subarray(41, -16)), name);
+    }
   });
 
   it("keep the maskable mark inside the circle that is never cut", () => {
     const { pixel } = decode(load("icon-512-maskable.png"));
     for (let angle = 0; angle < 360; angle += 1) {
       const [x, y] = [Math.cos, Math.sin].map((f) => Math.round(256 + 206 * f((angle * Math.PI) / 180)));
-      assert.deepEqual(pixel(x, y), [255, 255, 255], `${angle} degrees`);
+      assert.deepEqual(pixel(x, y), GROUND, `${angle} degrees`);
     }
   });
 });

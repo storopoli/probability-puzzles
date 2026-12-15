@@ -1,5 +1,5 @@
 /**
- * Draw the PNG icons from the discs in site/icon.svg, with no image library:
+ * Draw the PNG icons from the prize wheel in site/icon.svg, with no image library:
  * each pixel averages a grid of samples, and node:zlib packs the PNG.
  *
  * Usage: node scripts/render-icons.mjs
@@ -24,22 +24,39 @@ const OUTPUTS = [
 
 const rgb = (hex) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
 
-/** The two circles and the colour of their overlap, read from the SVG. */
+const numbers = (text) => text.match(/[\d.]+/g).map(Number);
+
+/**
+ * The ground and the shapes of the SVG, in the order they are painted. It
+ * knows the two kinds of shape in there: a circle, and a path from one corner
+ * to two more, whose far side is straight or an arc around the first corner.
+ */
 export function readMark(svg) {
-  const discs = [
-    ...svg.matchAll(/<circle cx="(\d+)" cy="(\d+)" r="(\d+)" fill="(#\w{6})"/g),
-  ].map(([, cx, cy, r, fill]) => ({ cx: +cx, cy: +cy, r: +r, fill: rgb(fill) }));
-  const both = rgb(svg.match(/<path [^>]*fill="(#\w{6})"/)[1]);
-  return { discs, both };
+  const ground = rgb(svg.match(/<rect [^>]*fill="(#\w{6})"/)[1]);
+  const shapes = [...svg.matchAll(/<(circle|path) ([^>]*)fill="(#\w{6})"/g)].map(([, kind, rest, fill]) => {
+    const values = numbers(rest);
+    if (kind === "circle") {
+      const [cx, cy, r] = values;
+      return { fill: rgb(fill), holds: (x, y) => (x - cx) ** 2 + (y - cy) ** 2 <= r * r };
+    }
+    const [ax, ay, bx, by] = values;
+    const [cx, cy] = values.slice(-2);
+    const r = rest.includes("A") ? values[4] : null;
+    const side = (px, py, qx, qy, x, y) => (qx - px) * (y - py) - (qy - py) * (x - px) >= 0;
+    return {
+      fill: rgb(fill),
+      holds: (x, y) =>
+        side(ax, ay, bx, by, x, y) &&
+        side(cx, cy, ax, ay, x, y) &&
+        (r ? (x - ax) ** 2 + (y - ay) ** 2 <= r * r : side(bx, by, cx, cy, x, y)),
+    };
+  });
+  return { ground, shapes };
 }
 
-/** RGB bytes of the mark on white, `scale` times its size in the SVG. */
-export function rasterise({ discs, both }, size, scale) {
-  const white = [255, 255, 255];
-  const colourAt = (x, y) => {
-    const hits = discs.filter(({ cx, cy, r }) => (x - cx) ** 2 + (y - cy) ** 2 <= r * r);
-    return hits.length === 2 ? both : (hits[0]?.fill ?? white);
-  };
+/** RGB bytes of the mark on its ground, `scale` times its size in the SVG. */
+export function rasterise({ ground, shapes }, size, scale) {
+  const colourAt = (x, y) => shapes.findLast(({ holds }) => holds(x, y))?.fill ?? ground;
   const toMark = (pixel) => ((pixel / size - 0.5) / scale + 0.5) * 512;
   const pixels = Buffer.alloc(size * size * 3);
   for (let i = 0; i < size * size; i += 1) {
