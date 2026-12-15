@@ -737,6 +737,13 @@ figcaption {
   text-align: center;
 }
 
+/* Four digits fit in a third of the narrowest phones. */
+@media (max-width: 22rem) {
+  .fraction {
+    font-size: 1.4rem;
+  }
+}
+
 .fraction span + span {
   margin-top: 0.14em;
   padding-top: 0.16em;
