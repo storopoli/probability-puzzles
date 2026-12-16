@@ -5,7 +5,7 @@ import { join, posix } from "node:path";
 import { after, before, describe, it } from "node:test";
 
 import { build, renderMath, splitParts } from "../scripts/build.mjs";
-import { listFiles, missingFrom, moduleGraph, PORTUGUESE, TRANSLATION } from "../scripts/languages.mjs";
+import { DRAWN, listFiles, missingFrom, moduleGraph, PORTUGUESE, TRANSLATION } from "../scripts/languages.mjs";
 import { translateParts, translatePuzzle, translateRefs } from "../scripts/validate.mjs";
 import { start as startNotFound } from "../site/not-found.js";
 import { strings as english } from "../site/strings.en.js";
@@ -87,13 +87,18 @@ const shapeOf = (value) =>
     .sort();
 
 describe("the words of both languages", () => {
-  const importWords = (slug, code) => import(`../site/puzzles/${slug}/strings.${code}.js`);
+  /** The words of play, and those of drawings that only the build makes. */
+  const importWords = async (slug, code) => {
+    const load = (name) => import(`../site/puzzles/${slug}/${name}`);
+    const hasDrawn = existsSync(join(SITE, "puzzles", slug, DRAWN.en));
+    return { ...(await load(`strings.${code}.js`)), ...(hasDrawn && (await load(DRAWN[code]))) };
+  };
 
   it("are the same texts and functions, in the shared file and in each puzzle", async () => {
     assert.deepEqual(shapeOf(portuguese), shapeOf(english));
     for (const slug of TRANSLATED) {
       const [en, pt] = [await importWords(slug, "en"), await importWords(slug, "pt")];
-      assert.deepEqual(shapeOf({ ...pt }), shapeOf({ ...en }), slug);
+      assert.deepEqual(shapeOf(pt), shapeOf(en), slug);
     }
   });
 
@@ -105,7 +110,7 @@ describe("the words of both languages", () => {
     assert.deepEqual(same(english, portuguese), []);
     for (const slug of TRANSLATED) {
       const [en, pt] = [await importWords(slug, "en"), await importWords(slug, "pt")];
-      assert.deepEqual(same(en.words, pt.words), [], slug);
+      assert.deepEqual(same(en, pt), [], slug);
     }
   });
 });
@@ -115,7 +120,7 @@ describe("a translation", () => {
     for (const slug of FOLDERS) {
       const lacking = missing(slug);
       assert.ok(
-        [0, TRANSLATION.length].includes(lacking.length),
+        !lacking.length || TRANSLATION.every((name) => lacking.includes(name)),
         `${slug} still needs ${lacking.join(", ")} before it has a page in Portuguese`,
       );
     }
@@ -329,7 +334,7 @@ describe("the scripts of both languages", () => {
 
   it("do not bring the glossary or the sources of a translation to the site", () => {
     assert.ok(existsSync(join(SITE, "GLOSSARY.pt.md")));
-    for (const file of files) assert.doesNotMatch(file, /\.md$|\.pt\.(html|json)$|^(?!pt\/).*strings\.pt\.js$/);
+    for (const file of files) assert.doesNotMatch(file, /\.(md|mjs)$|\.pt\.(html|json)$|^(?!pt\/).*strings\.pt\.js$/);
   });
 });
 

@@ -72,6 +72,7 @@ Nothing else needs to change.
 | `strings.en.js` | The words that change during play |
 | `main.js` | `start(document, window)`, which connects all of it |
 | `static.mjs` | `staticParts()`: what the build draws for readers without JavaScript |
+| `static.en.mjs` | If that has words of its own: those words, which the browser never needs |
 
 A page is listed when `published` is true. Its tests check the exact answer
 against brute force, the simulator against the exact answer, and one recorded
@@ -89,6 +90,7 @@ lists the puzzle under `/pt/` when all five are there.
 | `math.pt.html` | The derivation, paragraph by paragraph. Formulas keep the marks of English, `0.493`, and the build writes them with a comma |
 | `refs.pt.json` | The Wikipedia article, and the note of each source by its DOI, its URL or its title |
 | `strings.pt.js` | The same words and functions as `strings.en.js` |
+| `static.pt.mjs` | Only for a puzzle with a `static.en.mjs`: the same words |
 
 [`site/GLOSSARY.pt.md`](site/GLOSSARY.pt.md) has the terms to use.
 
@@ -96,7 +98,9 @@ Everything else is written once. The build copies each module that uses words
 into `dist/pt/` and points its imports at the Portuguese ones; a module without
 words, such as a simulator, is the same file for both languages, so a seed
 gives the same run in both. A word that a reader sees therefore belongs in
-`strings.en.js`, and not in `view.js` or `sim.js`.
+`strings.en.js`, and not in `view.js` or `sim.js`. Words that are only in what
+the build draws belong in `static.en.mjs`, so that they take no room in a
+reader's download.
 
 The build stops at a part with words that is not translated, and at a missing
 note. `test/languages.test.mjs` compares the two languages: the elements, the

@@ -3,11 +3,11 @@
 import { cellGrid, cellLabels } from "../../lib/charts.js";
 import { createGame } from "./game.js";
 import { answer, daysFor, fits, sexOf } from "./sim.js";
+import { drawn } from "./static.en.mjs";
 import { words } from "./strings.en.js";
 import { closeUp, layout, square } from "./view.js";
 
 const CLUES = ["any", "older", "tuesday"];
-const DAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
 /** Every kind of family, as [older, younger]. */
 export function kindsFor(clue) {
@@ -23,7 +23,7 @@ function sides(clue) {
   return ["boy", "girl"]
     .map(
       (child, i) =>
-        `<text x="${middle(left, width, i)}" y="14">Older ${child}</text><text transform="translate(8 ${middle(top, height, i)})rotate(-90)">Younger ${child}</text>`,
+        `<text x="${middle(left, width, i)}" y="14">${drawn.older[child]}</text><text transform="translate(8 ${middle(top, height, i)})rotate(-90)">${drawn.younger[child]}</text>`,
     )
     .join("");
 }
@@ -46,7 +46,7 @@ function quarters(clue) {
   const quarter = (kind) => {
     const isKept = fits(clue, kind);
     const [older, younger] = kind.map((child) => sexOf(child, clue));
-    return `<g transform="translate(${left + width * (kind[0] + 0.5)} ${top + height * kind[1]})" class="${isKept ? "fits" : "struck"}"><use href="#${older}" x="-18" y="53"/><use href="#${younger}" transform="translate(26 61)scale(.7)"/>${isKept ? "" : '<path class="cross" d="M-46 31L48 77M48 31L-46 77"/>'}<text y="22">${isKept ? "the clue fits" : "ruled out"}</text></g>`;
+    return `<g transform="translate(${left + width * (kind[0] + 0.5)} ${top + height * kind[1]})" class="${isKept ? "fits" : "struck"}"><use href="#${older}" x="-18" y="53"/><use href="#${younger}" transform="translate(26 61)scale(.7)"/>${isKept ? "" : '<path class="cross" d="M-46 31L48 77M48 31L-46 77"/>'}<text y="22">${isKept ? drawn.fits : drawn.out}</text></g>`;
   };
   const out = cellGrid({ ...size, layers: { gone: kinds.filter((kind) => !fits(clue, kind)) } });
   return out + tiles(clue, size) + kinds.map(quarter).join("");
@@ -61,7 +61,7 @@ function weekdays(clue) {
   const { left, top, width, height } = layout(clue);
   const size = { left, top, width, height };
   const kinds = kindsFor(clue);
-  const day = (child) => DAYS[child % 7];
+  const day = (child) => drawn.days[child % 7];
   const along = [...Array(14).keys()];
   const kept = kinds.filter((kind) => fits(clue, kind)).sort(([a], [b]) => (b === 1) - (a === 1));
   const tone = (child) => (child === 1 ? "day tuesday" : "day");

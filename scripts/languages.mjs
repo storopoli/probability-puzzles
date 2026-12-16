@@ -24,8 +24,14 @@ export const PORTUGUESE = {
 /** What a puzzle must have in Portuguese before the build lists it there. */
 export const TRANSLATION = ["puzzle.pt.json", "page.pt.html", "math.pt.html", "refs.pt.json", "strings.pt.js"];
 
+/** Words that only the build draws, if a puzzle has any. The browser never gets them. */
+export const DRAWN = { en: "static.en.mjs", pt: "static.pt.mjs" };
+
 /** The files of its translation that a puzzle's folder still lacks. */
-export const missingFrom = (folder) => TRANSLATION.filter((name) => !existsSync(join(folder, name)));
+export function missingFrom(folder) {
+  const has = (name) => existsSync(join(folder, name));
+  return [...TRANSLATION, ...(has(DRAWN.en) ? [DRAWN.pt] : [])].filter((name) => !has(name));
+}
 
 /** The files in a folder and below it, by their path from there. */
 export const listFiles = (folder) =>
@@ -60,8 +66,8 @@ export function stagePortuguese(site, stage, slugs) {
   for (const file of modules) cpSync(join(site, file), join(stage, file));
   writeFileSync(join(stage, "package.json"), '{ "type": "module" }\n');
 
-  const toPortuguese = (file) => file.replace(/\bstrings\.en\.js$/, "strings.pt.js");
-  const toEnglish = (file) => file.replace(/\bstrings\.pt\.js$/, "strings.en.js");
+  const toPortuguese = (file) => file.replace(/\b(strings|static)\.en\.(m?js)$/, "$1.pt.$2");
+  const toEnglish = (file) => file.replace(/\b(strings|static)\.pt\.(m?js)$/, "$1.en.$2");
   const usesWords = (file) => [...moduleGraph(site, file)].some((name) => name !== toPortuguese(name));
   const isReady = (file) => !file.startsWith("puzzles/") || slugs.includes(file.split("/")[1]);
   const copied = new Set(modules.filter((file) => file === toEnglish(file) && isReady(file) && usesWords(file)));
