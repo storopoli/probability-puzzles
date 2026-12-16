@@ -19,6 +19,15 @@ describe("dotField", () => {
     }
   });
 
+  it("puts trials of a second kind between the lit bulbs and the unlit", () => {
+    const three = (trials, hits, also) => countDots(dotField({ hits, also, trials, tone: "lemon", marks: [1 / 5] }));
+    assert.deepEqual(three(1000, 384, 266), { lemon: 384, fog: 266, ring: 350, gap: 350 });
+    assert.deepEqual(three(2000, 768, 532), { lemon: 384, fog: 266, ring: 350, gap: 350 });
+    assert.deepEqual(three(5, 2, 3), { lemon: 2, fog: 3, slot: 5 });
+    const plain = { hits: 3, trials: 20, tone: "pink", marks: [1 / 2] };
+    assert.equal(dotField({ ...plain, also: 0 }), dotField(plain));
+  });
+
   it("keeps a thousand bulbs and the same share past a thousand trials", () => {
     assert.deepEqual(countDots(draw(3335, 5000)), { pink: 667, ring: 333, gap: 333 });
   });
