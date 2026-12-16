@@ -12,10 +12,10 @@ works offline, and `node --test`. No framework, nothing at runtime, no
 third-party requests. Without JavaScript, every page is a complete illustrated
 article.
 
-Boy or girl, Monty Hall, the birthday problem, the sticker album, gambler's ruin,
-Penney's game, the 100 prisoners, the secretary problem, the German tank problem,
-Pólya's urn and the St. Petersburg paradox are ready. One more is to come, and
-[`puzzles.json`](puzzles.json) has the order of the site.
+All twelve are ready: boy or girl, Monty Hall, the birthday problem, the sticker
+album, gambler's ruin, Penney's game, the 100 prisoners, the secretary problem,
+the German tank problem, the two envelopes, Pólya's urn and the St. Petersburg
+paradox. [`puzzles.json`](puzzles.json) has the order of the site.
 
 ## Development
 
@@ -60,7 +60,7 @@ Nothing else needs to change.
 
 | File | What it holds |
 |---|---|
-| `puzzle.json` | Title, question (at most 40 words), guess (fractions, or counts without a `den`), parameters, `published` |
+| `puzzle.json` | Title, question (at most 40 words), guess (fractions, or counts without a `den`, which may have a `label`), parameters, `published` |
 | `page.html` | The parts of the page, each after a `<!-- name -->` comment: `art`, `emblem`, `stage`, `static`, `answer`, `changed-answer`, `rules` |
 | `math.html` | The derivation, with LaTeX between `$…$` and `$$…$$` |
 | `refs.json` | A Wikipedia article and at least one primary source with a DOI or a URL. A source that is only in print takes `"online": false` and a `locator` |
