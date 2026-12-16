@@ -1,0 +1,51 @@
+<p>Há $n$ prisioneiros e $n$ caixas, e cada prisioneiro pode abrir $n/2$ delas. Todas as maneiras de pôr os números nas caixas são igualmente prováveis, e há $n!$ maneiras.</p>
+
+<h3>Para onde os números levam</h3>
+
+<p>Alice tem o número $a$. Ela abre a caixa $a$, acha um número, abre a caixa com esse número, e assim por diante. Cada número está em uma caixa só. Então só uma caixa pode mandar Alice para qualquer outra, e nenhuma pode mandá-la de volta para o meio do caminho.</p>
+
+<p>Há $n$ caixas, então o caminho dela tem que acabar. Ele só pode acabar voltando ao começo, a caixa $a$. A caixa que manda Alice para lá é a que tem o $a$, o número dela. Um caminho fechado assim se chama ciclo, como nesta página.</p>
+
+<p>Então Alice acha o seu número exatamente quando dá a volta completa, e para isso precisa abrir tantas caixas quantas o ciclo dela tem.</p>
+
+<h3>Um ciclo decide por todos</h3>
+
+<p>Se a caixa de Bob está no ciclo de Alice, ele passa pelas mesmas caixas a partir de outro começo, e precisa de tantas tentativas quanto ela. Ou os dois acham, ou os dois falham. Toda caixa está em um ciclo só. Então todos os $n$ prisioneiros acham o seu número exatamente quando nenhum ciclo é mais comprido que $n/2$.</p>
+
+<h3>Qual a probabilidade de um ciclo comprido?</h3>
+
+<p>Considere um comprimento $k$ maior que $n/2$. Dois ciclos desse tamanho não cabem em $n$ caixas, então há no máximo um. Para contar as maneiras de ele existir, escolha as suas $k$ caixas, ponha-as em círculo e preencha as outras $n - k$ caixas de qualquer jeito:</p>
+
+$$\begin{aligned} &\binom{n}{k} \cdot (k - 1)! \cdot (n - k)! \\ &= \frac{n!\,(k - 1)!\,(n - k)!}{k!\,(n - k)!} \\ &= \frac{n!}{k} \end{aligned}$$
+
+<p>Há $(k - 1)!$ círculos, e não $k!$, porque um círculo é o mesmo a partir de qualquer caixa. Divida por todas as $n!$ maneiras, e a probabilidade de um ciclo de comprimento $k$ é</p>
+
+$$\frac{1}{k}$$
+
+<p>No máximo um desses ciclos compridos pode existir. Então as probabilidades deles somam a probabilidade de os prisioneiros falharem:</p>
+
+$$\frac{1}{n/2 + 1} + \frac{1}{n/2 + 2} + \dots + \frac{1}{n}$$
+
+<p>Para $n = 100$, isso dá $\frac{1}{51} + \dots + \frac{1}{100} = 0.688$. Todos saem livres com probabilidade $0.312$.</p>
+
+<h3>Com qualquer número de prisioneiros</h3>
+
+<p>A soma fica perto da área embaixo da curva $1/x$ entre $n/2$ e $n$. Ela cresce com $n$, mas fica abaixo dessa área, que é a mesma para todo $n$:</p>
+
+$$\int_{n/2}^{n} \frac{dx}{x} = \ln n - \ln \frac{n}{2} = \ln 2$$
+
+<p>Então a probabilidade de saírem livres cai quando $n$ cresce, mas nunca abaixo de $1 - \ln 2 = 0.307$.</p>
+
+<h3>Caixas ao acaso</h3>
+
+<p>Se Alice abre $n/2$ caixas ao acaso, o número dela está em uma delas com probabilidade $\frac{1}{2}$. O resultado de Bob, Carol e Dave não tem nada a ver com o dela. As probabilidades se multiplicam e dão $(1/2)^n$. Para $n = 100$, isso é menos que $1$ em $10^{30}$.</p>
+
+<h3>A resposta</h3>
+
+<p>Se seguem os números, todos os $n$ prisioneiros saem livres com probabilidade</p>
+
+$$1 - \sum_{k = n/2 + 1}^{n} \frac{1}{k}$$
+
+<p>Se abrem caixas ao acaso, ela é</p>
+
+$$\left(\frac{1}{2}\right)^n$$
