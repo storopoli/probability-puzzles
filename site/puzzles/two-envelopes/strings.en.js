@@ -22,8 +22,10 @@ export const words = {
     return { words: amount, unit: way + over };
   },
   over: (n) => ` in ${rounds(n)}`,
+  average: " on average",
+  whose: ["yours", "the other"],
 
-  /** What is in the envelopes, or what the rounds have come to. */
+  /** What the envelopes hold, or what the rounds have come to. */
   status(state) {
     if (state.hand) {
       const [mine, other] = state.hand;

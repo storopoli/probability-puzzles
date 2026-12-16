@@ -1,5 +1,5 @@
 // The figure: two envelopes, and what swapping won or lost at each amount you
-// can hold. Pure functions from the state to markup, for page and build.
+// can hold. Pure functions from the state to markup.
 
 import { AMOUNTS } from "./sim.js";
 import { words } from "./strings.en.js";
@@ -15,7 +15,7 @@ export function envelopes({ hand, move }) {
       : '<use href="#front"/><use href="#shut"/>';
     const isNew = amount && i === Number(move !== "");
     const isWon = amount && move === ["keep", "swap"][i];
-    return `<g transform="translate(${92 + 176 * i} 66)"><g${isNew ? ' class="new"' : ""}>${letter}${isWon ? '<use href="#won"/>' : ""}</g>${hand ? `<text class="whose" y="72">${["yours", "the other"][i]}</text>` : ""}</g>`;
+    return `<g transform="translate(${92 + 176 * i} 66)"><g${isNew ? ' class="new"' : ""}>${letter}${isWon ? '<use href="#won"/>' : ""}</g>${hand ? `<text class="whose" y="72">${words.whose[i]}</text>` : ""}</g>`;
   };
   return `<svg class="letters" viewBox="0 0 360 144" aria-hidden="true">${[0, 1].map(envelope).join("")}</svg>`;
 }
