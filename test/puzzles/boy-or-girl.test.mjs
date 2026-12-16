@@ -395,7 +395,7 @@ describe("boy or girl: the words", () => {
   it("give the count of two boys as a part of those the clue fits", () => {
     assert.equal(status("any", [], { queued: 12, isMany: true }), "Meeting 1,000 families.");
     assert.equal(status("any", [], { queued: 0, isMany: true, kept: 762, both: 237 }), "The clue fits 762 of 1,000. In 237 of those, both are boys.");
-    assert.equal(read("page.html").match(/<p>The answer is a share of the families that the clue fits, not of all families\./g).length, CLUES.length);
+    assert.equal(read("page.html").match(/<p>Only the families that the clue fits are counted\./g).length, CLUES.length);
     assert.equal(words.percent(237 / 762), "≈ 31%");
   });
 
