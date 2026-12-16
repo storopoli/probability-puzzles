@@ -12,10 +12,10 @@ works offline, and `node --test`. No framework, nothing at runtime, no
 third-party requests. Without JavaScript, every page is a complete illustrated
 article.
 
-Boy or girl, Monty Hall, the birthday problem, the sticker album, gambler's ruin,
-Penney's game, the 100 prisoners, the secretary problem, the German tank problem,
-Pólya's urn and the St. Petersburg paradox are ready. One more is to come, and
-[`puzzles.json`](puzzles.json) has the order of the site.
+All twelve are ready: boy or girl, Monty Hall, the birthday problem, the sticker
+album, gambler's ruin, Penney's game, the 100 prisoners, the secretary problem,
+the German tank problem, the two envelopes, Pólya's urn and the St. Petersburg
+paradox. [`puzzles.json`](puzzles.json) has the order of the site.
 
 ## Development
 
