@@ -29,13 +29,16 @@ const TRANSLATED = PUBLISHED.filter((slug) => !missing(slug).length);
  * Words that are right in both languages, beside the names of people. Add one
  * here only when a Portuguese reader would write it the same way.
  */
-const SAME_WORDS = new Set(["monty", "hall", "alice", "carol", "dave", "bayes", "chance", "editor", "github", "link", "smith", "total", "pascal", "huygens"]);
+const SAME_WORDS = new Set(["monty", "hall", "alice", "carol", "dave", "bayes", "chance", "editor", "github", "link", "smith", "total", "pascal", "huygens", "walter", "penney", "conway", "odlyzko", "problem", "ante", "chances", "serve", "define"]);
 
 /**
  * Numbers that only one language writes in digits, by the place they are in,
  * such as "birthday/answer": ["23"]. Keep it empty if you can.
  */
-const NUMBER_EXCEPTIONS = {};
+const NUMBER_EXCEPTIONS = {
+  // The number of a section, which is 5.1 in both languages.
+  "penneys-game/refs/10.1007/978-3-642-82456-2_14": ["5.1", "5,1"],
+};
 
 /** Letters that stand for a word in a formula: boy and girl are menino and menina, M and F. */
 const LETTERS = { "boy-or-girl": { B: "M", G: "F" } };

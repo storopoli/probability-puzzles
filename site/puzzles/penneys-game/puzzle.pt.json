@@ -1,0 +1,8 @@
+{
+  "title": "Jogo de Penney",
+  "question": "Você escolhe três jogadas de uma moeda honesta, como cara, cara, coroa. Bob vê a sua escolha e faz a dele. Ganha a primeira sequência a sair. Os dois escolhem o melhor que podem. Com que frequência você ganha?",
+  "summary": "Escolha três jogadas de uma moeda antes de Bob. É bom ser o primeiro?",
+  "guess": {
+    "prompt": "Se os dois escolhem o melhor que podem, com que frequência você ganha?"
+  }
+}

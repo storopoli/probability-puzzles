@@ -1,0 +1,87 @@
+<p>A moeda é honesta, e uma jogada não afeta as outras. C é cara e K é coroa.</p>
+
+<h3>Todas as sequências são igualmente prováveis</h3>
+
+<p>Considere três jogadas seguidas quaisquer, como a quinta, a sexta e a sétima. Elas formam uma sequência dada quando cada uma cai do lado certo, então toda sequência tem probabilidade</p>
+
+$$\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{8}$$
+
+<p>O jogo pergunta qual de duas sequências sai primeiro. Três jogadas seguidas têm duas em comum com as três seguintes, então o fim de uma sequência pode ser o começo de outra, e é aí que as sequências diferem.</p>
+
+<h3>CCK contra KCC</h3>
+
+<p>Se as duas primeiras jogadas são CC, então KCC não pode mais ganhar. Ela precisa de uma coroa, e a primeira coroa depois de CC forma CCK. Em algum momento sai uma coroa, com probabilidade $1$.</p>
+
+<p>Se as duas primeiras jogadas não são CC, olhe para o primeiro CC que sai mais tarde. CCK não pode sair antes dele. A jogada logo antes desse CC é uma coroa, senão haveria um CC uma jogada mais cedo. Essas três jogadas são KCC, e KCC ganha.</p>
+
+<p>Então CCK ganha exatamente quando o jogo começa com CC, o que tem probabilidade $1/4$. KCC ganha com probabilidade $3/4$.</p>
+
+<h3>CKK contra CCK</h3>
+
+<p>Este é o par com que a página começa. As duas sequências começam com cara, então nada acontece até a primeira cara. Seja $p$ a probabilidade de CCK, a sequência de Bob, ganhar depois que essa cara saiu.</p>
+
+<p>Se a jogada seguinte é cara, as duas últimas são CC. A próxima coroa então forma CCK, e Bob ganha com certeza. Se a jogada seguinte é coroa, as duas últimas são CK. Mais uma coroa forma CKK, e você ganha. Uma cara, em vez disso, dá CKC, e dela só a última cara serve para algum de vocês, exatamente como depois da primeira. Então</p>
+
+$$\begin{aligned} p &= \frac{1}{2} \cdot 1 + \frac{1}{4} \cdot 0 + \frac{1}{4} \cdot p \\ &= \frac{1}{2} + \frac{p}{4} \end{aligned}$$
+
+<p>o que dá $p = 2/3$. CKK ganha com probabilidade $1/3$.</p>
+
+<h3>Quanto demora uma sequência</h3>
+
+<p>Os tempos de espera, e depois as chances de qualquer par, saem de uma fila de apostadores. Antes de cada jogada chega um novo apostador, que paga 1 moeda e aposta que as próximas jogadas serão a sequência $A$, letra por letra. Cada jogada certa dobra o que ele tem. Depois de uma errada, ele sai sem nada.</p>
+
+<p>Pare quando $A$ sair, depois de $N$ jogadas. Os apostadores pagaram $N$ moedas. O que chegou antes das três últimas jogadas ganhou três vezes e tem $8$. O que chegou antes das duas últimas tem $4$, se as duas últimas letras de $A$ também são as duas primeiras. O que chegou antes da última jogada tem $2$, se a última letra de $A$ também é a primeira. Os outros não têm nada.</p>
+
+<p>Para escrever isso, considere duas sequências $A$ e $B$ e defina o número de sobreposição delas, $AB$. Ele é a soma de $2^{k-1}$ para cada $k$ de $1$ a $3$ em que as últimas $k$ letras de $A$ são as primeiras $k$ letras de $B$. Para CKC com ela mesma, $k = 1$ e $k = 3$ servem, então o número de sobreposição é $1 + 4 = 5$.</p>
+
+<p>Os apostadores têm então $2 \cdot AA$ moedas. Todas as apostas são justas, então em média eles recebem de volta o que pagaram:</p>
+
+$$E(N) = 2 \cdot AA$$
+
+<p>Isso também vale quando o número de jogadas não é fixado de antemão, porque $N$ tem média finita e os apostadores, juntos, nunca têm mais que $2 + 4 + 8$ moedas. A espera média é de 14 jogadas para CCC e KKK, de 10 para CKC e KCK, e de 8 para as outras quatro.</p>
+
+<p>As médias sozinhas não dizem quem ganha. CCK e KCC levam 8 jogadas em média, e mesmo assim KCC sai antes de CCK 3 vezes em 4.</p>
+
+<h3>As chances de qualquer par</h3>
+
+<p>Agora pare quando sair $A$ ou $B$. Seja $a$ a probabilidade de $A$ sair primeiro e $b$ a de $B$ sair primeiro. Suponha que os apostadores apostem em $A$. Se $A$ encerra o jogo, eles têm $2 \cdot AA$, como antes. Se $B$ encerra, eles têm $2 \cdot BA$, já que um apostador ainda tem moedas quando as últimas letras de $B$ são as primeiras de $A$. Então</p>
+
+$$E(N) = 2a \cdot AA + 2b \cdot BA$$
+
+<p>Se em vez disso eles apostam em $B$, no mesmo jogo, então</p>
+
+$$E(N) = 2a \cdot AB + 2b \cdot BB$$
+
+<p>Os dois são iguais, então</p>
+
+$$a \, (AA - AB) = b \, (BB - BA)$$
+
+<p>As chances de $B$ ganhar de $A$ são de $AA - AB$ contra $BB - BA$. Essa é a regra de Conway.</p>
+
+<p>Para $A$ = CKK e $B$ = CCK, temos $AA = 4$, $AB = 0$, $BB = 4$ e $BA = 2$. As chances são de $4$ contra $2$ a favor de Bob, o que dá os $2/3$ de antes. Os mesmos números dão o número médio de jogadas desse jogo:</p>
+
+$$2 \cdot \frac{1}{3} \cdot 4 + 2 \cdot \frac{2}{3} \cdot 2 = \frac{16}{3}$$
+
+<h3>As melhores respostas</h3>
+
+<p>Com a regra, você pode calcular as sete respostas a cada sequência e ficar com a melhor. Em todos os casos há uma só melhor resposta:</p>
+
+<table class="adds replies">
+  <tr><th scope="col">Você</th><th scope="col">Bob</th><th scope="col">Bob ganha</th></tr>
+  <tr><th scope="row">CCC</th><td>KCC</td><td>7 em 8</td></tr>
+  <tr><th scope="row">CCK</th><td>KCC</td><td>3 em 4</td></tr>
+  <tr><th scope="row">CKC</th><td>CCK</td><td>2 em 3</td></tr>
+  <tr><th scope="row">CKK</th><td>CCK</td><td>2 em 3</td></tr>
+  <tr><th scope="row">KCC</th><td>KKC</td><td>2 em 3</td></tr>
+  <tr><th scope="row">KCK</th><td>KKC</td><td>2 em 3</td></tr>
+  <tr><th scope="row">KKC</th><td>CKK</td><td>3 em 4</td></tr>
+  <tr><th scope="row">KKK</th><td>CKK</td><td>7 em 8</td></tr>
+</table>
+
+<p>Cada resposta é o contrário da sua segunda jogada, seguido das suas duas primeiras. O menor número da última coluna é 2 em 3, então quem escolhe primeiro ganha no máximo 1 vez em 3.</p>
+
+<h3>A resposta</h3>
+
+<p>A sequência $A$ sai antes da sequência $B$ com probabilidade</p>
+
+$$\frac{BB - BA}{(AA - AB) + (BB - BA)}$$

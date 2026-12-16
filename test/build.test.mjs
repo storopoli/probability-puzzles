@@ -289,6 +289,7 @@ describe("size budgets, in bytes as written", () => {
     "boy-or-girl": 8.25 * KB,
     "sticker-album": 13.5 * KB,
     "gamblers-ruin": 10 * KB,
+    "penneys-game": 10.5 * KB,
   };
 
   it("shared code is at most 24 KB in each language", () => {
