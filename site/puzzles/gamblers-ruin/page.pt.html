@@ -1,0 +1,81 @@
+<!-- art -->
+<svg hidden>
+  <g id="heads">
+    <circle class="lemon" r="29"/>
+    <circle class="milling" r="29"/>
+    <circle class="pupil" cx="-8.500" cy="-6" r="3.600"/>
+    <circle class="pupil" cx="8.500" cy="-6" r="3.600"/>
+    <path class="grin" d="M-13 5Q0 20 13 5"/>
+  </g>
+  <g id="tails">
+    <circle class="lemon" r="29"/>
+    <circle class="milling" r="29"/>
+    <path class="pupil" d="M0-19L19-3H14V15H-14V-3H-19Z"/>
+    <path class="lemon" d="M-5 15V3H5V15Z"/>
+  </g>
+  <g id="you"><use href="#heads" transform="scale(0.36)"/></g>
+  <g id="ends">
+    <path class="won line" d="M14 30H346"/>
+    <path class="lost line" d="M14 230H346"/>
+    <text x="14" y="14">A banca quebrou</text>
+    <text x="14" y="256">Você quebrou</text>
+  </g>
+  <g id="sad" transform="scale(0.36)">
+    <circle class="tangerine" r="29"/>
+    <circle class="milling" r="29"/>
+    <circle class="pupil" cx="-8.500" cy="-4" r="3.600"/>
+    <circle class="pupil" cx="8.500" cy="-4" r="3.600"/>
+    <path class="grin" d="M-12 15Q0 3 12 15"/>
+  </g>
+</svg>
+
+<!-- stage -->
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="Suas moedas, uma moeda para jogar, as moedas da banca e o caminho das suas moedas entre duas linhas: você quebrou e a banca quebrou">
+  <div class="table" id="table">{{first.table}}</div>
+  <button type="button" class="pink-key" id="flip">Jogar a moeda</button>
+  <div id="chart">{{first.chart}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+</figure>
+
+<!-- static -->
+<figure>
+  <div class="table">{{last.table}}</div>
+  {{last.chart}}
+  <figcaption>Os caminhos de 200 jogadores com 10 moedas cada um, contra uma banca com 90. O mais grosso é de outro jogo.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>Uma moeda honesta dá tanto quanto tira, então em média você termina onde começou, com 10 moedas. Mas um jogo só pode terminar em 0 ou em 100. Para a média ser 10, ele tem que terminar em 100 exatamente 1 vez em 10.</p>
+<p>Por isso, a sua chance é a sua parte de todas as moedas: 10 em 100. Um jogo leva 900 jogadas em média, mas metade dos jogos acaba em até 220.</p>
+
+<!-- changed-answer -->
+<div data-rule="50/49">
+  <p>Com 50 moedas para cada lado e uma moeda que cai a seu favor 49% das vezes, você quebra 88% das vezes. Cada jogada custa, em média, só um cinquenta avos de moeda. Mas um jogo leva 1.904 jogadas em média, e isso soma 38 das suas 50 moedas.</p>
+</div>
+<div data-rule="50/50">
+  <p>Com 50 moedas para cada lado e uma moeda honesta, você e a banca têm a mesma chance. Leva 2.500 jogadas em média para saber quem quebra.</p>
+</div>
+<div data-rule="10/49">
+  <p>Com 10 moedas contra 90 e uma moeda que cai a seu favor 49% das vezes, você quebra 99% das vezes. Cada jogada custa, em média, só um cinquenta avos de moeda. Mas um jogo leva 454 jogadas em média, e isso soma 9 das suas 10 moedas.</p>
+</div>
+
+<!-- rules -->
+<p>Divida as moedas por igual, 50 para cada lado. Depois use uma moeda que só cai a seu favor 49 vezes em 100. Você mal notaria a diferença. Com que frequência você quebra agora?</p>
+<fieldset class="live">
+  <legend>Suas moedas, de um total de 100</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="coins" value="10" checked><span class="option">10</span></label>
+    <label class="choice"><input type="radio" name="coins" value="50"><span class="option">50</span></label>
+  </div>
+</fieldset>
+<fieldset class="live">
+  <legend>Quantas vezes a moeda cai a seu favor</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="percent" value="50" checked><span class="option">50%</span></label>
+    <label class="choice"><input type="radio" name="percent" value="49"><span class="option">49%</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Jogar de novo desde o começo</a></p>
+</fieldset>

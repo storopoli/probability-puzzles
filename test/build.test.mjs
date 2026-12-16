@@ -288,6 +288,7 @@ describe("size budgets, in bytes as written", () => {
   const IN_PORTUGUESE = {
     "boy-or-girl": 8.25 * KB,
     "sticker-album": 13.5 * KB,
+    "gamblers-ruin": 10 * KB,
   };
 
   it("shared code is at most 24 KB in each language", () => {

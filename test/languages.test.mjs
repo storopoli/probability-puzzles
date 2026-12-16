@@ -29,7 +29,7 @@ const TRANSLATED = PUBLISHED.filter((slug) => !missing(slug).length);
  * Words that are right in both languages, beside the names of people. Add one
  * here only when a Portuguese reader would write it the same way.
  */
-const SAME_WORDS = new Set(["monty", "hall", "alice", "carol", "dave", "bayes", "chance", "editor", "github", "link", "smith", "total"]);
+const SAME_WORDS = new Set(["monty", "hall", "alice", "carol", "dave", "bayes", "chance", "editor", "github", "link", "smith", "total", "pascal", "huygens"]);
 
 /**
  * Numbers that only one language writes in digits, by the place they are in,

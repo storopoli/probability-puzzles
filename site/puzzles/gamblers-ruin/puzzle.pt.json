@@ -1,0 +1,8 @@
+{
+  "title": "Ruína do jogador",
+  "question": "Você tem 10 moedas e a banca tem 90. A cada jogada de uma moeda honesta, quem perde dá uma moeda a quem ganha, até um dos lados ficar sem nada. Vai ser você?",
+  "summary": "10 moedas contra 90, e uma moeda honesta. Quem quebra?",
+  "guess": {
+    "prompt": "Com que frequência você quebra?"
+  }
+}
