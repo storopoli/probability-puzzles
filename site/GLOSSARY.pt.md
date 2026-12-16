@@ -63,7 +63,7 @@ words: every claim, number and name stays, and none is added.
 | evidence | evidência | |
 | independent | independentes | |
 | toss of a coin | jogar uma moeda | |
-| heads, tails | cara, coroa | K and C on the page and in formulas; H and T stay in the code and in the address |
+| heads, tails | cara, coroa | On the page and in formulas, C stands for cara (heads) and K for coroa (tails); H and T stay in the code and in the address |
 | match (birthdays) | coincidência | "coincidir" for the verb |
 | pair | par | |
 | room | sala | |
