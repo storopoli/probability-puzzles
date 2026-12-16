@@ -2929,6 +2929,12 @@ details[open] math {
   font-size: 1.25rem;
 }
 
+/* A formula keeps the bracket or the comma that touches it: without this a
+   line can start with a comma. */
+.unbroken {
+  white-space: nowrap;
+}
+
 /* A wide equation scrolls inside its wrapper. The <math> element itself gets
    no width and no overflow: iOS Safari and narrow screens break it. */
 .math-block {

@@ -303,6 +303,15 @@ describe("build helpers", () => {
     assert.throws(() => renderMath("$\\frac{1$"));
   });
 
+  it("keep a formula on one line with the bracket or the comma that touches it", () => {
+    const html = renderMath("<p>from $1$ to $m - 1$, whatever ($k$) and $N$ is</p>");
+    assertWellFormed(html);
+    assert.equal(html.match(/<span class="unbroken">/g).length, 2);
+    assert.match(html, /<span class="unbroken"><math>.*?<\/math>,<\/span> whatever/);
+    assert.match(html, /<span class="unbroken">\(<math><mi>k<\/mi><\/math>\)<\/span> and <math>/);
+    assert.match(html, /^<p>from <math><mn>1<\/mn><\/math> to /);
+  });
+
   it("list pages for offline reading by their address", () => {
     assert.deepEqual(
       precacheList(["index.html", "a/index.html", "sw.js", "noscript.css", "CNAME", "fonts/stix-two-math.woff2", "fonts/chango.woff2"]),
