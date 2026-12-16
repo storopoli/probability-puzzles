@@ -247,6 +247,9 @@ describe("size budgets, in bytes as written", () => {
   // with a figure of its own, and a prison of 10 that shows what is in a box.
   // Pólya's urn has an urn that shows every ball in it, and under it the paths
   // of 200 others with a tally of where they ended.
+  // The St. Petersburg paradox has a game played flip by flip, runs of 1,000
+  // and of a million games, and the paths of 20 other players with the levels
+  // of a guess and of the exact average.
   const EXCEPTIONS = {
     "monty-hall": 10.25 * KB,
     birthday: 14.5 * KB,
@@ -254,6 +257,7 @@ describe("size budgets, in bytes as written", () => {
     "gamblers-ruin": 9.75 * KB,
     "100-prisoners": 14.25 * KB,
     "polya-urn": 9.5 * KB,
+    "st-petersburg": 11 * KB,
   };
 
   it("shared code is at most 24 KB", () => {

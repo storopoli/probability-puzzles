@@ -1,0 +1,18 @@
+{
+  "slug": "st-petersburg",
+  "title": "St. Petersburg paradox",
+  "published": true,
+  "question": "A fair coin is flipped until it lands heads. Heads on the first flip pays you 2 coins, on the second 4, on the third 8, doubling every time. What is a fair price for one game?",
+  "summary": "Every tails doubles the prize. What would you pay to play?",
+  "guess": {
+    "prompt": "What would you pay for one game?",
+    "options": [
+      { "num": 4 },
+      { "num": 20 },
+      { "num": 1000 }
+    ]
+  },
+  "params": {
+    "bank": { "values": ["unlimited", "1024", "1048576"], "initial": "unlimited" }
+  }
+}

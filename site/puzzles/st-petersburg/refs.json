@@ -1,0 +1,27 @@
+[
+  {
+    "kind": "wikipedia",
+    "title": "St. Petersburg paradox",
+    "url": "https://en.wikipedia.org/wiki/St._Petersburg_paradox"
+  },
+  {
+    "kind": "primary",
+    "authors": "Bernoulli, D.",
+    "year": 1954,
+    "title": "Exposition of a new theory on the measurement of risk",
+    "comment": "the paper of 1738, in English; from page 31 on it has the game, his answer that a coin is worth less to you the more you own, and a letter in which Cramer puts a limit on the prize",
+    "source": "Econometrica",
+    "locator": "22(1), 23–36",
+    "doi": "10.2307/1909829"
+  },
+  {
+    "kind": "primary",
+    "authors": "Feller, W.",
+    "year": 1945,
+    "title": "Note on the law of large numbers and “fair” games",
+    "comment": "four pages, free to read; a fixed price cannot be fair, but one that grows with the number of games you have played can",
+    "source": "The Annals of Mathematical Statistics",
+    "locator": "16(3), 301–304",
+    "doi": "10.1214/aoms/1177731094"
+  }
+]

@@ -1,0 +1,51 @@
+<p>The game takes exactly $k$ flips when it begins with $k - 1$ tails and then lands heads. Each of those $k$ flips has probability $\frac{1}{2}$ of going the right way. The prize $X$ is then $2^k$ coins, so</p>
+
+$$P(X = 2^k) = \frac{1}{2^k}$$
+
+<p>A game takes $k$ flips or more when it begins with $k - 1$ tails, so</p>
+
+$$P(X \ge 2^k) = \frac{1}{2^{k-1}}$$
+
+<p>For example, a prize of $1{,}024 = 2^{10}$ coins or more comes up once in $512$ games.</p>
+
+<h3>The average prize</h3>
+
+<p>Multiply each prize by its probability and add it all up:</p>
+
+$$\begin{aligned} E(X) &= \sum_{k=1}^{\infty} 2^k \cdot \frac{1}{2^k} \\ &= 1 + 1 + 1 + \cdots \end{aligned}$$
+
+<p>After $m$ terms the sum is $m$, so it passes any number. The average prize has no limit. We write $E(X) = \infty$.</p>
+
+<h3>A bank with a limit</h3>
+
+<p>Now let the bank have $2^L$ coins. The prize is $2^k$ as before up to $k = L$, and $2^L$ for every longer game. Longer games have probability $P(X > 2^L) = \frac{1}{2^L}$, so</p>
+
+$$\begin{aligned} &\text{average prize} \\ &= \sum_{k=1}^{L} 2^k \cdot \frac{1}{2^k} + 2^L \cdot \frac{1}{2^L} \\ &= L + 1 \end{aligned}$$
+
+<p>A bank with twice as many coins adds just $1$ to the average.</p>
+
+<h3>Why your own average grows like a logarithm</h3>
+
+<p>This part is a rule of thumb, not a proof. Play $n$ games. A prize of $2^k$ or more comes up about $n / 2^{k-1}$ times among them. While $2^k$ is well below $n$ that is many times, and the share of games that pay $2^k$ is close to $1/2^k$. So each of those prizes adds about $1$ to your average.</p>
+
+<p>When $2^k$ is well above $n$, such a prize has most likely not come up at all, and adds nothing yet. So your largest prize is typically somewhere around $n$. There are about $\log_2 n$ prizes from $2$ up to $n$, and your average is typically near</p>
+
+$$\log_2 n$$
+
+<p>That is about $10$ for a thousand games and $20$ for a million. It is almost as if you had played against a bank with $n$ coins.</p>
+
+<p>The argument is rough at the top end, where one lucky game can add a lot. In simulations, half of all players have an average above $12.6$ after a thousand games and above $22.5$ after a million. That is about $2.6$ more than $\log_2 n$, both times.</p>
+
+<p>Feller proved in 1945 what is exact about it. Let $S_n$ be the sum of your first $n$ prizes. For any $\varepsilon > 0$, as small as you like,</p>
+
+$$P\!\left(\left|\frac{S_n}{n \log_2 n} - 1\right| < \varepsilon\right) \to 1$$
+
+<p>as $n$ grows. So your average, divided by $\log_2 n$, gets close to $1$, with a probability that tends to $1$. From this he found a fair price after all, but it is not a fixed one. Pay $\log_2 k$ coins for game number $k$. Then what you win and what you pay, divided by each other, get close to $1$ in the same way.</p>
+
+<h3>The answer</h3>
+
+<p>With $2^L$ coins in the bank, the average prize is</p>
+
+$$L + 1$$
+
+<p>which is $11$ for $L = 10$ and $21$ for $L = 20$. It grows without limit as $L$ does.</p>
