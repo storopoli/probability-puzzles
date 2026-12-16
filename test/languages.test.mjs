@@ -29,7 +29,17 @@ const TRANSLATED = PUBLISHED.filter((slug) => !missing(slug).length);
  * Words that are right in both languages, beside the names of people. Add one
  * here only when a Portuguese reader would write it the same way.
  */
-const SAME_WORDS = new Set(["monty", "hall", "alice", "carol", "dave", "bayes", "chance", "editor", "github", "link", "smith", "total", "pascal", "huygens", "walter", "penney", "conway", "odlyzko", "problem", "ante", "chances", "serve", "define"]);
+const SAME_WORDS = new Set([
+  // Names.
+  "monty", "hall", "alice", "carol", "dave", "bayes", "smith", "pascal", "huygens", "walter",
+  "penney", "conway", "odlyzko", "martin", "gardner", "johannes", "kepler", "ferguson", "höhle",
+  "held", "maurice", "kraitchik", "barry", "nalebuff", "chalmers", "pólya", "nicolas", "daniel",
+  "bernoulli", "feller", "cramer",
+  // Words that both languages have, and words of a title in English.
+  "chance", "editor", "github", "link", "total", "problem", "ante", "chances", "serve", "define",
+  "some", "zero", "capture", "compare", "envelopes", "envelope", "site", "decide", "beta",
+  "binomial",
+]);
 
 /**
  * Numbers that only one language writes in digits, by the place they are in,
@@ -65,7 +75,7 @@ const detailsOf = (html, id) => html.match(new RegExp(`<details id="${id}">[\\s\
 
 /** The tags of markup in order, with every attribute that is not text. */
 const skeleton = (markup) =>
-  [...markup.matchAll(/<[^!][^>]*>/g)].map(([tag]) =>
+  [...markup.matchAll(/<\/?[a-z][^>]*>/g)].map(([tag]) =>
     tag.replace(/ (aria-label|title|alt)="[^"]*"/g, " $1").replace(/ (href|src)="(?:\.\.?\/)+(?:pt\/)?/g, ' $1="'),
   );
 
@@ -133,7 +143,7 @@ describe("a translation", () => {
   });
 
   // Part two of the translation: take the `todo` away when all twelve are done.
-  it("is there for every published puzzle", { todo: "ten puzzles wait for part two" }, () => {
+  it("is there for every published puzzle", { todo: "some puzzles wait for part two" }, () => {
     assert.deepEqual(PUBLISHED.filter((slug) => !TRANSLATED.includes(slug)), []);
   });
 

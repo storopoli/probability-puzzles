@@ -291,6 +291,7 @@ describe("size budgets, in bytes as written", () => {
     "gamblers-ruin": 10 * KB,
     "penneys-game": 10.5 * KB,
     "100-prisoners": 14.5 * KB,
+    secretary: 10.75 * KB,
   };
 
   it("shared code is at most 24 KB in each language", () => {
