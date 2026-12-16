@@ -173,6 +173,11 @@ describe("fraction", () => {
     assert.match(html, /<span>657<\/span><span>1,006<\/span>/);
   });
 
+  it("can have a unit under it", () => {
+    const plain = fraction({ num: 1, den: 3 });
+    assert.equal(fraction({ num: 1, den: 3, unit: "at best" }), `${plain} <span class="about">at best</span>`);
+  });
+
   it("is a plain number with its unit when it has no denominator", () => {
     const format = (n) => n.toLocaleString("en");
     assert.equal(fraction({ num: 1042 }, format), '<span class="fraction">1,042</span>');

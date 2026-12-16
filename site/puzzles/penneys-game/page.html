@@ -1,0 +1,81 @@
+<!-- art -->
+<svg hidden>
+  <g id="H"><circle class="lemon" r="18"/><text y="6.500">H</text></g>
+  <g id="T"><circle class="violet" r="18"/><text y="6.500">T</text></g>
+  <g id="slot"><circle r="17"/></g>
+</svg>
+
+<!-- emblem -->
+<svg class="emblem" viewBox="0 0 96 76" aria-hidden="true">
+  <rect class="teal" x="2" y="42" width="70" height="28" rx="14"/>
+  <rect class="pink" x="24" y="6" width="70" height="28" rx="14"/>
+  <circle class="violet" cx="16" cy="56" r="10"/>
+  <circle class="lemon" cx="37" cy="56" r="10"/>
+  <circle class="lemon" cx="58" cy="56" r="10"/>
+  <circle class="lemon" cx="38" cy="20" r="10"/>
+  <circle class="lemon" cx="59" cy="20" r="10"/>
+  <circle class="violet" cx="80" cy="20" r="10"/>
+</svg>
+
+<!-- stage -->
+<p class="plan">
+  <span data-first="you"><b>The rule:</b> you name three flips in a row. Bob sees them and names his own. The first pattern to come up wins.</span>
+  <span data-first="bob"><b>The rule:</b> Bob names three flips in a row. You see them and name your own. The first pattern to come up wins.</span>
+</p>
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="Your three coins and Bob’s, the last eight flips, and a bulb for every game you or Bob won">
+  <div class="race">
+    <p>You</p>
+    <div class="coins" id="you" role="group" aria-label="Your pattern. Press a coin to turn it over.">{{first.you}}</div>
+    <p id="you-left">3 to go</p>
+    <p>Bob</p>
+    <div class="coins" id="bob">{{first.bob}}</div>
+    <p id="bob-left">3 to go</p>
+  </div>
+  <div id="strip">{{first.strip}}</div>
+  <button type="button" class="pink-key" id="flip">Flip the coin</button>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+  <div class="tallies" id="panel">{{first.panel}}</div>
+</figure>
+
+<!-- static -->
+<p class="plan"><span><b>The rule:</b> you name three flips in a row. Bob sees them and names his own. The first pattern to come up wins.</span></p>
+<figure>
+  <div class="race">
+    <p>You</p>
+    <div class="coins">{{last.you}}</div>
+    <p></p>
+    <p>Bob</p>
+    <div class="coins">{{last.bob}}</div>
+    <p></p>
+  </div>
+  {{last.strip}}
+  <div class="tallies">{{last.panel}}</div>
+  <figcaption>The last of 1,000 games, with H for heads and T for tails. Then one bulb for each game: lit when you won, and in Bob’s colour when Bob did.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>You would expect an even game, or a small edge for whoever picks first. In any three flips, all eight patterns are equally likely, and nobody has taken one before you. Yet Bob can win at least 2 times in 3, whatever you name. The best you can do is 1 in 3, with HTH, HTT, THH or THT.</p>
+<p>Equal chances in any three flips do not make an even race. You and Bob watch the same flips, so Bob can put his pattern just ahead of yours. He takes the opposite of your second flip, and then your first two. So his pattern ends with the two flips that yours starts with. By the time you have those two, Bob has often just won.</p>
+<p>Say you name HHT, and Bob answers THH. If the first two flips are both heads, you are sure to win: the next tails makes HHT, however long it takes. If they are not, a tails comes before the first two heads in a row, and those three flips make THH. The first two flips are both heads 1 time in 4. The other 3 times in 4, Bob wins.</p>
+<p>No pattern beats all the others. From each one, an arrow goes to Bob’s best reply and says how often that reply wins. The four in yellow go round in a loop:</p>
+<div>{{loop}}</div>
+<p>Walter Penney published the game in 1969, in the <i>Journal of Recreational Mathematics</i>.</p>
+
+<!-- changed-answer -->
+<p>Now you choose second, and the advantage is yours. Name TTH, and you win 2 times in 3. You find it with the recipe that Bob used: the opposite of his second flip, and then his first two.</p>
+<p>To see why, wait for the first tails. Nobody can win before it, since both patterns start with tails. If the next flip is tails too, you are sure to win, because the next heads makes TTH. If the next two are both heads, Bob has THH. If they are heads and then tails, you are both back at a single tails. So each time round, you win 1 time in 2 and Bob wins 1 time in 4. That makes you twice as likely to win as Bob.</p>
+<p>THH is the pattern that beats HHT 3 times in 4, and it still loses to TTH. But you have to pick the right reply. With HTH, HTT or THT against THH, the game is even, and with HHH you win only 1 time in 8.</p>
+
+<!-- rules -->
+<p>Suppose Bob goes first. He names THH, and no other pattern would serve him better. You see it before you choose. Turn your coins, play 1,000 games, and look for the reply that beats him most often.</p>
+<fieldset class="live">
+  <legend>Who names first</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="first" value="you" checked><span class="option">You</span></label>
+    <label class="choice"><input type="radio" name="first" value="bob"><span class="option">Bob</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Play again from the first flip</a></p>
+</fieldset>

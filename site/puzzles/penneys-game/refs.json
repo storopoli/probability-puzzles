@@ -1,0 +1,37 @@
+[
+  {
+    "kind": "wikipedia",
+    "title": "Penney’s game",
+    "url": "https://en.wikipedia.org/wiki/Penney%27s_game"
+  },
+  {
+    "kind": "primary",
+    "authors": "Penney, W.",
+    "year": 1969,
+    "title": "Problem 95: Penney-Ante",
+    "comment": "where Penney set out his game, by Odlyzko’s account below; it is not online",
+    "source": "Journal of Recreational Mathematics",
+    "locator": "2, 241",
+    "online": false
+  },
+  {
+    "kind": "primary",
+    "authors": "Guibas, L. J., & Odlyzko, A. M.",
+    "year": 1981,
+    "title": "String overlaps, pattern matching, and nontransitive games",
+    "comment": "defines the correlation of two strings, a record of how one can overlap into the other, and applies it first to this game; by Odlyzko’s account below, it also has the details of how to find the best reply to a pattern of any length",
+    "source": "Journal of Combinatorial Theory, Series A",
+    "locator": "30(2), 183–208",
+    "doi": "10.1016/0097-3165(81)90005-4"
+  },
+  {
+    "kind": "primary",
+    "authors": "Odlyzko, A. M.",
+    "year": 1985,
+    "title": "Enumeration of strings",
+    "comment": "section 5.1 is about this game: how people first judge it, the average wait for a pattern, and the formula for the odds, which it credits to Conway",
+    "source": "Combinatorial Algorithms on Words",
+    "locator": "205–228",
+    "doi": "10.1007/978-3-642-82456-2_14"
+  }
+]

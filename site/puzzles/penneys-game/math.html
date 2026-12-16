@@ -1,0 +1,87 @@
+<p>The coin is fair, and its flips do not affect each other.</p>
+
+<h3>Each pattern is equally likely</h3>
+
+<p>Take any three flips in a row, such as the fifth, the sixth and the seventh. They match a given pattern when each of them falls the right way, so every pattern has probability</p>
+
+$$\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{8}$$
+
+<p>The game asks which of two patterns comes first. Three flips in a row share two with the next three, so the end of one pattern can be the start of another, and that is where the patterns differ.</p>
+
+<h3>HHT against THH</h3>
+
+<p>If the first two flips are HH, then THH can no longer win. It needs a tails, and the first tails after HH makes HHT. A tails comes at some point with probability $1$.</p>
+
+<p>If the first two flips are not HH, look at the first HH that comes later. HHT cannot come up before it. The flip just before that HH is a tails, or there would have been an HH one flip sooner. Those three flips are THH, and THH wins.</p>
+
+<p>So HHT wins exactly when the game starts with HH, which has probability $1/4$. THH wins with probability $3/4$.</p>
+
+<h3>HTT against HHT</h3>
+
+<p>This is the pair the page starts with. Both patterns begin with heads, so nothing happens until the first heads. Let $p$ be the probability that Bob’s HHT wins once that heads has come up.</p>
+
+<p>If the next flip is heads, the last two are HH. The next tails then makes HHT, and Bob wins for certain. If the next flip is tails, the last two are HT. One more tails makes HTT, and you win. A heads instead gives HTH, where only the last heads is of use to either of you, just as after the first one. So</p>
+
+$$\begin{aligned} p &= \frac{1}{2} \cdot 1 + \frac{1}{4} \cdot 0 + \frac{1}{4} \cdot p \\ &= \frac{1}{2} + \frac{p}{4} \end{aligned}$$
+
+<p>which gives $p = 2/3$. HTT wins with probability $1/3$.</p>
+
+<h3>How long a pattern takes</h3>
+
+<p>The waiting times, and then the odds for any pair, can be found with a row of gamblers. Before every flip a new gambler arrives, pays 1 coin, and bets that the coming flips will be the pattern $A$, letter by letter. Each right flip doubles what they have. After a wrong one they leave with nothing.</p>
+
+<p>Stop when $A$ comes up, after $N$ flips. The gamblers have paid $N$ coins. The gambler who arrived before the last three flips has won three times and holds $8$. The one who arrived before the last two holds $4$ if the last two letters of $A$ are also its first two. The one who arrived before the last flip holds $2$ if the last letter of $A$ is also its first. The others have nothing.</p>
+
+<p>To write this down, take two patterns $A$ and $B$ and define their leading number, $AB$. It is the sum of $2^{k-1}$ over every $k$ from $1$ to $3$ for which the last $k$ letters of $A$ are the first $k$ letters of $B$. For HTH with itself, $k = 1$ and $k = 3$ fit, so the leading number is $1 + 4 = 5$.</p>
+
+<p>The gamblers then hold $2 \cdot AA$ coins. Every bet is fair, so on average they get back what they paid:</p>
+
+$$E(N) = 2 \cdot AA$$
+
+<p>This is also true when the number of flips is not fixed in advance, because $N$ has a finite average and the gamblers together never hold more than $2 + 4 + 8$ coins. The average wait is 14 flips for HHH and TTT, 10 for HTH and THT, and 8 for the other four.</p>
+
+<p>The averages alone do not tell you who wins. HHT and THH both take 8 flips on average, and yet THH comes before HHT 3 times in 4.</p>
+
+<h3>The odds for any pair</h3>
+
+<p>Now stop when either $A$ or $B$ comes up. Write $a$ for the probability that $A$ is first and $b$ for the probability that $B$ is. Let the gamblers bet on $A$. If $A$ ends the game they hold $2 \cdot AA$, as before. If $B$ ends it, they hold $2 \cdot BA$, since a gambler still has coins when the last letters of $B$ are the first of $A$. So</p>
+
+$$E(N) = 2a \cdot AA + 2b \cdot BA$$
+
+<p>If they bet on $B$ instead, in the same game, then</p>
+
+$$E(N) = 2a \cdot AB + 2b \cdot BB$$
+
+<p>The two are equal, so</p>
+
+$$a \, (AA - AB) = b \, (BB - BA)$$
+
+<p>The odds that $B$ beats $A$ are $AA - AB$ to $BB - BA$. This is Conway’s rule.</p>
+
+<p>For $A$ = HTT and $B$ = HHT we have $AA = 4$, $AB = 0$, $BB = 4$ and $BA = 2$. The odds are $4$ to $2$ for Bob, which is the $2/3$ from before. The same numbers give the average number of flips in this game:</p>
+
+$$2 \cdot \frac{1}{3} \cdot 4 + 2 \cdot \frac{2}{3} \cdot 2 = \frac{16}{3}$$
+
+<h3>The best replies</h3>
+
+<p>With the rule you can work out all seven replies to each pattern and keep the best. There is one best reply every time:</p>
+
+<table class="adds replies">
+  <tr><th scope="col">You name</th><th scope="col">Bob replies</th><th scope="col">Bob wins</th></tr>
+  <tr><th scope="row">HHH</th><td>THH</td><td>7 in 8</td></tr>
+  <tr><th scope="row">HHT</th><td>THH</td><td>3 in 4</td></tr>
+  <tr><th scope="row">HTH</th><td>HHT</td><td>2 in 3</td></tr>
+  <tr><th scope="row">HTT</th><td>HHT</td><td>2 in 3</td></tr>
+  <tr><th scope="row">THH</th><td>TTH</td><td>2 in 3</td></tr>
+  <tr><th scope="row">THT</th><td>TTH</td><td>2 in 3</td></tr>
+  <tr><th scope="row">TTH</th><td>HTT</td><td>3 in 4</td></tr>
+  <tr><th scope="row">TTT</th><td>HTT</td><td>7 in 8</td></tr>
+</table>
+
+<p>Each reply is the opposite of your second flip, followed by your first two. The smallest number in the last column is 2 in 3, so whoever names first wins at most 1 time in 3.</p>
+
+<h3>The answer</h3>
+
+<p>Pattern $A$ comes up before pattern $B$ with probability</p>
+
+$$\frac{BB - BA}{(AA - AB) + (BB - BA)}$$

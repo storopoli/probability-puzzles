@@ -66,13 +66,14 @@ export function validateRefs(refs, slug) {
     check(ref.kind === "primary", `${at}.kind must be "wikipedia" or "primary"`);
     check(isText(ref.authors) && isText(ref.source), `${at} needs authors and source`);
     check(Number.isInteger(ref.year), `${at}.year must be a number`);
+    // A source that is not online says so, and says where it is in print.
+    const isPrintOnly = ref.online === false && !ref.doi && !ref.url && isText(ref.locator);
     check(
-      /^10\.\d{4,9}\/\S+$/.test(ref.doi ?? "") || /^https:\/\//.test(ref.url ?? ""),
+      isPrintOnly || /^10\.\d{4,9}\/\S+$/.test(ref.doi ?? "") || /^https:\/\//.test(ref.url ?? ""),
       `${at} needs a DOI or an https URL`,
     );
   }
-  for (const kind of ["wikipedia", "primary"]) {
-    check(refs.some((ref) => ref.kind === kind), `${where} has no ${kind} entry`);
-  }
+  check(refs.some((ref) => ref.kind === "wikipedia"), `${where} has no wikipedia entry`);
+  check(refs.some((ref) => ref.kind === "primary" && ref.online !== false), `${where} has no primary entry`);
   return refs;
 }

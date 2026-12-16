@@ -1,0 +1,19 @@
+{
+  "slug": "penneys-game",
+  "title": "Penney’s game",
+  "published": true,
+  "question": "You name three flips of a fair coin, such as heads, heads, tails. Bob sees them and names his own. The first pattern to come up wins. You both choose as well as you can. How often do you win?",
+  "summary": "Name three coin flips before Bob does. Is it good to go first?",
+  "guess": {
+    "prompt": "If you both choose as well as you can, how often do you win?",
+    "options": [
+      { "num": 1, "den": 3 },
+      { "num": 1, "den": 2 },
+      { "num": 2, "den": 3 }
+    ]
+  },
+  "params": {
+    "you": { "values": ["HHH", "HHT", "HTH", "HTT", "THH", "THT", "TTH", "TTT"], "initial": "HTT" },
+    "first": { "values": ["you", "bob"], "initial": "you" }
+  }
+}

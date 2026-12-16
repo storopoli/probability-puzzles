@@ -157,13 +157,12 @@ export function dotRow(caption, field) {
 
 /**
  * A stacked fraction, such as 2 over 3, that is read out as "2 in 3". One
- * without a denominator is a count, such as 1,042, with its unit under it.
- * An answer that is no number is given in words.
+ * without a denominator is a count, such as 1,042. Either can have a unit
+ * under it. An answer that is no number is given in words.
  */
 export function fraction({ num, den, unit, words }, format = String) {
-  if (!den) {
-    return `<span class="fraction">${words ?? format(num)}</span>${unit ? ` <span class="about">${unit}</span>` : ""}`;
-  }
+  const under = unit ? ` <span class="about">${unit}</span>` : "";
+  if (!den) return `<span class="fraction">${words ?? format(num)}</span>${under}`;
   const [top, bottom] = [format(num), format(den)];
-  return `<span class="fraction" role="img" aria-label="${top} in ${bottom}"><span>${top}</span><span>${bottom}</span></span>`;
+  return `<span class="fraction" role="img" aria-label="${top} in ${bottom}"><span>${top}</span><span>${bottom}</span></span>${under}`;
 }
