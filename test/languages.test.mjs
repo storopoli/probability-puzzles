@@ -39,7 +39,12 @@ const SAME_WORDS = new Set([
   "chance", "editor", "github", "link", "total", "problem", "ante", "chances", "serve", "define",
   "some", "zero", "capture", "compare", "envelopes", "envelope", "site", "decide", "beta",
   "binomial",
+  // The owner's choice: Brazilians who program say "seed", and not "semente".
+  "seed",
 ]);
+
+/** The shared texts whose English word the Portuguese one keeps: "Seed aleatória". */
+const KEPT_TEXTS = new Set(["seed"]);
 
 /**
  * Numbers that only one language writes in digits, by the place they are in,
@@ -295,6 +300,7 @@ describe("the two editions", () => {
       const head = (html) => [html.match(/<title>(.*?)<\/title>/)[1], ...attributes(html, "content").slice(2)].join(" ");
       const text = textOf(bodyOf(pt));
       for (const [name, sentence] of leaves(english).filter(([, one]) => typeof one === "string")) {
+        if (KEPT_TEXTS.has(name)) continue;
         assert.ok(!text.includes(sentence), `${page} says "${sentence}" (${name})`);
       }
       const mine = wordsOf(bodyOf(en));

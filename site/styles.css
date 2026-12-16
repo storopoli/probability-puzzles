@@ -2694,6 +2694,12 @@ h2[tabindex] {
   margin: 0;
 }
 
+/* "não simulou" is wider than "not played", and keeps clear of the bites in
+   the sides of its ticket. */
+:lang(pt) .fractions dd {
+  font-size: 0.9375rem;
+}
+
 /* A long run said roughly, under its fraction: about 2 in 3. */
 .about {
   font-size: 0.9375rem;
