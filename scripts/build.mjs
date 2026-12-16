@@ -90,9 +90,10 @@ export function renderReference(ref) {
   return `<li>${escapeHtml(ref.authors)} (${ref.year}). ${link}${comment}. <i>${escapeHtml(ref.source)}</i>${locator}.</li>`;
 }
 
-// A guess is a fraction, or a count when it has no denominator.
+// A guess is a fraction, or a count when it has no denominator. A count can
+// have a label for its ticket, such as "25%".
 const optionValue = ({ num, den }) => (den ? `${num}-${den}` : `${num}`);
-const optionLabel = ({ num, den }) => (den ? `${num} in ${den}` : formatNumber(num));
+const optionLabel = ({ num, den, label }) => label ?? (den ? `${num} in ${den}` : formatNumber(num));
 
 const round = (x) => Number(x.toFixed(1));
 

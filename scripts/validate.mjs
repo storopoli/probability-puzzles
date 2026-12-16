@@ -35,7 +35,9 @@ export function validatePuzzle(puzzle, slug) {
   check(Array.isArray(options) && options.length >= 2, `${where}: guess.options needs two or more`);
   const isFraction = ({ num, den }) =>
     Number.isInteger(num) && Number.isInteger(den) && num >= 0 && num <= den && den > 0;
-  const isCount = (option) => Number.isInteger(option.num) && option.num > 0 && !("den" in option);
+  // A count starts at 1, unless the ticket has words of its own, such as "0%".
+  const isCount = (option) =>
+    Number.isInteger(option.num) && option.num >= (isText(option.label) ? 0 : 1) && !("den" in option);
   check(
     options.every(isFraction) || options.every(isCount),
     `${where}: the guess options must all be fractions from 0 to 1, or all be counts`,

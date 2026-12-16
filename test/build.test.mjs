@@ -339,6 +339,8 @@ describe("validation", () => {
     assert.throws(broken({ guess: { prompt: "x", options: [{ num: 140 }, { num: 1, den: 2 }] } }), /all be counts/);
     assert.throws(broken({ guess: { prompt: "x", options: [{ num: 140 }, { num: 0 }] } }), /all be counts/);
     broken({ guess: { prompt: "x", options: [{ num: 140 }, { num: 1000 }] } })();
+    broken({ guess: { prompt: "x", options: [{ num: 0, label: "0%" }, { num: 25, label: "25%" }] } })();
+    assert.throws(broken({ guess: { prompt: "x", options: [{ num: 0, label: "" }, { num: 25 }] } }), /all be counts/);
     assert.throws(broken({ params: { host: { values: ["a"], initial: "b" } } }), /params\.host/);
     assert.throws(broken({ params: { size: { min: 5, max: 9, initial: 4 } } }), /params\.size/);
     assert.throws(broken({ params: { seed: { values: ["a"], initial: "a" } } }), /reserved/);

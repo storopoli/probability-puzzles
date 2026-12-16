@@ -60,7 +60,7 @@ Nothing else needs to change.
 
 | File | What it holds |
 |---|---|
-| `puzzle.json` | Title, question (at most 40 words), guess (fractions, or counts without a `den`), parameters, `published` |
+| `puzzle.json` | Title, question (at most 40 words), guess (fractions, or counts without a `den`, which may have a `label`), parameters, `published` |
 | `page.html` | The parts of the page, each after a `<!-- name -->` comment: `art`, `emblem`, `stage`, `static`, `answer`, `changed-answer`, `rules` |
 | `math.html` | The derivation, with LaTeX between `$…$` and `$$…$$` |
 | `refs.json` | A Wikipedia article and at least one primary source with a DOI or a URL. A source that is only in print takes `"online": false` and a `locator` |
