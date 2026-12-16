@@ -43,9 +43,11 @@ words: every claim, number and name stays, and none is added.
 | rules | regras | "Mude as regras" |
 | answer | resposta | |
 | exact | exato | |
+| game (of chance) | jogo | "Jogar 1.000 vezes", "Jogar mais 1.000" |
+| game, run by a plan | o plano joga | |
 | skip to the result | pular para o fim | |
 | start over | recomeçar | |
-| stall, booth | never on the page | |
+| "in the stall" | nesta página, desta página | The stall itself is never named |
 
 ## Probability
 
@@ -62,14 +64,45 @@ words: every claim, number and name stays, and none is added.
 | to favour | favorecer, pesar a favor de | |
 | evidence | evidência | |
 | independent | independentes | |
-| toss of a coin | jogar uma moeda | |
+| toss of a coin | jogar uma moeda | One flip is "uma jogada" |
+| fair coin | moeda honesta | |
+| biased coin | moeda viciada | |
 | heads, tails | cara, coroa | On the page and in formulas, C stands for cara (heads) and K for coroa (tails); H and T stay in the code and in the address |
 | match (birthdays) | coincidência | "coincidir" for the verb |
 | pair | par | |
+| pattern (of flips) | sequência | Penney's game |
+| to draw (a ball) | sortear | One draw is "um sorteio" |
+| cycle, loop | ciclo | The prisoners' boxes, and the patterns that beat each other |
+| clue | pista | Boy or girl: "a pista vale" |
+| gap (between numbers) | intervalo | |
+| rule of thumb | regra prática | |
+| unbiased | não viesada | Of a rule |
+| exchangeable | permutáveis | |
 | room | sala | |
 | if, otherwise (in a formula) | se, caso contrário | |
 | back of an envelope | conta de padaria | |
 | tempting answer | resposta tentadora | |
+
+## Money, games and things
+
+| English | Portuguese | Note |
+|---|---|---|
+| coins (money) | moedas | |
+| the house, the bank | a banca | Gambler's ruin and St. Petersburg |
+| to go broke | quebrar | |
+| ahead, behind | a mais, a menos | Or "ganhado", "perdido" |
+| to keep, to swap | ficar, trocar | Monty Hall and the two envelopes |
+| sticker, duplicate | figurinha, repetida | |
+| pack, space in the album | pacotinho, espaço | |
+| to hire, to pass over | contratar, dispensar | |
+| candidate | candidato | |
+| to go free | sair livre | |
+| try | tentativa | |
+| serial number | número de série | |
+| raid | incursão | |
+| largest (number) | o maior | |
+
+In formulas, M stands for menino (boy) and F for menina (girl).
 
 ## People and papers
 
@@ -80,7 +113,8 @@ the Portuguese one if there is one, or else the English one, with
 
 ## Names of the puzzles
 
-The first two are in use. The others are suggestions.
+All of them are in use. "Problema da secretária" is the name that Portuguese
+readers know and search for; the page itself speaks of "candidatos".
 
 | English | Portuguese |
 |---|---|

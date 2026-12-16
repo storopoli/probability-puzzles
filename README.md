@@ -17,8 +17,8 @@ album, gambler's ruin, Penney's game, the 100 prisoners, the secretary problem,
 the German tank problem, the two envelopes, Pólya's urn and the St. Petersburg
 paradox. [`puzzles.json`](puzzles.json) has the order of the site.
 
-The site is in English, and in Brazilian Portuguese under `/pt/`. Two puzzles
-have their Portuguese page so far: Monty Hall and the birthday problem.
+The site is in English, and in Brazilian Portuguese under `/pt/`. All twelve
+puzzles are in both languages.
 
 ## Development
 
@@ -80,8 +80,9 @@ run, so that a shared link keeps showing the same run.
 
 ## Translating a puzzle
 
-The Portuguese of a puzzle is five files beside the English ones. The build
-lists the puzzle under `/pt/` when all five are there.
+The Portuguese of a puzzle is five files beside the English ones, and a sixth
+if it has a `static.en.mjs`. The build lists the puzzle under `/pt/` when all of
+them are there.
 
 | File | What it holds |
 |---|---|
@@ -96,7 +97,7 @@ lists the puzzle under `/pt/` when all five are there.
 
 Everything else is written once. The build copies each module that uses words
 into `dist/pt/` and points its imports at the Portuguese ones; a module without
-words, such as a simulator, is the same file for both languages, so a seed
+words, such as most simulators, is the same file for both languages, so a seed
 gives the same run in both. A word that a reader sees therefore belongs in
 `strings.en.js`, and not in `view.js` or `sim.js`. Words that are only in what
 the build draws belong in `static.en.mjs`, so that they take no room in a

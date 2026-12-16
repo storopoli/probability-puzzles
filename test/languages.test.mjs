@@ -142,8 +142,7 @@ describe("a translation", () => {
     }
   });
 
-  // Part two of the translation: take the `todo` away when all twelve are done.
-  it("is there for every published puzzle", { todo: "some puzzles wait for part two" }, () => {
+  it("is there for every published puzzle", () => {
     assert.deepEqual(PUBLISHED.filter((slug) => !TRANSLATED.includes(slug)), []);
   });
 
