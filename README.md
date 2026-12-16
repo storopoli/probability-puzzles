@@ -13,10 +13,9 @@ third-party requests. Without JavaScript, every page is a complete illustrated
 article.
 
 Boy or girl, Monty Hall, the birthday problem, the sticker album, gambler's ruin,
-the 100 prisoners, the secretary problem, Pólya's urn and the St. Petersburg paradox
-are ready. The others
-are added one at a time, and [`puzzles.json`](puzzles.json) has the order of the
-site.
+Penney's game, the 100 prisoners, the secretary problem, Pólya's urn and the
+St. Petersburg paradox are ready. The others are added one at a time, and
+[`puzzles.json`](puzzles.json) has the order of the site.
 
 ## Development
 
