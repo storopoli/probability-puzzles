@@ -1,6 +1,6 @@
 {
   "title": "Urna de Pólya",
-  "question": "Uma urna tem uma bola rosa e uma amarela. Sorteie uma, devolva-a e acrescente mais uma da mesma cor. Pare com 100 bolas. Qual é a chance de pelo menos 75 serem rosa?",
+  "question": "Uma urna tem uma bola rosa e uma amarela. Sorteie uma, devolva e acrescente mais uma da mesma cor. Pare com 100 bolas. Qual é a chance de pelo menos 75 serem rosa?",
   "summary": "Sorteie uma bola e acrescente outra igual. Uma cor toma conta?",
   "guess": {
     "prompt": "Com que frequência 75 ou mais são rosa?"
