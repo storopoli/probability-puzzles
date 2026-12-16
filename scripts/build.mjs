@@ -77,8 +77,9 @@ export function renderMath(source) {
 }
 
 export function renderReference(ref) {
-  const url = escapeHtml(ref.doi ? `https://doi.org/${ref.doi}` : ref.url);
-  const link = `<a href="${url}">${escapeHtml(ref.title)}</a>`;
+  const url = ref.doi ? `https://doi.org/${ref.doi}` : ref.url;
+  const title = escapeHtml(ref.title);
+  const link = url ? `<a href="${escapeHtml(url)}">${title}</a>` : title;
   if (ref.kind === "wikipedia") return `<li>${strings.wikipedia}: ${link}.</li>`;
   const comment = ref.comment ? ` (${escapeHtml(ref.comment)})` : "";
   const locator = ref.locator ? ` ${escapeHtml(ref.locator)}` : "";

@@ -6,10 +6,20 @@
   },
   {
     "kind": "primary",
+    "authors": "Penney, W.",
+    "year": 1969,
+    "title": "Problem 95: Penney-Ante",
+    "comment": "where Penney set out his game, by Odlyzko’s account below; it is not online",
+    "source": "Journal of Recreational Mathematics",
+    "locator": "2, 241",
+    "online": false
+  },
+  {
+    "kind": "primary",
     "authors": "Guibas, L. J., & Odlyzko, A. M.",
     "year": 1981,
     "title": "String overlaps, pattern matching, and nontransitive games",
-    "comment": "by Odlyzko’s account below, it has the details of how to find the best reply to a pattern of any length",
+    "comment": "defines the correlation of two strings, a record of how one can overlap into the other, and applies it first to this game; by Odlyzko’s account below, it also has the details of how to find the best reply to a pattern of any length",
     "source": "Journal of Combinatorial Theory, Series A",
     "locator": "30(2), 183–208",
     "doi": "10.1016/0097-3165(81)90005-4"

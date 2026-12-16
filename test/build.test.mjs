@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, posix } from "node:path";
 import { after, before, describe, it } from "node:test";
 
-import { build, fill, precacheList, renderMath, splitParts } from "../scripts/build.mjs";
+import { build, fill, precacheList, renderMath, renderReference, splitParts } from "../scripts/build.mjs";
 import { validateOrder, validatePuzzle, validateRefs } from "../scripts/validate.mjs";
 import { assertWellFormed, attributes } from "./markup.mjs";
 
@@ -336,5 +336,17 @@ describe("validation", () => {
     assert.throws(() => validateRefs(refs.slice(0, 1), "x"), /no primary/);
     assert.throws(() => validateRefs(refs.slice(1), "x"), /no wikipedia/);
     assert.throws(() => validateRefs([refs[0], { ...refs[1], doi: "nope" }], "x"), /DOI or an https URL/);
+  });
+
+  it("takes a source that is only in print, beside one that can be found", () => {
+    const { doi, ...printed } = { ...refs[1], online: false, locator: "2, 241" };
+    assert.ok(doi);
+    validateRefs([...refs, printed], "x");
+    assert.throws(() => validateRefs([refs[0], printed], "x"), /no primary/);
+    assert.throws(() => validateRefs([...refs, { ...printed, online: true }], "x"), /DOI or an https URL/);
+    assert.throws(() => validateRefs([...refs, { ...printed, locator: undefined }], "x"), /DOI or an https URL/);
+    assert.throws(() => validateRefs([...refs, { ...printed, doi: "nope" }], "x"), /DOI or an https URL/);
+    assert.doesNotMatch(renderReference(printed), /<a /);
+    assert.match(renderReference(refs[1]), /<a href="https:\/\/doi\.org\//);
   });
 });
