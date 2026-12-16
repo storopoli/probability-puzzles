@@ -1,0 +1,8 @@
+{
+  "title": "100 prisioneiros",
+  "question": "100 caixas escondem os números de 100 prisioneiros. Um por vez, cada um abre 50 para achar o seu. Podem combinar um plano antes, mas depois não conversam. Se todos acharem, todos saem livres. Eles têm alguma chance?",
+  "summary": "100 caixas, 50 tentativas para cada um. Será que todos acham o seu número?",
+  "guess": {
+    "prompt": "Com que frequência todos saem livres?"
+  }
+}

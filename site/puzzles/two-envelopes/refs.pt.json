@@ -1,0 +1,12 @@
+{
+  "wikipedia": {
+    "title": "Two envelopes problem",
+    "url": "https://en.wikipedia.org/wiki/Two_envelopes_problem",
+    "comment": "em inglês"
+  },
+  "notes": {
+    "10.1257/jep.3.1.171": "leitura gratuita; percorre as soluções que os leitores mandaram, e traz as gravatas, o maior valor e maneiras de encher os envelopes sem um maior valor",
+    "10.1093/analys/55.1.6": "segundo o relato de Chalmers mais abaixo, mostra que trocar pode parecer melhor com qualquer valor quando a média é infinita",
+    "10.1093/analys/62.2.155": "três páginas, leitura gratuita no site do autor; enche cada envelope com um jogo de São Petersburgo, para mostrar onde o argumento falha quando a média é infinita"
+  }
+}

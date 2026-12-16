@@ -1,25 +1,27 @@
-// Builds dist/ from site/: fills in the templates, turns LaTeX into MathML,
-// and lists every file for the service worker. Scripts, styles and fonts are
-// copied as they were written.
+// Builds dist/ from site/: fills in the templates in each language, turns
+// LaTeX into MathML, and lists every file for the service worker. Scripts,
+// styles and fonts are copied as they were written; languages.mjs says how
+// the scripts get their Portuguese words.
 
 import { createHash } from "node:crypto";
 import {
   cpSync,
   existsSync,
   mkdirSync,
-  readdirSync,
+  mkdtempSync,
   readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { dirname, join, posix, resolve } from "node:path";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import temml from "temml";
 
-import { fraction } from "../site/lib/charts.js";
-import { formatNumber, strings } from "../site/strings.en.js";
-import { validateOrder, validatePuzzle, validateRefs } from "./validate.mjs";
+import { strings as english } from "../site/strings.en.js";
+import { ENGLISH, listFiles, missingFrom, moduleGraph, PORTUGUESE, stagePortuguese } from "./languages.mjs";
+import { translateParts, translatePuzzle, translateRefs, validateOrder, validatePuzzle, validateRefs } from "./validate.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const SITE = join(ROOT, "site");
@@ -27,8 +29,9 @@ const SITE = join(ROOT, "site");
 const CSP =
   "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";
 
-// Sources that the browser never asks for.
-const NOT_COPIED = /\.(html|json|mjs|md)$/;
+// Sources that the browser never asks for. The Portuguese words are sources
+// too: what the browser gets is their copy under pt/.
+const NOT_COPIED = /\.(html|json|mjs|md|pt\.js)$/;
 const COPIED_ANYWAY = new Set(["manifest.json"]);
 
 // Left out of the list for offline reading: the worker itself, the stylesheet
@@ -65,12 +68,17 @@ export function splitParts(source) {
   return parts;
 }
 
-/** LaTeX between $…$ and $$…$$ becomes MathML; a mistake throws. */
-export function renderMath(source) {
+/**
+ * LaTeX between $…$ and $$…$$ becomes MathML; a mistake throws. Formulas are
+ * written with the marks of English, 0.493, in every language: `number` turns
+ * them into those of the page.
+ */
+export function renderMath(source, number = ENGLISH.number) {
   const toMathml = (latex, displayMode) =>
     temml
       .renderToString(latex.trim(), { displayMode, throwOnError: true })
-      .replace(/ (?:style|class)="[^"]*"/g, "");
+      .replace(/ (?:style|class)="[^"]*"/g, "")
+      .replace(/(?<=<mn>)[^<]+/g, number);
   return source
     .replace(/\$\$([^$]+)\$\$/g, (_, latex) => `<div class="math-block">${toMathml(latex, true)}</div>`)
     .replace(/(\(?)\$([^$]+)\$([,.;:)]*)/g, (_, open, latex, marks) => {
@@ -80,12 +88,12 @@ export function renderMath(source) {
     });
 }
 
-export function renderReference(ref) {
+export function renderReference(ref, strings = english) {
   const url = ref.doi ? `https://doi.org/${ref.doi}` : ref.url;
   const title = escapeHtml(ref.title);
   const link = url ? `<a href="${escapeHtml(url)}">${title}</a>` : title;
-  if (ref.kind === "wikipedia") return `<li>${strings.wikipedia}: ${link}.</li>`;
   const comment = ref.comment ? ` (${escapeHtml(ref.comment)})` : "";
+  if (ref.kind === "wikipedia") return `<li>${strings.wikipedia}: ${link}${comment}.</li>`;
   const locator = ref.locator ? ` ${escapeHtml(ref.locator)}` : "";
   return `<li>${escapeHtml(ref.authors)} (${ref.year}). ${link}${comment}. <i>${escapeHtml(ref.source)}</i>${locator}.</li>`;
 }
@@ -93,7 +101,8 @@ export function renderReference(ref) {
 // A guess is a fraction, or a count when it has no denominator. A count can
 // have a label for its ticket, such as "25%".
 const optionValue = ({ num, den }) => (den ? `${num}-${den}` : `${num}`);
-const optionLabel = ({ num, den, label }) => label ?? (den ? `${num} in ${den}` : formatNumber(num));
+const optionLabel = ({ num, den, label }, { strings, formatNumber }) =>
+  label ?? (den ? strings.ratio(num, den) : formatNumber(num));
 
 const round = (x) => Number(x.toFixed(1));
 
@@ -161,7 +170,7 @@ function renderAwning(stripes = 11) {
 
 const AWNING = renderAwning();
 
-function renderPlayer() {
+function renderPlayer(strings) {
   return `<div class="controls">
     <button type="button" class="pink-key" data-action="play"></button>
     <button type="button" class="quiet" data-action="skip">${strings.skipToResult}</button>
@@ -169,19 +178,59 @@ function renderPlayer() {
   </div>`;
 }
 
-/** Every module a script loads, found by following its imports. */
-export function moduleGraph(entry, found = new Set()) {
-  if (found.has(entry)) return found;
-  found.add(entry);
-  for (const [, path] of read(SITE, entry).matchAll(/^(?:import|\}).* from "(\.[^"]+)";$/gm)) {
-    moduleGraph(posix.join(posix.dirname(entry), path), found);
-  }
-  return found;
+/**
+ * The flags of the two languages, cut along the diagonal of one button: the
+ * United States above the cut, with its stars in their corner, and Brazil
+ * below it, on a ground that hides the stripes when Brazil is pale. Each flag has a tick, and styles.css shows the tick of the page's
+ * own language and makes the other flag pale.
+ */
+const FLAGS = `<svg class="flags" viewBox="0 0 26 18" aria-hidden="true"><clipPath id="flags-frame"><rect width="26" height="18" rx="3"/></clipPath><clipPath id="flags-cut"><path d="M26 0V18H0Z"/></clipPath><g clip-path="url(#flags-frame)"><g class="us"><path class="snow" d="M0 0H26V18H0Z"/><path class="red" d="M0 0H26V2.57H0ZM0 5.14H26V7.71H0ZM0 10.29H26V12.86H0ZM0 15.43H26V18H0Z"/><path class="navy" d="M0 0H11V10.29H0Z"/><path class="dots" d="${[
+  [2.7, 2.6],
+  [5.6, 2.6],
+  [8.5, 2.6],
+  [4.15, 5.2],
+  [7.05, 5.2],
+  [2.7, 7.8],
+  [5.6, 7.8],
+  [8.5, 7.8],
+]
+  .map(([x, y]) => `M${x} ${y}h.01`)
+  .join("")}"/></g><g clip-path="url(#flags-cut)"><path class="ground" d="M0 0H26V18H0Z"/><g class="br"><path class="green" d="M0 0H26V18H0Z"/><path class="gold" d="M2.2 9L13 1.5L23.8 9L13 16.5Z"/><circle class="globe" cx="13" cy="9" r="4.1"/><path class="band" d="M8.96 8.29A8 8 0 0 1 16.72 10.73"/></g></g><path class="cut" d="M0 18L26 0"/></g>${[
+  ["us-tick", -0.6, -0.6],
+  ["br-tick", 26.6, 18.6],
+]
+  .map(
+    ([flag, x, y]) =>
+      `<g class="tick ${flag}" transform="translate(${x} ${y})"><circle r="3"/><path d="M-1.4 .1L-.4 1.1L1.4-1"/></g>`,
+  )
+  .join("")}</svg>`;
+
+/**
+ * One button for both languages. Their names are there for a screen reader,
+ * English first, with the page's own marked and the other as the link, which
+ * covers the button; what shows is the two flags.
+ *
+ * @param {object} edition the language of the page
+ * @param {string} href the same page in the other language
+ * @param {boolean} [isTwin] whether that page is the same puzzle, so that
+ *   page.js gives the link the seed, the rules and the guess
+ */
+function renderLanguages({ strings, tag }, href, isTwin = false) {
+  const names = [ENGLISH, PORTUGUESE].map((language) =>
+    language.tag === tag
+      ? `<span lang="${tag}" aria-current="true">${language.name}</span>`
+      : `<a${isTwin ? ' id="twin"' : ""} href="${href}" lang="${language.tag}" hreflang="${language.tag}">${language.name}</a>`,
+  );
+  return `<nav class="languages" aria-label="${strings.language}">${names.join("")}${FLAGS}</nav>`;
 }
 
-/** The <head> of a page that sits `up` from the root: "./" or "../". */
-function renderHead({ title, description, up, entry }) {
-  const modules = ["lib/boot.js", ...moduleGraph(entry)].slice(1);
+/**
+ * The <head> of a page that sits `up` from the root: "./" or "../".
+ *
+ * @param {Iterable<string>} page.modules what its script loads
+ * @param {{ tag: string, href: string }} [page.other] the page in the other language
+ */
+function renderHead({ title, description, up, modules, other }) {
   return `<meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -199,50 +248,81 @@ function renderHead({ title, description, up, entry }) {
 <link rel="icon" type="image/svg+xml" href="${up}icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="${up}favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="${up}apple-touch-icon.png">
-<link rel="manifest" href="${up}manifest.json">
+<link rel="manifest" href="${up}manifest.json">${
+    other ? `\n<link rel="alternate" hreflang="${other.tag}" href="${other.href}">` : ""
+  }
 <script type="module" src="${up}lib/boot.js"></script>
-${modules.map((path) => `<link rel="modulepreload" href="${up}${path}">`).join("\n")}`;
+${[...modules].map((path) => `<link rel="modulepreload" href="${up}${path}">`).join("\n")}`;
 }
 
-/** Everything in a puzzle's folder, checked. */
-export async function loadPuzzle(slug) {
+/**
+ * A language with its words, and the helpers that use them. They are imported
+ * from `root`: the sources for English, the staged copies for Portuguese.
+ */
+async function loadEdition(language, root) {
+  const load = (path) => import(pathToFileURL(join(root, language.folder, path)).href);
+  const { formatNumber, strings } = await load(`strings.${language.code}.js`);
+  const { fraction } = await load("lib/charts.js");
+  return { ...language, root, load, formatNumber, strings, fraction };
+}
+
+/** Everything in a puzzle's folder, checked, in one language. */
+async function loadPuzzle(slug, edition) {
   const folder = join(SITE, "puzzles", slug);
   const puzzle = validatePuzzle(readJson(folder, "puzzle.json"), slug);
-  const { staticParts } = await import(pathToFileURL(join(folder, "static.mjs")).href);
+  const parts = splitParts(read(folder, "page.html"));
+  const refs = validateRefs(readJson(folder, "refs.json"), slug);
+  const { staticParts } = await edition.load(`puzzles/${slug}/static.mjs`);
+  const common = { static: staticParts() };
+  if (edition.code === "en") {
+    return { ...puzzle, ...common, parts, math: renderMath(read(folder, "math.html")), refs };
+  }
   return {
-    ...puzzle,
-    parts: splitParts(read(folder, "page.html")),
-    static: staticParts(),
-    math: renderMath(read(folder, "math.html")),
-    refs: validateRefs(readJson(folder, "refs.json"), slug),
+    ...translatePuzzle(puzzle, readJson(folder, "puzzle.pt.json")),
+    ...common,
+    parts: translateParts(parts, splitParts(read(folder, "page.pt.html")), slug),
+    math: renderMath(read(folder, "math.pt.html"), edition.number),
+    refs: translateRefs(refs, readJson(folder, "refs.pt.json"), slug),
   };
 }
 
-function renderPuzzle(puzzle, previous, next) {
-  const { parts } = puzzle;
-  const slots = { ...puzzle.static, player: renderPlayer() };
+/**
+ * @param {object} edition the language of the page
+ * @param {object} other the other language
+ * @param {boolean} hasTwin whether the puzzle has a page in the other language
+ */
+function renderPuzzle(puzzle, { previous, next, edition, other, hasTwin }) {
+  const { strings, formatNumber, fraction } = edition;
+  const { parts, slug } = puzzle;
+  const up = `../${edition.folder && "../"}`;
+  // Until a puzzle is translated, its button goes to the other landing page.
+  const otherPage = `${up}${other.folder}${hasTwin ? `${slug}/` : ""}`;
+  const slots = { ...puzzle.static, player: renderPlayer(strings) };
   const part = (name) => fill(parts[name] ?? "", slots);
   const options = puzzle.guess.options.map(
     (option) =>
-      `<label class="choice"><input type="radio" name="guess" value="${optionValue(option)}"><span class="option">${optionLabel(option)}</span></label>`,
+      `<label class="choice"><input type="radio" name="guess" value="${optionValue(option)}"><span class="option">${optionLabel(option, edition)}</span></label>`,
   );
   const neighbours = [
     [strings.previous, previous],
     [strings.next, next],
   ]
-    .filter(([, other]) => other)
+    .filter(([, puzzle]) => puzzle)
     .map(([label, { slug, title }]) => `<a href="../${slug}/">${label}: ${escapeHtml(title)}</a>`);
 
   return fill(read(SITE, "template.html"), {
     t: strings,
-    slug: puzzle.slug,
+    lang: edition.tag,
+    entry: `../${edition.folder}puzzles/${slug}/main.js`,
     params: escapeHtml(JSON.stringify(puzzle.params)),
     head: renderHead({
       title: `${puzzle.title} | ${strings.siteName}`,
       description: puzzle.question,
-      up: "../",
-      entry: `puzzles/${puzzle.slug}/main.js`,
+      up,
+      modules: moduleGraph(edition.root, `${edition.folder}puzzles/${slug}/main.js`),
+      other: hasTwin && { tag: other.tag, href: otherPage },
     }),
+    languages: renderLanguages(edition, otherPage, hasTwin),
     mark: MARK,
     stars: STARS,
     awning: AWNING,
@@ -260,16 +340,19 @@ function renderPuzzle(puzzle, previous, next) {
     },
     rules: part("rules"),
     math: puzzle.math.trim(),
-    references: puzzle.refs.map(renderReference).join("\n"),
+    references: puzzle.refs.map((ref) => renderReference(ref, strings)).join("\n"),
     neighbours: neighbours.length ? `<nav class="neighbours">${neighbours.join("")}</nav>` : "",
   });
 }
 
-function renderHome(puzzles) {
+function renderHome(puzzles, edition, other) {
+  const { strings } = edition;
+  const up = edition.folder ? "../" : "./";
+  const otherPage = `${up}${other.folder}`;
   const today = puzzles.map(({ slug, question, guess }, i) => {
     const options = guess.options.map(
       (option) =>
-        `<a class="option" href="./${slug}/?guess=${optionValue(option)}">${optionLabel(option)}</a>`,
+        `<a class="option" href="./${slug}/?guess=${optionValue(option)}">${optionLabel(option, edition)}</a>`,
     );
     return `  <div data-today${i === 0 ? "" : " hidden"}>
     <p class="question">${escapeHtml(question)}</p>
@@ -283,6 +366,8 @@ function renderHome(puzzles) {
   );
   return fill(read(SITE, "index.html"), {
     t: strings,
+    lang: edition.tag,
+    languages: renderLanguages(edition, otherPage),
     mark: MARK,
     stars: STARS,
     wheel: WHEEL,
@@ -290,8 +375,9 @@ function renderHome(puzzles) {
     head: renderHead({
       title: strings.siteName,
       description: strings.siteDescription,
-      up: "./",
-      entry: "home.js",
+      up,
+      modules: moduleGraph(SITE, "home.js"),
+      other: { tag: other.tag, href: otherPage },
     }),
     today: today.join("\n"),
     puzzles: list.join("\n"),
@@ -300,27 +386,30 @@ function renderHome(puzzles) {
 
 /**
  * GitHub Pages serves 404.html at the address that was missing, which may be
- * /typo or /typo/, so the page asks for each file at both depths.
+ * /typo, /typo/ or /pt/typo/, so the page asks for each file at three depths.
+ * It is one file for both languages: it is written in English, has the
+ * Portuguese next to it, and not-found.js picks by the address.
  */
-function renderNotFound() {
+function renderNotFound(edition, portuguese) {
+  const { strings } = edition;
   const head = renderHead({
     title: strings.notFoundTitle,
     description: strings.notFound,
     up: "./",
-    entry: "not-found.js",
+    modules: moduleGraph(SITE, "not-found.js"),
   });
-  const oneDeeper = `<link rel="stylesheet" href="../styles.css">
-<script type="module" src="../lib/boot.js"></script>`;
+  const deeper = ["../", "../../"].map((up) => `<link rel="stylesheet" href="${up}styles.css">
+<script type="module" src="${up}lib/boot.js"></script>`);
   // Whoever opens a door with nothing behind it gets the goat of Monty Hall.
   const { art } = splitParts(read(SITE, "puzzles/monty-hall/page.html"));
-  return fill(read(SITE, "404.html"), { t: strings, art, head: `${head}\n${oneDeeper}` });
+  return fill(read(SITE, "404.html"), {
+    t: strings,
+    pt: portuguese.strings,
+    languages: renderLanguages(edition, `./${portuguese.folder}`),
+    art,
+    head: [head, ...deeper].join("\n"),
+  });
 }
-
-const listFiles = (folder) =>
-  readdirSync(folder, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile())
-    .map((entry) => posix.relative(folder, posix.join(entry.parentPath, entry.name)))
-    .sort();
 
 /** What the service worker keeps: pages by their address, not index.html. */
 export function precacheList(files) {
@@ -349,28 +438,47 @@ function renderServiceWorker(dist, files) {
 export async function build(dist = join(ROOT, "dist")) {
   const order = validateOrder(readJson(ROOT, "puzzles.json"));
   const started = order.filter((slug) => existsSync(join(SITE, "puzzles", slug)));
-  const puzzles = (await Promise.all(started.map(loadPuzzle))).filter(
-    ({ published }) => published,
-  );
-  const unpublished = started.filter((slug) => !puzzles.some((puzzle) => puzzle.slug === slug));
+  const translated = started.filter((slug) => !missingFrom(join(SITE, "puzzles", slug)).length);
+  const stage = mkdtempSync(join(tmpdir(), "probability-puzzles-stage-"));
+  try {
+    const copies = stagePortuguese(SITE, stage, translated);
+    const en = await loadEdition(ENGLISH, SITE);
+    const pt = await loadEdition(PORTUGUESE, stage);
+    const loadAll = async (slugs, edition) =>
+      (await Promise.all(slugs.map((slug) => loadPuzzle(slug, edition)))).filter(({ published }) => published);
+    const puzzles = { en: await loadAll(started, en), pt: await loadAll(translated, pt) };
+    const isListed = ({ code }, slug) => puzzles[code].some((puzzle) => puzzle.slug === slug);
 
-  rmSync(dist, { recursive: true, force: true });
-  for (const file of listFiles(SITE)) {
-    if (NOT_COPIED.test(file) && !COPIED_ANYWAY.has(file)) continue;
-    if (file === "sw.js" || unpublished.some((slug) => file.startsWith(`puzzles/${slug}/`))) continue;
-    cpSync(join(SITE, file), join(dist, file));
+    rmSync(dist, { recursive: true, force: true });
+    const copy = (from, file) => {
+      if (NOT_COPIED.test(file) && !COPIED_ANYWAY.has(file) && from === SITE) return;
+      const [, slug] = file.match(/(?:^|\/)puzzles\/([^/]+)\//) ?? [];
+      if (file !== "sw.js" && (!slug || isListed(en, slug))) cpSync(join(from, file), join(dist, file));
+    };
+    for (const file of listFiles(SITE)) copy(SITE, file);
+    for (const file of copies.filter((name) => name.endsWith(".js"))) copy(stage, file);
+
+    const write = (file, contents) => {
+      mkdirSync(dirname(join(dist, file)), { recursive: true });
+      writeFileSync(join(dist, file), contents);
+    };
+    for (const [edition, other] of [
+      [en, pt],
+      [pt, en],
+    ]) {
+      const listed = puzzles[edition.code];
+      listed.forEach((puzzle, i) => {
+        const around = { previous: listed[i - 1], next: listed[i + 1], edition, other };
+        const page = renderPuzzle(puzzle, { ...around, hasTwin: isListed(other, puzzle.slug) });
+        write(`${edition.folder}${puzzle.slug}/index.html`, page);
+      });
+      write(`${edition.folder}index.html`, renderHome(listed, edition, other));
+    }
+    write("404.html", renderNotFound(en, pt));
+    write("sw.js", renderServiceWorker(dist, listFiles(dist)));
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
   }
-
-  const write = (file, contents) => {
-    mkdirSync(dirname(join(dist, file)), { recursive: true });
-    writeFileSync(join(dist, file), contents);
-  };
-  puzzles.forEach((puzzle, i) => {
-    write(`${puzzle.slug}/index.html`, renderPuzzle(puzzle, puzzles[i - 1], puzzles[i + 1]));
-  });
-  write("index.html", renderHome(puzzles));
-  write("404.html", renderNotFound());
-  write("sw.js", renderServiceWorker(dist, listFiles(dist)));
   return dist;
 }
 

@@ -1,0 +1,77 @@
+<p>A urna começa com uma bola rosa e uma amarela. Depois de $n$ sorteios ela tem $n + 2$ bolas. Seja $K$ o número de sorteios rosa entre os $n$, de modo que $K + 1$ das bolas são rosa.</p>
+
+<h3>Uma ordem de sorteios</h3>
+
+<p>Considere seis sorteios: rosa, rosa, amarela, rosa, amarela, amarela. A probabilidade de cada um é o número de bolas da sua cor dividido pelo número de bolas na urna:</p>
+
+$$\frac{1}{2} \cdot \frac{2}{3} \cdot \frac{1}{4} \cdot \frac{3}{5} \cdot \frac{2}{6} \cdot \frac{3}{7} = \frac{1}{140}$$
+
+<p>Os números de baixo são $2, 3, 4, \dots$ seja qual for o sorteio, já que todo sorteio acrescenta uma bola. Os números de cima são $1, 2, 3$ para os sorteios rosa e $1, 2, 3$ para os amarelos. Outra ordem os mistura de outro jeito, mas o produto continua o mesmo.</p>
+
+<p>Então, para $n$ sorteios, $k$ deles rosa, toda ordem tem a mesma probabilidade:</p>
+
+$$\frac{k!\,(n - k)!}{(n + 1)!}$$
+
+<p>A parte de baixo é $2 \cdot 3 \cdots (n + 1)$, que é $(n + 1)!$. Sorteios com essa propriedade se chamam permutáveis.</p>
+
+<h3>Todas as ordens juntas</h3>
+
+<p>O número de maneiras de escolher quais $k$ dos $n$ sorteios são rosa é</p>
+
+$$\binom{n}{k} = \frac{n!}{k!\,(n - k)!}$$
+
+<p>Multiplique, e $k!\,(n - k)!$ se cancela:</p>
+
+$$\begin{aligned} &P(K = k) \\ &= \binom{n}{k} \frac{k!\,(n - k)!}{(n + 1)!} \\ &= \frac{n!}{(n + 1)!} = \frac{1}{n + 1} \end{aligned}$$
+
+<p>Não sobra nenhum $k$. Todos os números de $0$ a $n$ são igualmente prováveis.</p>
+
+<p>Para 100 bolas, $n = 98$. Pelo menos 75 bolas rosa significa $K \ge 74$, o que são $25$ dos $99$ valores de $0$ a $98$:</p>
+
+$$P(K \ge 74) = \frac{25}{99} = 0.2525$$
+
+<h3>O que o primeiro sorteio decide</h3>
+
+<p>Quando se sabe $K$, todas as ordens são igualmente prováveis. Então, dado $K = k$, o primeiro sorteio foi rosa com probabilidade $k/98$. Em média sobre $k = 74, \dots, 98$, isso dá $\frac{86}{98}$. O primeiro sorteio é rosa metade das vezes, então</p>
+
+$$\begin{aligned} &P(K \ge 74 \mid \text{primeira rosa}) \\ &= \frac{25}{99} \cdot \frac{86}{98} \cdot 2 = 0.443 \end{aligned}$$
+
+<p>Se o primeiro sorteio é amarelo, $\frac{12}{98}$ entra no lugar de $\frac{86}{98}$, e o resultado é $0.062$.</p>
+
+<h3>Qualquer outro começo</h3>
+
+<p>Agora comece com $a$ bolas rosa e $b$ amarelas. Os números de cima começam em $a$ e em $b$, e os de baixo em $a + b$. Escreva $x^{(m)}$ para um produto de $m$ fatores que começa em $x$ e aumenta de um em um:</p>
+
+$$x^{(m)} = x(x + 1) \cdots (x + m - 1)$$
+
+<p>Então uma ordem com $k$ sorteios rosa tem probabilidade</p>
+
+$$\frac{a^{(k)}\,b^{(n-k)}}{(a + b)^{(n)}}$$
+
+<p>De novo há $\binom{n}{k}$ ordens. Multiplique por esse número, e você tem a chamada distribuição beta-binomial.</p>
+
+<p>Com $a = b = 10$, são $n = 80$ sorteios até chegar a 100 bolas, e 75 bolas rosa significa $K \ge 65$. Somar a fórmula de $65$ a $80$ dá $0.0041$, ou 1 em 244.</p>
+
+<h3>Se as bolas novas nunca são sorteadas</h3>
+
+<p>Aí todo sorteio é rosa com probabilidade $\frac{1}{2}$, seja o que for que veio antes. Uma ordem de $n$ sorteios tem probabilidade $1/2^n$, e</p>
+
+$$P(K = k) = \binom{n}{k} \frac{1}{2^n}$$
+
+<p>Agora quem decide é o número de ordens, e quase todas as ordens têm mais ou menos tantos sorteios rosa quanto amarelos. Para $n = 98$, $P(K \ge 74)$ é $0.0000002$, cerca de 1 em 5 milhões.</p>
+
+<h3>Se você nunca para</h3>
+
+<p>Uma bola a mais entre $m$ muda a parte de bolas rosa em menos de $1/m$, então o caminho fica cada vez mais calmo. Ele também não é puxado nem para cima nem para baixo. Se $s$ das $m$ bolas são rosa, a parte depois do próximo sorteio é em média</p>
+
+$$\begin{aligned} &\frac{s}{m} \cdot \frac{s + 1}{m + 1} + \frac{m - s}{m} \cdot \frac{s}{m + 1} \\ &= \frac{s\,(m + 1)}{m\,(m + 1)} = \frac{s}{m} \end{aligned}$$
+
+<p>que é o que ela era. Um teorema sobre caminhos assim, que não provamos aqui, diz que a parte se acomoda em algum nível. Mas o nível não é o mesmo para toda urna. A partir de uma bola de cada cor, ele se espalha por igual entre $0$ e $1$. A partir de $a$ e $b$ bolas, ele segue a distribuição beta, uma curva com a forma de $x^{a-1}(1 - x)^{b-1}$. Para $a = b = 10$, ela é um morro em volta da metade.</p>
+
+<h3>A resposta</h3>
+
+<p>A partir de $a$ bolas rosa e $b$ amarelas, $k$ de $n$ sorteios são rosa com probabilidade</p>
+
+$$P(K = k) = \binom{n}{k} \frac{a^{(k)}\,b^{(n-k)}}{(a + b)^{(n)}}$$
+
+<p>Para $a = b = 1$, isso é $\dfrac{1}{n + 1}$ para todo $k$.</p>

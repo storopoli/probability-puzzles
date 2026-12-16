@@ -1,4 +1,4 @@
-// The St. Petersburg paradox on the page: passes taps to the game and draws it.
+// The page: passes taps to the game and draws it.
 
 import { openPage, setText, wirePlayer } from "../../lib/page.js";
 import { formatNumber } from "../../strings.en.js";
@@ -48,10 +48,10 @@ export function start(document, window) {
       seed,
       values: { bank: bank < Infinity ? bank : "unlimited" },
       guess,
-      unit: "coins",
+      unit: words.coins,
       isRevealed: state.revealed,
       isChanged: bank < Infinity,
-      run: average && { words: average, unit: "coins on average" },
+      run: average && { words: average, unit: words.average },
       exact: answer(bank),
     });
     // Once open, the rules stay, or they would go when you return to the first.

@@ -1,0 +1,53 @@
+<!-- stage -->
+<p class="plan">
+  <span data-clue="any"><b>A pista:</b> pelo menos um é menino. Ela descarta duas meninas e vale para todas as outras famílias.</span>
+  <span data-clue="older"><b>A pista:</b> o mais velho é menino. Ela descarta todas as famílias em que a mais velha é menina.</span>
+  <span data-clue="tuesday"><b>A pista:</b> pelo menos um é um menino nascido em uma terça-feira. Ela vale para uma coluna e uma linha. O resto está fora.</span>
+</p>
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="A última família que você conheceu e um quadrado com todos os tipos de família: o filho mais velho na horizontal, o mais novo na vertical e um ponto para cada família. Os tipos que a pista descarta estão riscados.">
+  <div class="table" id="close-up">{{first.closeUp}}</div>
+  <button type="button" class="pink-key" id="act">Conhecer uma família</button>
+  <div id="square">{{first.square}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+</figure>
+
+<!-- static -->
+<p class="plan"><span><b>A pista:</b> pelo menos um é menino. Ela descarta duas meninas e vale para todas as outras famílias.</span></p>
+<figure>
+  <div class="table">{{last.closeUp}}</div>
+  {{last.square}}
+  <figcaption>Um ponto para cada uma das 1.000 famílias. {{last.status}}</figcaption>
+  {{weekdays}}
+  <figcaption>O mesmo quadrado com os dias da semana e outra pista: pelo menos um é um menino nascido em uma terça-feira. Ela vale para 27 dos 196 tipos de família. Os 13 verdes têm dois meninos.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>Só contam as famílias para as quais a pista vale. Elas são de três tipos: dois meninos, um menino mais velho com uma menina mais nova e uma menina mais velha com um menino mais novo. Os três são igualmente comuns, e só um deles tem dois meninos.</p>
+<p>É tentador pensar em um menino e dizer que o outro filho é menino metade das vezes. Mas a pista não aponta para um dos filhos. Ela só descarta as famílias com duas meninas.</p>
+<p>Faz diferença como você ficou sabendo da pista. Aqui ela foi testada em todas as famílias, como se você tivesse perguntado aos pais: “Pelo menos um é menino?” Agora suponha que os pais escolham um dos dois ao acaso e contem que esse é menino. Com dois meninos, isso sempre acontece. Com um menino e uma menina, só metade das vezes. Nesse caso, a resposta é 1 em 2.</p>
+
+<!-- changed-answer -->
+<div data-rule="older">
+  <p>Só contam as famílias para as quais a pista vale. “O mais velho é menino” vale para dois tipos, e um deles tem dois meninos. Essa pista aponta para um dos filhos, então o mais novo é menino com a frequência de sempre.</p>
+</div>
+<div data-rule="tuesday">
+  <p>Só contam as famílias para as quais a pista vale. Para “Pelo menos um é um menino nascido em uma terça-feira”, conte os quadradinhos delas.</p>
+  <p>Se o menino de terça é o mais velho, a família está em uma coluna de 14. Se é o mais novo, está em uma linha de 14. A coluna e a linha têm um quadradinho em comum, o de dois meninos de terça, e por isso são 27 quadradinhos, não 28. Do mesmo jeito, 7&nbsp;+&nbsp;7&nbsp;−&nbsp;1&nbsp;=&nbsp;13 deles têm dois meninos. Isso dá 48%.</p>
+  <p>A terça-feira não tem nada de especial. Qualquer fato a mais sobre o menino puxa a resposta para perto de 1 em 2. Quanto mais raro o fato, menos famílias têm dois meninos assim, que só podem ser contadas uma vez, e mais perto ela chega. Para um menino nascido em certo dia do ano, são 729 em 1.459.</p>
+  <p>De 1.000 famílias, essa pista só vale para cerca de 138. É muito pouco para separar 48% de 50%, mas os quadradinhos dão conta disso.</p>
+</div>
+
+<!-- rules -->
+<p>Suponha que a pista seja “O mais velho é menino”. Ou que seja “Pelo menos um é um menino nascido em uma terça-feira”. O dia da semana pode fazer alguma diferença? Qual é a chance de dois meninos agora?</p>
+<fieldset class="live">
+  <legend>A pista</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="clue" value="any" checked><span class="option">Pelo menos um é menino</span></label>
+    <label class="choice"><input type="radio" name="clue" value="older"><span class="option">O mais velho é menino</span></label>
+    <label class="choice"><input type="radio" name="clue" value="tuesday"><span class="option">Pelo menos um é um menino nascido em uma terça-feira</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Jogar de novo com esta pista</a></p>
+</fieldset>

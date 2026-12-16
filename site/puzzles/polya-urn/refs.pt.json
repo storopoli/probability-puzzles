@@ -1,0 +1,11 @@
+{
+  "wikipedia": {
+    "title": "Pólya urn model",
+    "url": "https://en.wikipedia.org/wiki/P%C3%B3lya_urn_model",
+    "comment": "em inglês"
+  },
+  "notes": {
+    "10.1002/zamm.19230030407": "em alemão; apresenta a urna e a testa com as mortes por varíola na Suíça, às quais ela se ajusta muito melhor que sorteios independentes",
+    "https://www.numdam.org/item/AIHP_1930__1_2_117_0/": "em francês, leitura gratuita; as páginas 135 a 137 montam a urna como a imagem mais simples de uma epidemia, em que cada caso torna o próximo mais provável"
+  }
+}

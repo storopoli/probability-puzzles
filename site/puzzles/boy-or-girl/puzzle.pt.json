@@ -1,0 +1,8 @@
+{
+  "title": "Menino ou menina",
+  "question": "Uma família tem dois filhos. Pelo menos um é menino. Qual é a chance de os dois serem meninos?",
+  "summary": "Dois filhos, pelo menos um menino. Os dois são meninos?",
+  "guess": {
+    "prompt": "Qual é a chance de dois meninos?"
+  }
+}

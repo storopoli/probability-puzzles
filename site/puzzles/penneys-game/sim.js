@@ -22,4 +22,4 @@ export function exact(a, b) {
 }
 
 /** The last ticket, for whoever names first. */
-export const answer = (first) => ({ num: first === "you" ? 1 : 2, den: 3, unit: "at best" });
+export const answer = (first) => ({ num: first === "you" ? 1 : 2, den: 3 });

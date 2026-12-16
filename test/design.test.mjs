@@ -182,7 +182,7 @@ describe("stylesheet", () => {
   });
 
   it("gives what can be tapped at least 2.75rem", () => {
-    for (const rule of ["button,\\s*\\.key", "\\.option", "\\.home", "\\.skip", "\\.neighbours a", "summary"]) {
+    for (const rule of ["button,\\s*\\.key", "\\.option", "\\.home", "\\.skip", "\\.neighbours a", "\\.languages", "summary"]) {
       const [, height] = css.match(new RegExp(`(?:^|\\n)${rule} \\{[^}]*min-height: ([\\d.]+)rem`)) ?? [];
       assert.ok(Number(height) >= 2.75, rule);
     }

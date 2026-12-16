@@ -1,5 +1,4 @@
 // The figure: the flips of the last game, and the average prize as a path.
-// Pure functions from the state to markup, for the live page and the build.
 
 import { formatNumber } from "../../strings.en.js";
 import { exact, prize } from "./sim.js";

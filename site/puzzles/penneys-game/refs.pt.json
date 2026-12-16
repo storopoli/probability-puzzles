@@ -1,0 +1,12 @@
+{
+  "wikipedia": {
+    "title": "Penney’s game",
+    "url": "https://en.wikipedia.org/wiki/Penney%27s_game",
+    "comment": "em inglês"
+  },
+  "notes": {
+    "Problem 95: Penney-Ante": "onde Penney apresentou o jogo, segundo o relato de Odlyzko mais abaixo; não está na internet",
+    "10.1016/0097-3165(81)90005-4": "define a correlação de duas sequências, um registro de como uma pode se sobrepor à outra, e a aplica primeiro a este jogo; segundo o relato de Odlyzko mais abaixo, também traz os detalhes de como achar a melhor resposta a uma sequência de qualquer tamanho",
+    "10.1007/978-3-642-82456-2_14": "a seção 5.1 trata deste jogo: como as pessoas o julgam à primeira vista, a espera média por uma sequência e a fórmula das chances, que o texto atribui a Conway"
+  }
+}

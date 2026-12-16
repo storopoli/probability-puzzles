@@ -1,0 +1,89 @@
+<!-- art -->
+<svg hidden>
+  <g id="pink">
+    <circle class="pink" r="9.300"/>
+    <ellipse class="plate" cx="-3" cy="-4" rx="2.600" ry="1.800"/>
+  </g>
+  <g id="yellow">
+    <circle class="lemon" r="9.300"/>
+    <ellipse class="plate" cx="-3" cy="-4" rx="2.600" ry="1.800"/>
+  </g>
+  <g id="ring"><circle r="11"/></g>
+  <g id="jar">
+    <path class="glass" d="M22 9H98V16Q110 19 110 31V108Q110 120 98 120H22Q10 120 10 108V31Q10 19 22 16Z"/>
+    <ellipse class="teal" cx="60" cy="9" rx="44" ry="7.500"/>
+    <ellipse class="alcove" cx="60" cy="9" rx="37" ry="4"/>
+  </g>
+  <g id="levels">
+    <path class="zone" d="M14 20H346V70H14Z"/>
+    <path class="guide" d="M14 20H346M14 70H346M14 120H346M14 170H346M14 220H346"/>
+    <text x="14" y="14">todas rosa</text>
+    <text x="14" y="238">todas amarelas</text>
+    <text x="236" y="238" text-anchor="end">100 bolas</text>
+    <text x="250" y="14">bolas rosa</text>
+    <text x="250" y="38">75 ou mais</text>
+    <text x="250" y="88">50 a 74</text>
+    <text x="250" y="138">25 a 49</text>
+    <text x="250" y="188">menos de 25</text>
+  </g>
+  <g id="tip"><circle r="6"/></g>
+</svg>
+
+<!-- stage -->
+<p class="plan">
+  <span data-pool="all"><b>A regra:</b> sorteie uma bola, devolva e acrescente mais uma da mesma cor.</span>
+  <span data-pool="first"><b>A regra:</b> sorteie uma das bolas iniciais, devolva e acrescente mais uma da mesma cor.</span>
+</p>
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="A urna com as suas bolas, quantas são rosa e quantas amarelas, e a parte de bolas rosa depois de cada sorteio como um caminho. À direita, quatro faixas para as bolas rosa em 100: menos de 25, 25 a 49, 50 a 74 e 75 ou mais.">
+  <div class="table" id="urn">{{first.urn}}</div>
+  <button type="button" class="pink-key" id="act">Sortear uma bola</button>
+  <div id="chart">{{first.chart}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+</figure>
+
+<!-- static -->
+<p class="plan"><span><b>A regra:</b> sorteie uma bola, devolva e acrescente mais uma da mesma cor.</span></p>
+<figure>
+  <div class="table">{{last.urn}}</div>
+  {{last.chart}}
+  <figcaption>A parte de bolas rosa em 200 urnas, do primeiro sorteio até 100 bolas, e quantas urnas terminaram em cada faixa. A linha grossa é a urna de cima.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>Cada sorteio torna a própria cor mais provável. Se a primeira bola é rosa, a chance de 75 bolas rosa ou mais sobe para 44%. Se é amarela, cai para 6%. Então os primeiros sorteios decidem quase tudo, e depois deles cada urna se acomoda num nível só dela.</p>
+<p>Esses níveis se espalham por igual. A urna pode terminar com qualquer número de bolas rosa de 1 a 99, e todos os 99 números são igualmente prováveis. Em 25 deles, 75 ou mais são rosa. Isso dá cerca de 1 em 4. Se uma moeda honesta escolhesse as cores, seria cerca de 1 em 5 milhões.</p>
+<p>Eles são igualmente prováveis porque a ordem dos sorteios não importa. Aqui estão três sorteios rosa e três amarelos em duas ordens, com a chance de cada um:</p>
+<div class="orders">{{orders}}</div>
+<p>Os números de cima são os mesmos nas duas linhas, só que em outra ordem. Os de baixo também são os mesmos. As duas linhas dão 1 em 140.</p>
+
+<!-- changed-answer -->
+<div data-rule="10/all">
+  <p>Com dez de cada cor, uma bola a mais quase não muda as chances: de 10 em 20 para 11 em 21. A sorte tem tempo de se equilibrar antes de pesar. As urnas ainda se acomodam em níveis diferentes, mas 71% delas terminam com 40 a 60 bolas rosa.</p>
+</div>
+<div data-rule="1/first">
+  <p>Se você só sorteia as bolas iniciais, as novas não têm voz no próximo sorteio. Cada sorteio é como jogar uma moeda honesta, e 98 jogadas de moeda ficam perto da metade. 75 bolas rosa ou mais saem cerca de 1 vez em 5 milhões. É fácil esperar isso da primeira urna também. Mas lá toda bola nova também pode ser sorteada.</p>
+</div>
+<div data-rule="10/first">
+  <p>Se você começa com dez de cada cor e só sorteia essas, cada sorteio volta a ser como jogar uma moeda honesta. Todas as urnas terminam perto da metade, e 75 bolas rosa ou mais saem cerca de 1 vez em 142 milhões.</p>
+</div>
+
+<!-- rules -->
+<p>Suponha que a urna comece com dez bolas de cada cor. Ou suponha que você só sorteie as bolas iniciais. As bolas novas ainda entram, mas nunca são sorteadas. Com que frequência 75 ou mais das 100 bolas são rosa agora?</p>
+<fieldset class="live">
+  <legend>Bolas de cada cor no começo</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="start" value="1" checked><span class="option">1</span></label>
+    <label class="choice"><input type="radio" name="start" value="10"><span class="option">10</span></label>
+  </div>
+</fieldset>
+<fieldset class="live">
+  <legend>Você sorteia entre</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="pool" value="all" checked><span class="option">Todas as bolas</span></label>
+    <label class="choice"><input type="radio" name="pool" value="first"><span class="option">Só as iniciais</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Jogar de novo desde o primeiro sorteio</a></p>
+</fieldset>

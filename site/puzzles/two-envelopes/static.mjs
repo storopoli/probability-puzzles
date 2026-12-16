@@ -17,6 +17,6 @@ export function staticParts() {
   game.queue();
   while (!game.isDone()) game.step();
   Object.assign(last, { chart: chart(state), kept: formatNumber(state.kept), swapped: formatNumber(swapped(state)) });
-  const answer = (limit) => words.tile(exact(limit), " on average");
+  const answer = (limit) => words.tile(exact(limit), words.average);
   return { first, last, answers: { main: answer(MOST), changed: answer(32) } };
 }

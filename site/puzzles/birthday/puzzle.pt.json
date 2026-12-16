@@ -1,0 +1,8 @@
+{
+  "title": "Problema do aniversário",
+  "question": "Há vinte e três pessoas em uma sala. Duas delas fazem aniversário no mesmo dia?",
+  "summary": "Vinte e três pessoas. Duas fazem aniversário no mesmo dia?",
+  "guess": {
+    "prompt": "Qual é a chance de coincidência?"
+  }
+}

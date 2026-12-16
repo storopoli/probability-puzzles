@@ -1,0 +1,63 @@
+<p>Meninos e meninas são igualmente prováveis, os sete dias da semana também, e os dois filhos são independentes: um não diz nada sobre o outro. Uma pista é uma pergunta que você faz a todas as famílias. Ficam as famílias em que a resposta é sim.</p>
+
+<h3>Quatro tipos de família</h3>
+
+<p>Escreva primeiro o filho mais velho, com $M$ para menino e $F$ para menina. Há quatro tipos de família, cada um com probabilidade $\frac{1}{4}$:</p>
+
+$$MM, \quad MF, \quad FM, \quad FF$$
+
+<p>“Pelo menos um é menino” mantém $MM$, $MF$ e $FM$. Eles eram igualmente prováveis antes, e a pista vale para cada um deles, então continuam sendo. Um dos três é $MM$:</p>
+
+$$\begin{aligned} &P(MM \mid \text{ao menos um menino}) \\ &= \frac{1/4}{3/4} = \frac{1}{3} \end{aligned}$$
+
+<p>“O mais velho é menino” mantém só $MM$ e $MF$:</p>
+
+$$\begin{aligned} &P(MM \mid \text{mais velho menino}) \\ &= \frac{1/4}{2/4} = \frac{1}{2} \end{aligned}$$
+
+<h3>O menino nascido em uma terça-feira</h3>
+
+<p>Com o dia da semana, cada filho é de um entre $14$ tipos, e uma família é de um entre $14 \cdot 14 = 196$. Todos são igualmente prováveis, então basta contar.</p>
+
+<p>O filho mais velho é um menino de terça em $14$ famílias, uma para cada tipo de filho mais novo. O mais novo é um menino de terça também em $14$. A família com dois meninos de terça está nos dois grupos e só pode ser contada uma vez:</p>
+
+$$14 + 14 - 1 = 27$$
+
+<p>Agora conte, entre essas, as famílias com dois meninos. O outro filho é então de um entre $7$ tipos de menino, e de novo uma família está nos dois grupos:</p>
+
+$$7 + 7 - 1 = 13$$
+
+<p>Então a resposta é $\frac{13}{27} = 0.481$.</p>
+
+<h3>Qualquer outro fato</h3>
+
+<p>Considere um fato que vale para cada filho com probabilidade $p$, seja menino ou menina, e seja como for o outro filho. A pista é “pelo menos um é um menino com esse fato”. Um filho é um menino assim com probabilidade $p/2$. Os dois são com probabilidade $p^2/4$, que não pode ser contada duas vezes:</p>
+
+$$\begin{aligned} P(\text{pista}) &= \frac{p}{2} + \frac{p}{2} - \frac{p^2}{4} \\ &= \frac{4p - p^2}{4} \end{aligned}$$
+
+<p>Em uma família com dois meninos, o fato vale para cada um com probabilidade $p$, e para os dois com probabilidade $p^2$. Dois meninos têm probabilidade $\frac{1}{4}$, então</p>
+
+$$\begin{aligned} &P(MM \text{ e pista}) \\ &= \frac{1}{4}\left(p + p - p^2\right) \\ &= \frac{2p - p^2}{4} \end{aligned}$$
+
+<p>Divida a segunda pela primeira, e um $p$ se cancela:</p>
+
+$$\begin{aligned} P(MM \mid \text{pista}) &= \frac{2p - p^2}{4p - p^2} \\ &= \frac{2 - p}{4 - p} \end{aligned}$$
+
+<p>Se o fato vale para todos os filhos, $p = 1$, a pista é a primeira, e isso dá $\frac{1}{3}$. Para uma terça-feira, $p = \frac{1}{7}$ dá $\frac{13}{27}$. Quando $p$ vai para $0$, o resultado vai para $\frac{2}{4} = \frac{1}{2}$. Dois filhos com um fato raro são tão incomuns que a sobreposição quase não conta. Um fato raro quase aponta para um dos filhos, como faz “o mais velho”.</p>
+
+<h3>Se você fica sabendo de um dos filhos</h3>
+
+<p>Alice tem dois filhos. Ela escolhe um deles ao acaso e conta a você: “Este é menino.” Você não perguntou, então ela poderia ter falado de uma menina. Com dois meninos, ela sempre diz isso. Com um menino e uma menina, diz metade das vezes:</p>
+
+$$\frac{\frac{1}{4} \cdot 1}{\frac{1}{4} \cdot 1 + \frac{1}{4} \cdot \frac{1}{2} + \frac{1}{4} \cdot \frac{1}{2}} = \frac{1}{2}$$
+
+<p>Se ela acrescenta o dia da semana, todos os termos são multiplicados por $\frac{1}{7}$, que se cancela. A resposta continua sendo $\frac{1}{2}$. Dá para saber a mesma coisa sobre a família dela de duas maneiras, e a maneira como você soube faz parte da evidência.</p>
+
+<h3>A resposta</h3>
+
+<p>Se você pergunta se há pelo menos um menino com um fato de probabilidade $p$, e a resposta é sim, os dois são meninos com probabilidade</p>
+
+$$\frac{2 - p}{4 - p}$$
+
+<p>Se você pergunta sobre um filho determinado, ou fica sabendo de um escolhido ao acaso, ela é</p>
+
+$$\frac{1}{2}$$

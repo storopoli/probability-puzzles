@@ -17,6 +17,9 @@ album, gambler's ruin, Penney's game, the 100 prisoners, the secretary problem,
 the German tank problem, the two envelopes, Pólya's urn and the St. Petersburg
 paradox. [`puzzles.json`](puzzles.json) has the order of the site.
 
+The site is in English, and in Brazilian Portuguese under `/pt/`. All twelve
+puzzles are in both languages.
+
 ## Development
 
 Requires Node.js 22 or newer (see `.nvmrc`).
@@ -39,7 +42,7 @@ Every address in the built site is relative, so it works in either place.
 | `puzzles.json` | The slugs, in the order of the site |
 | `site/template.html` | The page that every puzzle fills in |
 | `site/styles.css` | The one stylesheet |
-| `site/strings.en.js` | The words that all pages share |
+| `site/strings.en.js`, `site/strings.pt.js` | The words that all pages share, in each language |
 | `site/lib/` | Shared code: seeded generator, player, charts, confetti, page wiring |
 | `site/puzzles/<slug>/` | Everything that belongs to one puzzle |
 | `scripts/` | The build, the development server, the checks and the icons |
@@ -69,10 +72,42 @@ Nothing else needs to change.
 | `strings.en.js` | The words that change during play |
 | `main.js` | `start(document, window)`, which connects all of it |
 | `static.mjs` | `staticParts()`: what the build draws for readers without JavaScript |
+| `static.en.mjs` | If that has words of its own: those words, which the browser never needs |
 
 A page is listed when `published` is true. Its tests check the exact answer
 against brute force, the simulator against the exact answer, and one recorded
 run, so that a shared link keeps showing the same run.
+
+## Translating a puzzle
+
+The Portuguese of a puzzle is five files beside the English ones, and a sixth
+if it has a `static.en.mjs`. The build lists the puzzle under `/pt/` when all of
+them are there.
+
+| File | What it holds |
+|---|---|
+| `puzzle.pt.json` | Title, question, summary and `guess.prompt`. A ticket with words on it is translated in `guess.labels`, by its English label |
+| `page.pt.html` | The parts of `page.html` that have words, with the same elements. A part without words, such as `art`, is left out |
+| `math.pt.html` | The derivation, paragraph by paragraph. Formulas keep the marks of English, `0.493`, and the build writes them with a comma |
+| `refs.pt.json` | The Wikipedia article, and the note of each source by its DOI, its URL or its title |
+| `strings.pt.js` | The same words and functions as `strings.en.js` |
+| `static.pt.mjs` | Only for a puzzle with a `static.en.mjs`: the same words |
+
+[`site/GLOSSARY.pt.md`](site/GLOSSARY.pt.md) has the terms to use.
+
+Everything else is written once. The build copies each module that uses words
+into `dist/pt/` and points its imports at the Portuguese ones; a module without
+words, such as most simulators, is the same file for both languages, so a seed
+gives the same run in both. A word that a reader sees therefore belongs in
+`strings.en.js`, and not in `view.js` or `sim.js`. Words that are only in what
+the build draws belong in `static.en.mjs`, so that they take no room in a
+reader's download.
+
+The build stops at a part with words that is not translated, and at a missing
+note. `test/languages.test.mjs` compares the two languages: the elements, the
+numbers of every part, every formula and the shape of the words. It also looks
+for English left on a Portuguese page, for the links between the two, and for a
+glyph for every character. The size limits hold for each language.
 
 `node scripts/check-refs.mjs` compares every DOI with its Crossref record.
 `node scripts/render-icons.mjs` draws the PNG icons again after a change to

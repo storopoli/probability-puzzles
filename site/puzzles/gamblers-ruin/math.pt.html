@@ -1,0 +1,57 @@
+<p>Alice tem $a$ moedas e a banca tem $b$, então há $n = a + b$ moedas na mesa. Alice ganha cada jogada com probabilidade $p$ e perde com probabilidade $q = 1 - p$. Seja $R_k$ a probabilidade de Alice quebrar quando ela tem $k$ moedas. Queremos $R_a$.</p>
+
+<h3>Uma jogada de cada vez</h3>
+
+<p>Depois de uma jogada, Alice tem $k + 1$ moedas ou $k - 1$, e o jogo continua como se começasse ali. Então, para todo $k$ entre $0$ e $n$,</p>
+
+$$R_k = p\,R_{k+1} + q\,R_{k-1}$$
+
+<p>Nas duas pontas o jogo acabou: $R_0 = 1$ e $R_n = 0$.</p>
+
+<h3>Uma moeda honesta</h3>
+
+<p>Com $p = q = \frac{1}{2}$, cada $R_k$ fica no meio do caminho entre os dois vizinhos. Só uma linha reta faz isso. Ela desce de $1$ a $0$ em $n$ passos iguais:</p>
+
+$$R_k = 1 - \frac{k}{n}$$
+
+<p>Para $a = 10$ e $n = 100$, a probabilidade de ruína é $\frac{90}{100}$. A de ganhar é $\frac{a}{n}$, a parte de Alice no total de moedas.</p>
+
+<h3>Uma moeda viciada</h3>
+
+<p>Como $p + q = 1$, o lado esquerdo também é $p\,R_k + q\,R_k$. Coloque os termos com $p$ de um lado e os termos com $q$ do outro:</p>
+
+$$p\,(R_k - R_{k+1}) = q\,(R_{k-1} - R_k)$$
+
+<p>Assim, os passos deixam de ser iguais. Cada um é $r = q/p$ vezes o anterior. Se o primeiro passo é $d$, os seguintes são $dr$, $dr^2$ e assim por diante. Todos os $n$ juntos levam de $1$ a $0$:</p>
+
+$$\begin{aligned} 1 &= d\,(1 + r + \dots + r^{n-1}) \\ &= d\,\frac{1 - r^n}{1 - r} \end{aligned}$$
+
+<p>Os primeiros $a$ passos levam de $1$ a $R_a$. Essa parte do caminho é a probabilidade de ganhar, $W$:</p>
+
+$$\begin{aligned} W &= 1 - R_a \\ &= d\,\frac{1 - r^a}{1 - r} = \frac{1 - r^a}{1 - r^n} \end{aligned}$$
+
+<p>Com 50 moedas para cada lado, o denominador é $(1 - r^{50})(1 + r^{50})$, de modo que $W = 1/(1 + r^{50})$. Para $p = 0.49$, a razão $r$ é só $1.041$, mas $r^{50}$ é $7.39$. Alice ganha 1 vez em $8.39$ e quebra 88% das vezes. O que arruína Alice é o número de moedas no expoente.</p>
+
+<h3>Quanto tempo leva</h3>
+
+<p>Seja $T_k$ o número médio de jogadas que ainda faltam quando Alice tem $k$ moedas. Nas duas pontas não falta nenhuma, então $T_0 = T_n = 0$. Entre elas, Alice faz uma jogada e o jogo continua:</p>
+
+$$T_k = 1 + p\,T_{k+1} + q\,T_{k-1}$$
+
+<p>Para uma moeda honesta, a solução é $T_k = k\,(n - k)$. Ela é $0$ nas duas pontas, e no meio do caminho entre os dois vizinhos está</p>
+
+$$\begin{aligned} &\tfrac{1}{2}(k + 1)(n - k - 1) \\ &\quad + \tfrac{1}{2}(k - 1)(n - k + 1) \\ &= k\,(n - k) - 1 \end{aligned}$$
+
+<p>que é uma jogada a menos, como deve ser. Com $a$ moedas no começo, são $a\,b$ jogadas: $10 \times 90 = 900$.</p>
+
+<p>Para uma moeda viciada, conte quanto as jogadas custam. Cada uma custa a Alice $q - p$ moedas em média. Ela começa com $a$ moedas e termina com $n$ se ganhar e com nenhuma se não ganhar, o que dá $nW$ em média. O custo de uma jogada, vezes o número médio de jogadas, é a diferença:</p>
+
+$$(q - p)\,T_a = a - n\,W$$
+
+<p>Coloque $(k - nW_k)/(q - p)$ na equação de $T_k$, com $W_k = 1 - R_k$, e você verá que a conta fecha.</p>
+
+<h3>A resposta</h3>
+
+<p>Para uma moeda honesta, $R_a = \dfrac{b}{a + b}$ e $T_a = a\,b$. Para qualquer outra moeda, $r = q/p$ e</p>
+
+$$\begin{aligned} R_a &= 1 - \frac{1 - r^a}{1 - r^{a+b}} \\ T_a &= \frac{a - (a + b)(1 - R_a)}{q - p} \end{aligned}$$

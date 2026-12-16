@@ -1,0 +1,45 @@
+<p>Considere $n$ pessoas e um ano de $d$ dias. Todos os dias são igualmente prováveis, o aniversário de uma pessoa não depende do aniversário das outras, e 29 de fevereiro fica de fora. Queremos a probabilidade de pelo menos duas pessoas fazerem aniversário no mesmo dia.</p>
+
+<h3>Conte as salas sem coincidência</h3>
+
+<p>“Pelo menos duas” inclui um par, vários pares, três pessoas no mesmo dia e muito mais. O contrário é um caso só: todos os aniversários são diferentes. Então calculamos a probabilidade disso e a subtraímos de 1.</p>
+
+<p>Imagine que as pessoas entram uma de cada vez. A primeira pode fazer aniversário em qualquer dia. A segunda precisa escapar de um dia, o que acontece com probabilidade $364/365$. A terceira precisa escapar de dois dias, a quarta de três, e assim por diante. A pessoa 23 precisa escapar de 22 dias. Tudo isso tem que acontecer, então as probabilidades se multiplicam:</p>
+
+$$\begin{aligned} P(\text{diferentes}) &= \frac{364}{365} \cdot \frac{363}{365} \cdots \frac{343}{365} \\ &\approx 0.493 \end{aligned}$$
+
+<p>A probabilidade de haver coincidência é o que sobra: $1 - 0.493 = 0.507$. Com 22 pessoas ela é $0.476$, então 23 é a menor sala em que é mais provável haver coincidência do que não haver.</p>
+
+<h3>Por que 23 pessoas bastam</h3>
+
+<p>A resposta tentadora, $23/365$ ou cerca de 1 em 16, está perto da resposta de outra pergunta: se mais alguém na sala faz aniversário no mesmo dia que <em>você</em>. Para isso, só contam os 22 pares de que você faz parte. Para uma coincidência entre duas pessoas quaisquer, todos os pares contam:</p>
+
+$$\binom{23}{2} = \frac{23 \cdot 22}{2} = 253$$
+
+<p>A probabilidade de um par não coincidir é $364/365$. Se os pares fossem independentes, a de nenhum dos 253 coincidir seria</p>
+
+$$\left(\frac{364}{365}\right)^{253} \approx 0.4995$$
+
+<p>O resultado fica perto de $0.493$, mas não é igual, porque os pares não são independentes: se Alice coincide com Bob e Bob coincide com Carol, então Alice coincide com Carol.</p>
+
+<h3>Uma fórmula para conta de padaria</h3>
+
+<p>Quando $x$ é pequeno, $1 - x$ fica perto de $e^{-x}$. A pessoa $k + 1$ precisa escapar de $k$ dias, o que tem probabilidade $1 - k/d$. Ao multiplicar as exponenciais, os expoentes se somam, e $1 + 2 + \dots + (n - 1)$ é de novo o número de pares:</p>
+
+$$P(\text{diferentes}) \approx \exp\left(-\frac{n(n - 1)}{2d}\right)$$
+
+<p>Então a probabilidade de haver coincidência é de aproximadamente</p>
+
+$$1 - \exp\left(-\frac{n(n - 1)}{2d}\right)$$
+
+<p>Para 23 pessoas e 365 dias, o expoente é $-253/365$, e a fórmula dá 0,500. O valor verdadeiro é um pouco maior, porque $1 - x$ está sempre abaixo de $e^{-x}$.</p>
+
+<p>Igualando a fórmula a $1/2$, chegamos a uma sala de $n \approx 1.18\sqrt{d}$ pessoas. Ela cresce com a raiz quadrada do número de dias, e por isso é tão menor que o ano.</p>
+
+<h3>Qualquer sala e qualquer ano</h3>
+
+<p>Sem a aproximação, com $n$ pessoas e $d$ dias, há coincidência com probabilidade</p>
+
+$$1 - \prod_{k=1}^{n-1} \left(1 - \frac{k}{d}\right)$$
+
+<p>Quando há mais pessoas do que dias, o produto contém o fator $1 - d/d = 0$, e a coincidência é certa.</p>

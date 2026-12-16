@@ -86,6 +86,9 @@ export function openPage(document, window) {
         setText($("copy-status"), "");
       }
       setText($("seed"), String(seed));
+      // The same puzzle in the other language starts with all of it.
+      const twin = $("twin");
+      if (twin) twin.search = writeAddress(seed, guess ? { ...values, guess } : values);
 
       for (const input of inputs("guess")) {
         input.checked = input.value === guess;

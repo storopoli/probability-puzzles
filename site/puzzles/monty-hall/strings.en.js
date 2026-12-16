@@ -7,6 +7,8 @@ const times = (n) => (n === 1 ? "once" : `${formatNumber(n)} times`);
 export const words = {
   playing: "Playing 1,000 rounds.",
   offer: "Play 1,000 more",
+  switched: "Switched",
+  stayed: "Stayed",
 
   /** What just happened at the doors, and what to do next. */
   prompt(round) {

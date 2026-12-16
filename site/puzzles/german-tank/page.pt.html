@@ -1,0 +1,95 @@
+<!-- art -->
+<svg hidden>
+  <g id="tank">
+    <path class="barrel" d="M14-22H40V-14H14Z"/>
+    <path d="M-22-10V-17Q-22-29-10-29H9Q20-29 20-17V-10Z"/>
+    <path d="M-30-12H30Q37-12 38-4L40 14H-40L-38-4Q-37-12-30-12Z"/>
+    <rect class="pupil" x="-42" y="11" width="84" height="17" rx="8.500"/>
+    <g class="wheels"><circle cx="-31" cy="19.500" r="4.500"/><circle cx="-10.500" cy="19.500" r="4.500"/><circle cx="10.500" cy="19.500" r="4.500"/><circle cx="31" cy="19.500" r="4.500"/></g>
+  </g>
+  <g id="flag"><path class="pole" d="M-9-28V-50"/><path class="pink" d="M-9-51L11-44L-9-37Z"/></g>
+  <g id="scale">
+    <path class="guide" d="M10 42H350M12.300 37V47M123.300 37V47M236.700 37V47M350 37V47M10 130H350M10 198H350M10 266H350"/>
+    <text x="12" y="64" text-anchor="middle">1</text>
+    <text x="123" y="64" text-anchor="middle">50</text>
+    <text x="237" y="64" text-anchor="middle">100</text>
+    <text x="350" y="64" text-anchor="end">150</text>
+  </g>
+  <g id="lanes">
+    <text x="10" y="90">O maior</text>
+    <text x="10" y="158">O maior + intervalo</text>
+    <text x="10" y="226">O dobro do maior</text>
+    <g id="stub-60"><path d="M316 75H350V81A4 4 0 0 0 350 89V95H316V89A4 4 0 0 0 316 81Z"/><text x="333" y="90">60</text></g>
+    <g id="stub-74"><path d="M316 143H350V149A4 4 0 0 0 350 157V163H316V157A4 4 0 0 0 316 149Z"/><text x="333" y="158">74</text></g>
+    <g id="stub-120"><path d="M316 211H350V217A4 4 0 0 0 350 225V231H316V225A4 4 0 0 0 316 217Z"/><text x="333" y="226">120</text></g>
+  </g>
+  <g id="truth">
+    <path d="M177.700 18V276"/>
+    <text x="177.700" y="13">o exército: 74 tanques</text>
+  </g>
+  <g id="tip"><circle r="6"/></g>
+</svg>
+
+<!-- stage -->
+<p class="plan">
+  <span data-caught="2"><b>A regra:</b> o exército numera os tanques 1, 2, 3 e assim por diante. Você captura dois ao acaso e lê os números.</span>
+  <span data-caught="4"><b>A regra:</b> o exército numera os tanques 1, 2, 3 e assim por diante. Você captura quatro ao acaso e lê os números.</span>
+  <span data-caught="10"><b>A regra:</b> o exército numera os tanques 1, 2, 3 e assim por diante. Você captura dez ao acaso e lê os números.</span>
+</p>
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="Os tanques desta incursão com os seus números, os mesmos números numa linha de 1 a 150 e, nessa escala, os palpites de três regras: o maior número, o maior mais o intervalo médio e o dobro do maior">
+  <div id="tanks">{{first.tanks}}</div>
+  <button type="button" class="pink-key" id="act">Capturar um tanque</button>
+  <div id="chart">{{first.chart}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+</figure>
+
+<!-- static -->
+<p class="plan"><span><b>A regra:</b> o exército numera os tanques 1, 2, 3 e assim por diante. Você captura quatro ao acaso e lê os números.</span></p>
+<figure>
+  {{last.tanks}}
+  {{last.chart}}
+  <figcaption>Uma incursão, com uma bandeira no tanque de maior número. Depois, os palpites de três regras em 1.000 incursões, em pilhas, com uma bola na média de cada uma. O bilhete ao lado de uma regra é o palpite que ela dá quando o maior número é 60.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>O exército desta página tem 74 tanques, e 74 também é o melhor palpite quando o maior dos seus quatro números é 60. Você talvez tenha dito 60, já que o exército não pode ser menor que isso. Mas o maior número que você captura só pode estar certo ou ser baixo demais. Ele está certo quando você por acaso captura o último tanque, em cerca de 1 de cada 19 incursões. Em todas as outras, ele fica aquém.</p>
+<p>Cada bilhete representa uma regra que parte do maior número. Em muitas incursões contra este exército, o palpite médio da regra é o número do seu bilhete:</p>
+<div>
+  <table class="adds guesses">
+    <tr><th scope="col">Palpite</th><th scope="col">Média</th><th scope="col">Baixo</th><th scope="col">Alto</th></tr>
+    <tr><th scope="row">O maior</th><td>60</td><td>95%</td><td>nunca</td></tr>
+    <tr><th scope="row">O maior mais um intervalo</th><td>74</td><td>40%</td><td>58%</td></tr>
+    <tr><th scope="row">O dobro do maior</th><td>120</td><td>5%</td><td>94%</td></tr>
+  </table>
+</div>
+<p>O intervalo vem dos tanques que você não capturou. Em média, os seus quatro números são 15, 30, 45 e 60, e eles dividem os outros 70 tanques em cinco grupos de 14:</p>
+<div>{{gaps}}</div>
+<p>Você não vê quantos tanques existem acima do seu maior número, mas pode contar os que faltam abaixo dele. Com 60 como maior número, quatro foram capturados e faltam 56, em quatro intervalos de 14 em média. Some mais um intervalo de 14, e você chega a 74. A regra nunca usa o tamanho do exército, e acerta em média com qualquer tamanho.</p>
+<p>Uma incursão sozinha ainda pode errar por muito. Com quatro tanques, a melhor regra fica a até 10 tanques da verdade em 49% das incursões, e os palpites dela têm um desvio padrão de cerca de 15 tanques.</p>
+<p>Se todos os tamanhos eram igualmente prováveis antes da incursão, então 60 é o tamanho mais provável depois dela. Mas a chance de ser exatamente 60 é de só 5%, e todos os outros tamanhos possíveis são maiores. A chance de o exército ter 75 tanques ou mais é de 50%, e a de ter 160 ou mais ainda é de 5%.</p>
+<p>No começo de 1943, a embaixada americana em Londres começou a estimar a produção de guerra alemã a partir das marcas e dos números de série de equipamentos capturados. Começou pelos pneus e passou para tanques, canhões e foguetes. Para os tanques, as estimativas foram muito mais precisas que os números dos serviços de inteligência dos Aliados, que muitas vezes eram um exagero enorme.</p>
+
+<!-- changed-answer -->
+<div data-rule="2">
+  <p>Com dois tanques, o palpite médio da melhor regra ainda é 74, mas os palpites se espalham muito mais. Eles ficam a até 10 tanques da verdade em só 24% das incursões, contra 49% com quatro tanques. O desvio padrão sobe de 15 tanques para 26.</p>
+  <p>O maior de dois números é só 50 em média, então a regra do bilhete 60 agora dá 50 em média, e a do bilhete 120 dá 100. A melhor regra ainda chega a 74, porque o intervalo médio cresceu de 14 tanques para 24.</p>
+</div>
+<div data-rule="10">
+  <p>Com dez tanques, o palpite médio da melhor regra ainda é 74, e agora os palpites ficam bem juntos. Eles ficam a até 10 tanques da verdade em 91% das incursões, contra 49% com quatro tanques. O desvio padrão cai de 15 tanques para 6.</p>
+  <p>O maior de dez números é 68 em média, então a regra do bilhete 60 agora dá 68 em média, e ainda fica baixa demais em 86% das incursões. A regra do bilhete 120 dá 136 em média, e quase sempre fica alta demais.</p>
+</div>
+
+<!-- rules -->
+<p>Suponha que você capture só dois tanques do mesmo exército, ou dez. Faça 1.000 incursões e compare quanto os palpites se espalham.</p>
+<fieldset class="live">
+  <legend>Tanques que você captura</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="caught" value="2"><span class="option">2</span></label>
+    <label class="choice"><input type="radio" name="caught" value="4" checked><span class="option">4</span></label>
+    <label class="choice"><input type="radio" name="caught" value="10"><span class="option">10</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Jogar de novo desde o primeiro tanque</a></p>
+</fieldset>

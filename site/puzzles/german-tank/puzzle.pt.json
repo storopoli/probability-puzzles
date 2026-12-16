@@ -1,0 +1,8 @@
+{
+  "title": "Problema dos tanques alemães",
+  "question": "Um exército numera os seus tanques 1, 2, 3 e assim por diante. Você captura quatro ao acaso, e o maior número que encontra é 60. Qual é o melhor palpite para o total de tanques do exército?",
+  "summary": "Capture quatro tanques e leia os números. De que tamanho é o exército?",
+  "guess": {
+    "prompt": "Quantos tanques o exército tem?"
+  }
+}

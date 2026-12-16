@@ -1,0 +1,8 @@
+{
+  "title": "Monty Hall",
+  "question": "Três portas, um carro. Você escolhe uma porta. O apresentador, que sabe onde está o carro, abre outra e mostra uma cabra. Trocar ou ficar?",
+  "summary": "Três portas, um carro. Trocar de porta ajuda?",
+  "guess": {
+    "prompt": "Se você trocar, quantas vezes ganha?"
+  }
+}

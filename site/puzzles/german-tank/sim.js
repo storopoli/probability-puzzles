@@ -1,5 +1,7 @@
 // The German tank problem: an army, a raid on it, and three rules to guess by.
 
+import { words } from "./strings.en.js";
+
 export const ARMY = 74;
 const TANKS = Array.from({ length: ARMY }, (_, i) => i + 1);
 
@@ -17,4 +19,4 @@ export const RULES = { 60: (m) => m, 74: exact, 120: (m) => 2 * m };
 export const BEST = "74";
 
 /** The last ticket. */
-export const answer = { num: ARMY, unit: "tanks" };
+export const answer = { num: ARMY, get unit() { return words.tanks; } };

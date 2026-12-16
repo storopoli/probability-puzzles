@@ -1,0 +1,8 @@
+{
+  "title": "Problema da secretária",
+  "question": "Vinte candidatos chegam um por um, em ordem aleatória. Contrate ou dispense na hora: ninguém volta, e você só pode comparar os que já viu. Com que frequência o melhor plano contrata o melhor dos 20?",
+  "summary": "Vinte candidatos, e ninguém volta. Você consegue contratar o melhor?",
+  "guess": {
+    "prompt": "Com que frequência o plano contrata o melhor?"
+  }
+}

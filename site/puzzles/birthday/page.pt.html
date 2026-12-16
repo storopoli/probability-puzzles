@@ -1,0 +1,56 @@
+<!-- stage -->
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="Um calendário com os aniversários de quem está na sala, as pessoas com uma linha para cada par e uma lâmpada para cada sala cheia">
+  <div id="calendar">{{first.calendar}}</div>
+  <div class="pair-of-keys" id="actions">
+    <button type="button" class="pink-key" id="fill" data-action="play">Encher a sala</button>
+    <button type="button" id="add">Mais alguém</button>
+    <button type="button" id="skip" data-action="skip" hidden>Pular</button>
+  </div>
+  <label class="slider" id="resize" hidden>Sala para <output id="size">23</output> pessoas
+    <input type="range" name="n" min="2" max="80" value="23">
+  </label>
+  <div class="people" id="people">{{first.people}}</div>
+  <div class="rooms">
+    <div id="player" hidden>
+      {{player}}
+    </div>
+    <div class="tallies" id="tally" aria-live="polite">{{first.tally}}</div>
+  </div>
+</figure>
+
+<!-- static -->
+<figure>
+  {{last.calendar}}
+  <div class="people">{{last.people}}</div>
+  <div class="tallies">{{last.tally}}</div>
+  <figcaption>Uma lâmpada para cada sala, acesa quando houve coincidência entre duas pessoas. {{last.status}}</figcaption>
+</figure>
+
+<!-- answer -->
+<div data-days="365">
+  <p>A coincidência é entre duas pessoas, então conte os pares. Cada par tem só 1 chance em 365 de fazer aniversário no mesmo dia, mas o número de pares cresce muito mais rápido que o de pessoas.</p>
+  <p>{{results.year}}</p>
+</div>
+
+<!-- changed-answer -->
+<div data-days="30">
+  <p>Com 30 dias, cada par tem 1 chance em 30. Bem menos pares já bastam, e a sala pode ser muito menor.</p>
+  <p>{{results.month}}</p>
+</div>
+<div data-days="7">
+  <p>Com 7 dias da semana, cada par tem 1 chance em 7. A partir de 8 pessoas, não há dias para todo mundo, então duas delas têm que cair no mesmo.</p>
+  <p>{{results.week}}</p>
+</div>
+
+<!-- rules -->
+<p>Agora pergunte só o dia do mês, em um mês de 30 dias. Ou só o dia da semana. A sala também fica menor. Qual é a chance de coincidência?</p>
+<fieldset class="live">
+  <legend>O calendário</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="days" value="365" checked><span class="option">365 dias</span></label>
+    <label class="choice"><input type="radio" name="days" value="30"><span class="option">30 dias</span></label>
+    <label class="choice"><input type="radio" name="days" value="7"><span class="option">7 dias</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Voltar à sala vazia e jogar de novo</a></p>
+</fieldset>

@@ -5,12 +5,13 @@
 </head>
 <body>
 {{art}}
-<header></header>
+<header>{{languages}}</header>
 <main class="lost">
-<h1 class="title">{{t.notFoundTitle}}</h1>
+<h1 class="title" data-pt="{{pt.notFoundTitle}}">{{t.notFoundTitle}}</h1>
 <div class="door"><svg viewBox="0 0 100 150" aria-hidden="true"><g class="goat"><use href="#goat"/><text x="50" y="32" text-anchor="middle">404</text></g></svg></div>
-<p>{{t.notFound}}</p>
-<p><a class="key" id="home" href="./">{{t.notFoundLink}}</a></p>
+<p data-pt="{{pt.notFound}}">{{t.notFound}}</p>
+<p><a class="key" id="home" href="./" data-pt="{{pt.notFoundLink}}">{{t.notFoundLink}}</a></p>
+<noscript><p lang="pt-BR">{{pt.notFound}}</p></noscript>
 </main>
 </body>
 </html>

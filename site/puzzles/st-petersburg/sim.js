@@ -1,5 +1,7 @@
 // The St. Petersburg game: one game, many games, and the exact answers.
 
+import { words } from "./strings.en.js";
+
 export const MILLION = 1e6;
 
 /**
@@ -46,4 +48,4 @@ export const exact = (bank) => Math.log2(bank) + 1;
 
 /** The last ticket. */
 export const answer = (bank) =>
-  bank < Infinity ? { num: exact(bank), unit: "coins on average" } : { words: "No limit", unit: "to the average" };
+  bank < Infinity ? { num: exact(bank), unit: words.average } : words.noLimit;

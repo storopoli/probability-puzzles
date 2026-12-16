@@ -1,4 +1,4 @@
-// The two envelopes: how Bob fills them, and what swapping wins.
+// How Bob fills the envelopes, and what swapping wins.
 
 /** What you can hold. The other envelope never has double the last. */
 export const AMOUNTS = [1, 2, 4, 8, 16, 32, 64];
@@ -17,5 +17,5 @@ export const swapped = ({ kept, gains, limit }) =>
 /** How much more that is than by keeping, as a share. */
 export const lead = (state) => swapped(state) / state.kept - 1;
 
-/** The same on average, by the formula the derivation ends with. */
+/** The same on average, by the formula of the derivation. */
 export const exact = (limit) => (limit < MOST ? limit / 189 : 0);

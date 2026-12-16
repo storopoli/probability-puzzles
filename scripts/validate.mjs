@@ -54,6 +54,74 @@ export function validatePuzzle(puzzle, slug) {
   return puzzle;
 }
 
+/**
+ * A puzzle with the words of its puzzle.pt.json. Numbers and parameters stay
+ * those of puzzle.json.
+ *
+ * @param {object} puzzle the contents of puzzle.json
+ * @param {{ title: string, question: string, summary: string,
+ *   guess: { prompt: string, labels?: Record<string, string> } }} words
+ *   `labels` has the tickets that have words on them, by their English label
+ */
+export function translatePuzzle(puzzle, { title, question, summary, guess, ...rest }) {
+  const where = `${puzzle.slug}/puzzle.pt.json`;
+  check(!Object.keys(rest).length, `${where}: ${Object.keys(rest)} is no text, and stays in puzzle.json`);
+  const { prompt, labels = {}, ...others } = guess ?? {};
+  check(!Object.keys(others).length, `${where}: guess.${Object.keys(others)} is no text, and stays in puzzle.json`);
+  const options = puzzle.guess.options.map((option) => {
+    if (option.label === undefined) return option;
+    const label = labels[option.label] ?? option.label;
+    check(label !== option.label || !hasWords(label), `${where}: guess.labels needs "${option.label}"`);
+    return { ...option, label };
+  });
+  const translated = { ...puzzle, title, question, summary, guess: { ...puzzle.guess, prompt, options } };
+  try {
+    return validatePuzzle(translated, puzzle.slug);
+  } catch (error) {
+    throw new Error(error.message.replace("puzzle.json", "puzzle.pt.json"));
+  }
+}
+
+/** Whether markup has anything to read: text, or a name for a screen reader. */
+export const hasWords = (markup) =>
+  /\p{L}/u.test(markup.replace(/\{\{[^}]*\}\}|<[^>]*>/g, "")) || /\s(aria-label|title|alt)="/.test(markup);
+
+/** The parts of page.html, with those that have words from page.pt.html. */
+export function translateParts(parts, words, slug) {
+  const where = `${slug}/page.pt.html`;
+  for (const name of Object.keys(words)) check(name in parts, `${where}: page.html has no part "${name}"`);
+  for (const [name, markup] of Object.entries(parts)) {
+    check(name in words || !hasWords(markup), `${where}: the part "${name}" has words to translate`);
+    check(!(name in words) || hasWords(markup), `${where}: the part "${name}" has no words, and stays in page.html`);
+  }
+  return { ...parts, ...words };
+}
+
+/**
+ * The references with the Wikipedia article and the notes of refs.pt.json.
+ * Authors, titles and places stay as they are in print.
+ *
+ * @param {object[]} refs the contents of refs.json
+ * @param {{ wikipedia: object, notes: Record<string, string> }} words the
+ *   notes are named by the DOI of their source, its URL, or its title
+ */
+export function translateRefs(refs, { wikipedia, notes }, slug) {
+  const where = `${slug}/refs.pt.json`;
+  const nameOf = (ref) => ref.doi ?? ref.url ?? ref.title;
+  const isPrimary = ({ kind }) => kind === "primary";
+  check(isText(wikipedia?.title), `${where}: wikipedia.title must be trimmed text`);
+  check(
+    /^https:\/\/(pt|en)\.wikipedia\.org\/wiki\//.test(wikipedia.url),
+    `${where}: wikipedia.url must be an article, in English if there is none in Portuguese`,
+  );
+  const known = refs.filter((ref) => isPrimary(ref) && ref.comment).map(nameOf);
+  for (const name of known) check(isText(notes?.[name]), `${where}: notes needs "${name}"`);
+  for (const name of Object.keys(notes)) check(known.includes(name), `${where}: refs.json has no note for "${name}"`);
+  return refs.map((ref) =>
+    isPrimary(ref) ? { ...ref, comment: notes[nameOf(ref)] } : { kind: ref.kind, ...wikipedia },
+  );
+}
+
 /** @param {object[]} refs the contents of refs.json */
 export function validateRefs(refs, slug) {
   const where = `${slug}/refs.json`;

@@ -1,0 +1,57 @@
+<!-- stage -->
+<p class="plan">
+  <span data-plan="follow"><b>O plano:</b> comece pela caixa com o seu próprio número. Depois abra a caixa com o número que achar dentro.</span>
+  <span data-plan="random"><b>O plano:</b> abrir caixas ao acaso e torcer.</span>
+</p>
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="Uma caixa de perto, todas as caixas com as abertas acesas, e as caixas abertas como uma barra para cada ciclo, contra uma linha no número de tentativas">
+  <div class="table" id="close-up">{{first.closeUp}}</div>
+  <button type="button" class="pink-key" id="act">Abrir a caixa 1</button>
+  <div id="grid">{{first.grid}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+  <div class="tallies" id="panel">{{first.panel}}</div>
+</figure>
+
+<!-- static -->
+<figure>
+  {{last.grid}}
+  <div class="tallies">{{last.panel}}</div>
+  <div class="tallies">{{last.tally}}</div>
+  <figcaption>Primeiro uma prisão, em que um ciclo de 77 caixas era comprido demais. Depois, uma lâmpada para cada uma de 1.001 prisões, acesa quando todos os 100 saíram livres.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>O plano: abra a caixa com o seu próprio número, depois a caixa com o número que achar ali, e assim por diante. Os números levam você por um ciclo de caixas, e a última caixa do ciclo tem o seu número.</p>
+<p>Por isso os prisioneiros não ganham nem perdem um por um. Todos os que estão num ciclo de até 50 caixas acham o seu número. Todos os que estão num ciclo mais comprido falham. Cerca de 7 vezes em 10 existe um ciclo mais comprido. Nas outras 3 vezes em 10, todos os 100 saem livres.</p>
+<p>Cada prisioneiro continua achando o seu número só metade das vezes. O plano faz com que eles falhem juntos.</p>
+
+<!-- changed-answer -->
+<div data-rule="random/100">
+  <p>Cada prisioneiro continua achando o seu número metade das vezes. Mas agora eles acertam ou falham um por um, e todos os 100 precisam ter sorte ao mesmo tempo. É como tirar cara 100 vezes seguidas. Se você testasse 1.000 prisões por segundo, ainda esperaria muito mais que a idade do universo.</p>
+</div>
+<div data-rule="random/10">
+  <p>Cada um dos 10 acha o seu número metade das vezes, não importa o que os outros façam. Todos precisam ter sorte ao mesmo tempo, como quem tira cara 10 vezes seguidas: 1 vez em 1.024.</p>
+</div>
+<div data-rule="follow/10">
+  <p>Com 10 caixas e 5 tentativas, todos saem livres quando nenhum ciclo passa de 5 caixas. Isso acontece 35% das vezes. Ter mais prisioneiros quase não piora a chance. Com um milhão deles, ela ainda seria de 31%.</p>
+</div>
+
+<!-- rules -->
+<p>Suponha que cada prisioneiro abra caixas ao acaso. Com que frequência todos saem livres agora? Ou mande só 10 prisioneiros, com 5 tentativas cada um. Aí você vê todos os números e pode seguir os ciclos com os olhos.</p>
+<fieldset class="live">
+  <legend>O plano</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="plan" value="follow" checked><span class="option">Seguir os números</span></label>
+    <label class="choice"><input type="radio" name="plan" value="random"><span class="option">Abrir ao acaso</span></label>
+  </div>
+</fieldset>
+<fieldset class="live">
+  <legend>Prisioneiros e caixas</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="n" value="100" checked><span class="option">100</span></label>
+    <label class="choice"><input type="radio" name="n" value="10"><span class="option">10</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Jogar de novo com as caixas fechadas</a></p>
+</fieldset>

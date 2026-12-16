@@ -1,0 +1,105 @@
+<p>O exército tem $N$ tanques, numerados de $1$ a $N$. Você captura $k$ deles ao acaso, então todo conjunto de $k$ tanques é igualmente provável. Seja $M$ o maior número que você encontra.</p>
+
+<h3>A probabilidade de cada maior número</h3>
+
+<p>Há $\binom{N}{k}$ conjuntos de $k$ tanques. Um conjunto em que o maior número é $m$ contém o tanque $m$, e os outros $k - 1$ vêm dos $m - 1$ tanques abaixo dele. Então</p>
+
+$$P(M = m) = \frac{\binom{m - 1}{k - 1}}{\binom{N}{k}}$$
+
+<p>para todo $m$ de $k$ a $N$. Com $N = 74$ e $k = 4$, o maior número é o último tanque com probabilidade</p>
+
+$$P(M = 74) = \frac{\binom{73}{3}}{\binom{74}{4}} = \frac{4}{74}$$
+
+<h3>A média do maior número</h3>
+
+<p>As probabilidades somam 1, o que significa que</p>
+
+$$\sum_{m=k}^{N} \binom{m - 1}{k - 1} = \binom{N}{k}$$
+
+<p>Isso vale para quaisquer $N$ e $k$, e se chama identidade do taco de hóquei. Ela também dá a média. Primeiro escreva os coeficientes binomiais por extenso para ver que</p>
+
+$$m \binom{m - 1}{k - 1} = k \binom{m}{k}$$
+
+<p>Depois use a identidade de novo, com $N + 1$ e $k + 1$ no lugar de $N$ e $k$:</p>
+
+$$\begin{aligned} E(M) &= \frac{k}{\binom{N}{k}} \sum_{m=k}^{N} \binom{m}{k} \\ &= \frac{k \binom{N + 1}{k + 1}}{\binom{N}{k}} \\ &= \frac{k\,(N + 1)}{k + 1} \end{aligned}$$
+
+<p>Com $N = 74$ e $k = 4$, a média é $\frac{4 \cdot 75}{5} = 60$.</p>
+
+<h3>O mesmo com intervalos</h3>
+
+<p>Os seus $k$ tanques dividem os outros $N - k$ em $k + 1$ grupos: os que ficam abaixo do seu menor número, os que ficam entre dois vizinhos e os que ficam acima de $M$. Um conjunto de $k$ tanques é a mesma coisa que uma lista de $k + 1$ tamanhos de grupo que somam $N - k$, e todas as listas são igualmente prováveis. Se você troca dois grupos de uma lista, obtém outra lista com a mesma probabilidade. Então todos os grupos têm o mesmo tamanho médio:</p>
+
+$$\frac{N - k}{k + 1}$$
+
+<p>Para 74 tanques e quatro capturados, isso dá $\frac{70}{5} = 14$.</p>
+
+<p>O grupo acima de $M$ é o que você não vê. Os outros $k$ grupos têm juntos $M - k$ tanques, então o tamanho médio deles na sua incursão é</p>
+
+$$\frac{M - k}{k} = \frac{M}{k} - 1$$
+
+<p>Em média, esse também é o tamanho do grupo acima de $M$. Some-o a $M$, e você tem a regra.</p>
+
+<h3>Certa em média, para qualquer exército</h3>
+
+<p>Confira com a média de $M$:</p>
+
+$$\begin{aligned} &E\left(M + \frac{M}{k} - 1\right) \\ &= \frac{k + 1}{k} \cdot \frac{k\,(N + 1)}{k + 1} - 1 \\ &= N \end{aligned}$$
+
+<p>Uma regra que acerta em média para todo $N$ se chama não viesada. O maior número sozinho dá $60$ em média para o nosso exército, e o dobro do maior dá $120$.</p>
+
+<p>Os erros, porém, são assimétricos. Com $N = 74$ e $k = 4$, o palpite é alto demais em 58% das incursões e baixo demais em 40%. Quando é baixo demais, ele erra por mais.</p>
+
+<h3>Quanto uma incursão pode errar</h3>
+
+<p>Os mesmos passos de $E(M)$ dão a média de $M(M + 1)$, que é</p>
+
+$$\frac{k\,(N + 1)(N + 2)}{k + 2}$$
+
+<p>Dela e de $E(M)$ sai a variância de $M$. A regra multiplica $M$ por $\frac{k + 1}{k}$, então a variância dela é $\left(\frac{k + 1}{k}\right)^2$ vezes maior:</p>
+
+$$\frac{(N - k)(N + 1)}{k\,(k + 2)}$$
+
+<p>Com $N = 74$ e $k = 4$, ela é $218.75$, um desvio padrão de $14.8$ tanques. Com dois tanques o desvio padrão é $26.0$, e com dez é $6.3$.</p>
+
+<h3>Por que esta regra é a melhor</h3>
+
+<p>Existem outras regras não viesadas. Bob usa o dobro da média dos seus números, menos 1. Com 19, 40, 42 e 60, o palpite dele é 79,5. A variância dele é</p>
+
+$$\frac{(N - k)(N + 1)}{3k}$$
+
+<p>o que dá um desvio padrão de $20.9$ tanques para quatro de 74. O palpite dele pode até ser menor que um número que ele tem na mão.</p>
+
+<p>Nenhuma regra não viesada tem variância menor que a nossa. Quando você sabe que $M = m$, os outros $k - 1$ números são uma escolha ao acaso de $1$ a $m - 1$, seja qual for $N$, então eles não dizem mais nada sobre $N$. Pegue qualquer regra não viesada e troque o palpite dela pela média dos seus palpites em todas as incursões com o mesmo $M$. A regra continua não viesada, e a variância dela não pode subir.</p>
+
+<p>O que sobra é uma regra não viesada que usa só $M$, e existe uma só. Se $N = k$, então $M$ é sempre $k$, e a regra tem que dar o palpite $k$ ali. Se $N = k + 1$, então $M$ é $k$ ou $k + 1$, e o primeiro palpite já está fixado, então a média fixa o segundo. Siga assim, e todos os palpites ficam fixados.</p>
+
+<h3>A resposta bayesiana</h3>
+
+<p>Alice calcula a probabilidade de cada tamanho do exército, dado que $M = m$. Ela supõe que todos os tamanhos eram igualmente prováveis antes da incursão. Então um tamanho $n$ tem probabilidade proporcional a $P(M = m)$ para um exército de $n$ tanques, que é proporcional a $1/\binom{n}{k}$, para todo $n$ a partir de $m$.</p>
+
+<p>Para $k \ge 2$ a soma sobre todo $n$ é finita, porque cada termo é uma diferença:</p>
+
+$$\begin{aligned} &\frac{1}{\binom{n}{k}} = \\ &\frac{k}{k - 1} \left( \frac{1}{\binom{n - 1}{k - 1}} - \frac{1}{\binom{n}{k - 1}} \right) \end{aligned}$$
+
+<p>Some isso a partir de $n = m$. Todos menos o primeiro se cancelam, então</p>
+
+$$\begin{aligned} &P(N = n \mid m) \\ &= \frac{k - 1}{k} \cdot \frac{\binom{m - 1}{k - 1}}{\binom{n}{k}} \end{aligned}$$
+
+<p>Somados a partir de qualquer outro $n$, eles dão</p>
+
+$$P(N \ge n \mid m) = \frac{\binom{m - 1}{k - 1}}{\binom{n - 1}{k - 1}}$$
+
+<p>Para $m = 60$ e $k = 4$, o tamanho mais provável é $60$, com probabilidade $0.05$. A probabilidade de 75 tanques ou mais é $0.50$, então o meio da distribuição fica quase onde a nossa regra põe o palpite. A probabilidade de 160 ou mais é $0.05$.</p>
+
+<p>A média soma $P(N \ge n \mid m)$ sobre todo $n$ a partir de $1$. Os primeiros $m - 1$ termos são $1$. Os outros se somam do mesmo jeito que antes, o que exige $k \ge 3$:</p>
+
+$$\begin{aligned} &E(N \mid m) \\ &= (m - 1) + \frac{m - 1}{k - 2} \\ &= \frac{(m - 1)(k - 1)}{k - 2} \end{aligned}$$
+
+<p>Isso dá $88.5$ para $m = 60$ e $k = 4$. É maior que $74$ porque alguns exércitos muito grandes continuam possíveis, e eles puxam a média para cima.</p>
+
+<h3>A resposta</h3>
+
+<p>A partir de $k$ tanques em que o maior número é $m$, o melhor palpite para o tamanho do exército é</p>
+
+$$m + \frac{m}{k} - 1$$

@@ -231,10 +231,20 @@ describe("landing page", () => {
 
 describe("size budgets, in bytes as written", () => {
   const KB = 1024;
-  const sizeOf = (folder) =>
-    readdirSync(join(SITE, folder))
-      .filter((name) => name.endsWith(".js"))
-      .reduce((sum, name) => sum + statSync(join(SITE, folder, name)).size, 0);
+
+  /**
+   * The size of a folder's scripts for a reader of one language: the copies
+   * under pt/ stand in for the modules they were made from, and the rest of
+   * the folder is the same file for both.
+   */
+  const sizeOf = (folder, language) => {
+    const scripts = (path) => files.filter((file) => posix.dirname(file) === path && file.endsWith(".js"));
+    const original = (copy) => copy.slice("pt/".length).replace("strings.pt.js", "strings.en.js");
+    const copies = language === "pt" ? scripts(`pt/${folder}`) : [];
+    const shared = scripts(folder).filter((file) => !copies.map(original).includes(file));
+    return [...shared, ...copies].reduce((sum, file) => sum + statSync(join(dist, file)).size, 0);
+  };
+  const hasPage = (slug, language) => files.includes(`${language === "pt" ? "pt/" : ""}${slug}/index.html`);
 
   // Puzzles allowed over the budget, with the limit each was given.
   // Birthday has a figure in two parts, three kinds of day and two players,
@@ -272,15 +282,34 @@ describe("size budgets, in bytes as written", () => {
     "two-envelopes": 9.75 * KB,
   };
 
-  it("shared code is at most 24 KB", () => {
-    const size = sizeOf("lib");
-    assert.ok(size <= 24 * KB, `site/lib is ${size} bytes`);
+  // The limit of a puzzle in Portuguese, where it does not fit in the same one.
+  // Its words run longer, and its copies name the modules of both languages by
+  // a longer path, which takes some 100 bytes of a puzzle.
+  const IN_PORTUGUESE = {
+    "boy-or-girl": 8.25 * KB,
+    "sticker-album": 13.5 * KB,
+    "gamblers-ruin": 10 * KB,
+    "penneys-game": 10.5 * KB,
+    "100-prisoners": 14.5 * KB,
+    secretary: 10.75 * KB,
+    "two-envelopes": 10 * KB,
+    "polya-urn": 9.75 * KB,
+  };
+
+  it("shared code is at most 24 KB in each language", () => {
+    for (const language of ["en", "pt"]) {
+      const size = sizeOf("lib", language);
+      assert.ok(size > 0 && size <= 24 * KB, `lib is ${size} bytes in ${language}`);
+    }
   });
 
-  it("a puzzle is at most 8 KB", () => {
-    for (const slug of PUBLISHED) {
-      const size = sizeOf(`puzzles/${slug}`);
-      assert.ok(size <= (EXCEPTIONS[slug] ?? 8 * KB), `${slug} is ${size} bytes`);
+  it("a puzzle is at most 8 KB in each language", () => {
+    for (const language of ["en", "pt"]) {
+      for (const slug of PUBLISHED.filter((name) => hasPage(name, language))) {
+        const size = sizeOf(`puzzles/${slug}`, language);
+        const limit = (language === "pt" && IN_PORTUGUESE[slug]) || (EXCEPTIONS[slug] ?? 8 * KB);
+        assert.ok(size > 0 && size <= limit, `${slug} is ${size} bytes in ${language}`);
+      }
     }
   });
 });

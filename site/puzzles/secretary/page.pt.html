@@ -1,0 +1,63 @@
+<!-- stage -->
+<p class="plan">
+  <span data-board="hand"><b>A regra:</b> contrate ou dispense na hora, sem voltar atrás. Você só vê a posição de cada um até agora.</span>
+  <span class="away" data-board="0"><b>O plano:</b> não dispense ninguém. Contrate o primeiro candidato, seja quem for.</span>
+  <span class="away" data-board="2"><b>O plano:</b> dispense os 2 primeiros. Depois contrate o primeiro que superar os dois.</span>
+  <span class="away" data-board="7"><b>O plano:</b> dispense os 7 primeiros. Depois contrate o primeiro que superar todos eles.</span>
+  <span class="away" data-board="14"><b>O plano:</b> dispense os 14 primeiros. Depois contrate o primeiro que superar todos eles.</span>
+</p>
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="Uma carta para cada um dos 20 candidatos, na ordem em que chegam, e embaixo em quantos jogos o contratado foi o melhor, outro candidato ou ninguém">
+  <div class="pick">
+    <button type="button" class="lemon-key" id="hire" hidden>Contratar</button>
+    <button type="button" class="pink-key" id="act">Virar a primeira</button>
+  </div>
+  <div id="cards">{{first.cards}}</div>
+  <div id="player" hidden>
+    <p class="note" id="plan"></p>
+    {{player}}
+  </div>
+  <div class="tallies" id="panel">{{first.panel}}</div>
+</figure>
+
+<!-- static -->
+<p class="plan"><span><b>O plano:</b> dispense os 7 primeiros. Depois contrate o primeiro que superar todos eles.</span></p>
+<figure>
+  {{last.cards}}
+  <div class="tallies">{{last.panel}}</div>
+  <figcaption>O último de 1.000 jogos do plano, com as posições verdadeiras. Depois, uma lâmpada para cada jogo: acesa quando o plano contratou o melhor, cinza quando contratou outro e vazia quando não contratou ninguém.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>Seria de esperar bem menos. Quem contrata alguém ao acaso fica com o melhor dos 20 só 1 vez em 20, e aqui nem dá para voltar a alguém de quem você gostou. Mesmo assim, o plano contrata o melhor em 38% dos jogos, mais que 1 em 3.</p>
+<p>Ele funciona porque os 7 primeiros são uma amostra. Eles mostram quão bom um candidato pode ser. Poucos dos outros superam o melhor desses 7, então quem supera muitas vezes é o melhor de todos os 20. O plano contrata alguém em 65% dos jogos, e em 59% desses achou o melhor.</p>
+<p>A amostra tem um preço. Em 35% dos jogos, o melhor dos 20 é um dos 7 primeiros. Aí ninguém supera esses 7, você dispensa todo mundo e termina sem ninguém. Nos outros 27% dos jogos, você contrata cedo demais: alguém supera os 7 primeiros, mas o melhor ainda está por vir.</p>
+<p>Se você dispensa menos gente, contrata cedo demais com mais frequência. Se dispensa mais, é mais comum o melhor já ter passado. A chance é maior em 7:</p>
+<div>{{peak}}</div>
+<p>Ter mais candidatos quase não dificulta. Com 100, dispense os 37 primeiros, e você contrata o melhor em 37% dos jogos. Com um milhão, uma escolha às cegas quase não tem esperança. O plano dispensa os primeiros 37% e ainda contrata o melhor em 37% dos jogos.</p>
+<p>O enigma saiu impresso pela primeira vez em 1960, na coluna de Martin Gardner na <i>Scientific American</i>. Muito antes, o astrônomo Johannes Kepler tinha vivido algo parecido. Numa carta de 1613, ele contou como escolheu entre onze candidatas a esposa. Quando voltou à quarta, ela o recusou.</p>
+
+<!-- changed-answer -->
+<div data-rule="0">
+  <p>Se você não dispensa ninguém, a escolha é às cegas. O primeiro candidato tem a mesma chance de ser o melhor que qualquer outro, então você contrata o melhor 1 vez em 20. Você nunca termina sem ninguém, mas 19 vezes em 20 um candidato melhor ainda estava por vir.</p>
+</div>
+<div data-rule="2">
+  <p>Se você dispensa 2, a amostra é pequena, e é fácil superar o melhor dos dois. O plano termina sem ninguém em só 10% dos jogos. Mas em 65% ele contrata cedo demais, antes de o melhor chegar. Ele contrata o melhor em 25%.</p>
+</div>
+<div data-rule="14">
+  <p>Se você dispensa 14, a amostra é grande. Quando o plano então contrata alguém, achou o melhor de todos os 20 em 86% dos casos. Mas em 70% dos jogos o melhor é um desses 14, e você termina sem ninguém. Por isso o plano contrata o melhor em só 26% dos jogos, mais ou menos como com 2.</p>
+</div>
+<div>{{bars}}</div>
+
+<!-- rules -->
+<p>Suponha que você dispense menos candidatos no começo, ou mais. Deixe esse plano jogar 1.000 vezes e veja o que dá errado: ele contrata cedo demais ou termina sem ninguém?</p>
+<fieldset class="live">
+  <legend>Dispensar os primeiros</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="pass" value="0"><span class="option">0</span></label>
+    <label class="choice"><input type="radio" name="pass" value="2"><span class="option">2</span></label>
+    <label class="choice"><input type="radio" name="pass" value="7" checked><span class="option">7</span></label>
+    <label class="choice"><input type="radio" name="pass" value="14"><span class="option">14</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Jogar de novo desde a primeira carta</a></p>
+</fieldset>

@@ -1,0 +1,65 @@
+<p>Há $n$ candidatos, e todas as $n!$ ordens são igualmente prováveis. Você ganha se contratar o melhor de todos.</p>
+
+<h3>Por que o melhor plano é assim</h3>
+
+<p>O argumento a seguir é um esboço e deixa alguns detalhes de fora.</p>
+
+<p>Só um candidato que é o melhor até agora pode ser o melhor de todos, então nunca contrate outro. Suponha que o candidato $j$ seja o melhor até agora. Ele é o melhor de todos se o melhor dos $n$ está entre os $j$ primeiros, então você ganha ao contratá-lo com probabilidade</p>
+
+$$\frac{j}{n}$$
+
+<p>Ela cresce com $j$. Se você dispensa, só pode ganhar mais tarde. A probabilidade disso diminui, ou fica igual, quando $j$ cresce: com menos candidatos por vir, restam menos escolhas. Ela também não depende da ordem dos $j$ primeiros entre si, porque essa ordem não diz nada sobre quando virá um novo melhor.</p>
+
+<p>Então uma probabilidade sobe e a outra não. No começo é melhor dispensar, e a partir de algum candidato é melhor contratar. Esse é o plano desta página: dispensar os primeiros e depois contratar o primeiro que for o melhor até agora. Falta achar quantos dispensar.</p>
+
+<h3>A probabilidade de um plano</h3>
+
+<p>Dispense os primeiros $r - 1$ candidatos, de modo que $r$ seja o primeiro que você pode contratar. Para $r = 1$, você contrata o primeiro candidato, que é o melhor com probabilidade $\frac{1}{n}$. Agora considere $r \ge 2$.</p>
+
+<p>O melhor de todos é o candidato $k$ com probabilidade $\frac{1}{n}$, para todo $k$. Se $k < r$, você dispensou o melhor e perde. Se $k \ge r$, você ganha exatamente quando não contratou ninguém antes de $k$.</p>
+
+<p>Olhe para os $k - 1$ candidatos antes do melhor, e digamos que Alice seja a melhor deles. Se Alice está entre os primeiros $r - 1$, ninguém depois deles supera Alice até chegar o melhor de todos, e você contrata o melhor. Se ela vem mais tarde, você contrata Alice ou alguém antes dela, e perde. Alice tem a mesma probabilidade de estar em cada um dos $k - 1$ lugares, então você ganha com probabilidade</p>
+
+$$\frac{r - 1}{k - 1}$$
+
+<h3>A soma</h3>
+
+<p>Some isso para cada lugar $k$ em que o melhor pode estar:</p>
+
+$$\begin{aligned} P(r) &= \sum_{k=r}^{n} \frac{1}{n} \cdot \frac{r - 1}{k - 1} \\ &= \frac{r - 1}{n} \sum_{k=r}^{n} \frac{1}{k - 1} \end{aligned}$$
+
+<p>Para $n = 20$ e $r = 8$, você dispensa 7:</p>
+
+$$\begin{aligned} &\frac{7}{20} \left( \frac{1}{7} + \frac{1}{8} + \dots + \frac{1}{19} \right) \\ &= 0.3842 \end{aligned}$$
+
+<p>Você termina sem ninguém exatamente quando o melhor de todos está entre os primeiros $r - 1$. Isso tem probabilidade $\frac{r - 1}{n}$, aqui $\frac{7}{20} = 0.35$.</p>
+
+<h3>Onde fica o pico</h3>
+
+<p>Dispensar um candidato a mais, $r$ em vez de $r - 1$, muda a probabilidade em</p>
+
+$$\begin{aligned} &P(r + 1) - P(r) \\ &= \frac{1}{n} \left( \sum_{k=r+1}^{n} \frac{1}{k - 1} - 1 \right) \end{aligned}$$
+
+<p>A soma perde um termo cada vez que $r$ aumenta em um. Então a probabilidade sobe enquanto a soma está acima de $1$ e cai quando ela fica abaixo de $1$, e há um pico só. Para $n = 20$, a soma passa por $1$ entre $r = 7$ e $r = 8$:</p>
+
+$$\begin{aligned} \frac{1}{7} + \frac{1}{8} + \dots + \frac{1}{19} &= 1.098 \\ \frac{1}{8} + \dots + \frac{1}{19} &= 0.955 \end{aligned}$$
+
+<p>Então a probabilidade ainda sobe de $r = 7$ para $r = 8$ e cai depois disso. O melhor é $r = 8$, que dispensa 7.</p>
+
+<h3>Muitos candidatos</h3>
+
+<p>Para $n$ grande, a soma fica perto da área embaixo da curva $1/t$ de $r$ a $n$, que é $\ln \frac{n}{r}$. Escreva $x = \frac{r}{n}$ para a parte que você dispensa. Então</p>
+
+$$P(r) \approx \frac{r}{n} \ln \frac{n}{r} = -x \ln x$$
+
+<p>A inclinação de $-x \ln x$ é $-\ln x - 1$. Ela é zero quando $\ln x = -1$, então o pico fica em</p>
+
+$$x = \frac{1}{e} = 0.3679$$
+
+<p>A probabilidade ali é $-\frac{1}{e} \ln \frac{1}{e}$, que é $\frac{1}{e}$ de novo. Então, com muitos candidatos, você dispensa cerca de 37% deles e contrata o melhor em cerca de 37% dos jogos. Para $n = 100$, os números exatos são 37 candidatos e $0.3710$.</p>
+
+<h3>A resposta</h3>
+
+<p>Se você dispensa os primeiros $r - 1$ de $n$ candidatos e depois contrata o primeiro que for o melhor até agora, contrata o melhor de todos com probabilidade</p>
+
+$$\begin{cases} \dfrac{1}{n} & \text{se } r = 1 \\[1em] \dfrac{r - 1}{n} \displaystyle\sum_{k=r}^{n} \frac{1}{k - 1} & \text{se } r \ge 2 \end{cases}$$

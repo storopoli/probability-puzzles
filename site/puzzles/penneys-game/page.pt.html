@@ -1,0 +1,69 @@
+<!-- art -->
+<svg hidden>
+  <g id="H"><circle class="lemon" r="18"/><text y="6.500">C</text></g>
+  <g id="T"><circle class="violet" r="18"/><text y="6.500">K</text></g>
+  <g id="slot"><circle r="17"/></g>
+</svg>
+
+<!-- stage -->
+<p class="plan">
+  <span data-first="you"><b>A regra:</b> você escolhe três jogadas seguidas. Bob vê e escolhe as dele. Ganha a primeira sequência a sair.</span>
+  <span data-first="bob"><b>A regra:</b> Bob escolhe três jogadas seguidas. Você vê e escolhe as suas. Ganha a primeira sequência a sair.</span>
+</p>
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="Suas três moedas e as de Bob, as últimas oito jogadas e uma lâmpada para cada jogo que você ou Bob ganhou">
+  <div class="race">
+    <p>Você</p>
+    <div class="coins" id="you" role="group" aria-label="Sua sequência. Aperte uma moeda para virá-la.">{{first.you}}</div>
+    <p id="you-left">mais 3</p>
+    <p>Bob</p>
+    <div class="coins" id="bob">{{first.bob}}</div>
+    <p id="bob-left">mais 3</p>
+  </div>
+  <div id="strip">{{first.strip}}</div>
+  <button type="button" class="pink-key" id="flip">Jogar a moeda</button>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+  <div class="tallies" id="panel">{{first.panel}}</div>
+</figure>
+
+<!-- static -->
+<p class="plan"><span><b>A regra:</b> você escolhe três jogadas seguidas. Bob vê e escolhe as dele. Ganha a primeira sequência a sair.</span></p>
+<figure>
+  <div class="race">
+    <p>Você</p>
+    <div class="coins">{{last.you}}</div>
+    <p></p>
+    <p>Bob</p>
+    <div class="coins">{{last.bob}}</div>
+    <p></p>
+  </div>
+  {{last.strip}}
+  <div class="tallies">{{last.panel}}</div>
+  <figcaption>O último de 1.000 jogos, com C para cara e K para coroa. Depois, uma lâmpada para cada jogo: acesa quando você ganhou e na cor de Bob quando ele ganhou.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>Seria de esperar um jogo equilibrado, ou uma pequena vantagem para quem escolhe primeiro. Em três jogadas quaisquer, as oito sequências são igualmente prováveis, e ninguém pegou uma antes de você. Mesmo assim, Bob consegue ganhar pelo menos 2 vezes em 3, seja qual for a sua escolha. O melhor que você consegue é 1 em 3, com CKC, CKK, KCC ou KCK.</p>
+<p>Chances iguais em três jogadas quaisquer não garantem uma corrida equilibrada. Você e Bob olham as mesmas jogadas, então ele pode pôr a sequência dele um passo à frente da sua. Bob pega o contrário da sua segunda jogada e depois as suas duas primeiras. Assim, a sequência dele termina com as duas jogadas que começam a sua. Quando essas duas saem para você, muitas vezes Bob acabou de ganhar.</p>
+<p>Digamos que você escolha CCK e Bob responda KCC. Se as duas primeiras jogadas forem cara, você ganha com certeza: a próxima coroa forma CCK, demore o que demorar. Se não forem, sai uma coroa antes das duas primeiras caras seguidas, e essas três jogadas formam KCC. As duas primeiras jogadas são cara 1 vez em 4. Nas outras 3 vezes em 4, Bob ganha.</p>
+<p>Nenhuma sequência ganha de todas as outras. De cada uma sai uma seta para a melhor resposta de Bob, que mostra com que frequência essa resposta ganha. As quatro em amarelo formam um ciclo:</p>
+<div>{{loop}}</div>
+<p>Walter Penney publicou o jogo em 1969, no <i>Journal of Recreational Mathematics</i>.</p>
+
+<!-- changed-answer -->
+<p>Agora você é o segundo a escolher, e a vantagem é sua. Escolha KKC, e você ganha 2 vezes em 3. A receita é a mesma que Bob usou: o contrário da segunda jogada dele e depois as duas primeiras.</p>
+<p>Para ver por quê, espere a primeira coroa. Ninguém pode ganhar antes dela, porque as duas sequências começam com coroa. Se a jogada seguinte também for coroa, você ganha com certeza, porque a próxima cara forma KKC. Se as duas seguintes forem cara, Bob tem KCC. Se forem cara e depois coroa, vocês dois voltam a ter uma coroa só. Então, a cada volta, você ganha 1 vez em 2, e Bob, 1 vez em 4. Por isso, a sua chance de ganhar é o dobro da dele.</p>
+<p>KCC é a sequência que ganha de CCK 3 vezes em 4, e mesmo assim perde para KKC. Mas você precisa escolher a resposta certa. Com CKC, CKK ou KCK contra KCC, o jogo é equilibrado, e com CCC você só ganha 1 vez em 8.</p>
+
+<!-- rules -->
+<p>Suponha que Bob escolha primeiro. Ele escolhe KCC, e nenhuma outra sequência seria melhor para ele. Você vê essa escolha antes de fazer a sua. Vire suas moedas, jogue 1.000 vezes e procure a resposta que ganha dele com mais frequência.</p>
+<fieldset class="live">
+  <legend>Quem escolhe primeiro</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="first" value="you" checked><span class="option">Você</span></label>
+    <label class="choice"><input type="radio" name="first" value="bob"><span class="option">Bob</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Jogar de novo desde o começo</a></p>
+</fieldset>

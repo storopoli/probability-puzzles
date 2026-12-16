@@ -11,6 +11,9 @@ export const words = {
   exactly: (mean) => `exact: ${mean}`,
   biggest: (tails, isAll) => `${isAll ? "all the bank has" : "the biggest prize"}, after ${tails} tails in a row`,
 
+  coins: "coins",
+  average: "coins on average",
+  noLimit: { words: "No limit", unit: "to the average" },
   offer: ({ me: { games } }) =>
     games < 1000 ? "Play 1,000 games" : games < MILLION ? "Play a million games" : "Send in 20 more players",
   playing: ({ crowd, goal }) =>

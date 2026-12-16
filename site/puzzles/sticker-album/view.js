@@ -1,6 +1,5 @@
 // The figure: a packet, the album it goes into, and the curve of slots filled.
-// Pure functions from the game's state to markup, used live by main.js and by
-// the build for readers without JavaScript.
+// Pure functions from the state to markup, for the page and the build.
 
 import { cellGrid, cellLabels } from "../../lib/charts.js";
 import { formatNumber } from "../../strings.en.js";

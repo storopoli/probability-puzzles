@@ -52,7 +52,7 @@ export function start(document, window) {
       isRevealed: state.revealed,
       isChanged: limit < MOST,
       run: rounds ? words.tile(lead(state), words.over(rounds)) : null,
-      exact: words.tile(exact(limit), " on average"),
+      exact: words.tile(exact(limit), words.average),
     });
     // Once open, the rules stay, also when you return to the first.
     hasRules ||= !$("more").hidden;

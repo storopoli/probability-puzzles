@@ -1,4 +1,4 @@
-// The words of this page that change as it is played.
+// The words of this page that change in play.
 
 export const words = {
   offer: "Draw the rest for me",
@@ -18,5 +18,8 @@ export const words = {
       : "Yellow! It goes back, and one more yellow ball goes in.";
   },
 
+  pink: "pink",
+  yellow: (n) => "yellow",
+  millions: (n) => `in ${n} million`,
   percent: (share) => `${Number((100 * share).toFixed(1))}%`,
 };
