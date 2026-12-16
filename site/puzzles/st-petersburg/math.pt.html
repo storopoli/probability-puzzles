@@ -1,0 +1,51 @@
+<p>O jogo leva exatamente $k$ jogadas quando começa com $k - 1$ coroas e depois dá cara. Cada uma dessas $k$ jogadas tem probabilidade $\frac{1}{2}$ de cair do lado certo. O prêmio $X$ é então de $2^k$ moedas, e</p>
+
+$$P(X = 2^k) = \frac{1}{2^k}$$
+
+<p>Um jogo leva $k$ jogadas ou mais quando começa com $k - 1$ coroas, então</p>
+
+$$P(X \ge 2^k) = \frac{1}{2^{k-1}}$$
+
+<p>Por exemplo, um prêmio de $1{,}024 = 2^{10}$ moedas ou mais sai uma vez em $512$ jogos.</p>
+
+<h3>O prêmio médio</h3>
+
+<p>Multiplique cada prêmio pela sua probabilidade e some tudo:</p>
+
+$$\begin{aligned} E(X) &= \sum_{k=1}^{\infty} 2^k \cdot \frac{1}{2^k} \\ &= 1 + 1 + 1 + \cdots \end{aligned}$$
+
+<p>Depois de $m$ termos a soma é $m$, então ela passa de qualquer número. O prêmio médio não tem limite. Escrevemos $E(X) = \infty$.</p>
+
+<h3>Uma banca com limite</h3>
+
+<p>Agora a banca tem $2^L$ moedas. O prêmio é $2^k$ como antes até $k = L$, e $2^L$ para todo jogo mais longo. Jogos mais longos têm probabilidade $P(X > 2^L) = \frac{1}{2^L}$, então</p>
+
+$$\begin{aligned} &\text{prêmio médio} \\ &= \sum_{k=1}^{L} 2^k \cdot \frac{1}{2^k} + 2^L \cdot \frac{1}{2^L} \\ &= L + 1 \end{aligned}$$
+
+<p>Uma banca com o dobro de moedas soma só $1$ à média.</p>
+
+<h3>Por que a sua média cresce como um logaritmo</h3>
+
+<p>Esta parte é uma regra prática, sem prova. Jogue $n$ jogos. Um prêmio de $2^k$ ou mais sai cerca de $n / 2^{k-1}$ vezes entre eles. Enquanto $2^k$ está bem abaixo de $n$, isso são muitas vezes, e a parte dos jogos que paga $2^k$ fica perto de $1/2^k$. Então cada um desses prêmios soma cerca de $1$ à sua média.</p>
+
+<p>Quando $2^k$ está bem acima de $n$, o mais provável é que esse prêmio ainda não tenha saído nenhuma vez, e ele ainda não soma nada. Então o seu maior prêmio costuma ficar em torno de $n$. Há cerca de $\log_2 n$ prêmios de $2$ até $n$, e a sua média costuma ficar perto de</p>
+
+$$\log_2 n$$
+
+<p>Isso dá cerca de $10$ para mil jogos e $20$ para um milhão. É quase como se você tivesse jogado contra uma banca com $n$ moedas.</p>
+
+<p>O argumento é impreciso na ponta de cima, onde um jogo de sorte pode somar muito. Em simulações, metade de todos os jogadores tem média acima de $12.6$ depois de mil jogos e acima de $22.5$ depois de um milhão. Isso é cerca de $2.6$ a mais que $\log_2 n$, nos dois casos.</p>
+
+<p>Feller provou em 1945 o que há de exato nisso. Seja $S_n$ a soma dos seus primeiros $n$ prêmios. Para qualquer $\varepsilon > 0$, tão pequeno quanto você quiser,</p>
+
+$$P\!\left(\left|\frac{S_n}{n \log_2 n} - 1\right| < \varepsilon\right) \to 1$$
+
+<p>quando $n$ cresce. Então a sua média, dividida por $\log_2 n$, chega perto de $1$, com uma probabilidade que tende a $1$. A partir disso ele achou, afinal, um preço justo, só que ele não é fixo. Pague $\log_2 k$ moedas pelo jogo número $k$. Aí o que você ganha e o que você paga, divididos um pelo outro, chegam perto de $1$ do mesmo jeito.</p>
+
+<h3>A resposta</h3>
+
+<p>Com $2^L$ moedas na banca, o prêmio médio é</p>
+
+$$L + 1$$
+
+<p>que é $11$ para $L = 10$ e $21$ para $L = 20$. Ele cresce sem limite, assim como $L$.</p>

@@ -1,0 +1,8 @@
+{
+  "title": "Paradoxo de São Petersburgo",
+  "question": "Uma moeda honesta é jogada até dar cara. Cara na primeira jogada paga 2 moedas, na segunda 4, na terceira 8, sempre dobrando. Qual é um preço justo por um jogo?",
+  "summary": "Cada coroa dobra o prêmio. Quanto você pagaria para jogar?",
+  "guess": {
+    "prompt": "Quanto você pagaria por um jogo?"
+  }
+}
