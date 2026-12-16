@@ -1,0 +1,83 @@
+<!-- art -->
+<svg hidden>
+  <g id="card"><rect x="-33" y="-28" width="66" height="56" rx="8"/></g>
+  <g id="top"><path class="star" d="M-23-36L-19.800-28.400L-11.600-27.700L-17.800-22.300L-15.900-14.300L-23-18.500L-30.100-14.300L-28.200-22.300L-34.400-27.700L-26.200-28.400Z"/></g>
+  <g id="tick">
+    <circle class="teal" cx="24" cy="-22" r="10.500"/>
+    <path class="check" d="M19-22L22.500-18L29-26"/>
+  </g>
+</svg>
+
+<!-- emblem -->
+<svg class="emblem" viewBox="0 0 96 76" aria-hidden="true">
+  <rect class="violet" x="4" y="20" width="28" height="42" rx="5" transform="rotate(-9 18 41)"/>
+  <rect class="violet" x="64" y="20" width="28" height="42" rx="5" transform="rotate(9 78 41)"/>
+  <rect class="lemon" x="31" y="10" width="34" height="52" rx="6"/>
+  <path class="pink" d="M48 19L51.800 28.200L61.700 29L54.200 35.500L56.500 45.200L48 40L39.500 45.200L41.800 35.500L34.300 29L44.200 28.200Z"/>
+  <circle class="teal" cx="64" cy="60" r="12"/>
+  <path class="cloth" d="M57.500 60L60.500 57L63 59.500L69 53.500L72 56.500L63 65.500Z"/>
+</svg>
+
+<!-- stage -->
+<p class="plan">
+  <span data-board="hand"><b>The rule:</b> hire or pass on the spot, with no going back. You see only how each one ranks so far.</span>
+  <span class="away" data-board="0"><b>The plan:</b> hire the first candidate, whoever it is.</span>
+  <span class="away" data-board="2"><b>The plan:</b> pass over the first 2. Then hire the first who beats them both.</span>
+  <span class="away" data-board="7"><b>The plan:</b> pass over the first 7. Then hire the first who beats them all.</span>
+  <span class="away" data-board="14"><b>The plan:</b> pass over the first 14. Then hire the first who beats them all.</span>
+</p>
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="A card for each of the 20 candidates, in the order they come, and under them how many games hired the best, another candidate or nobody">
+  <div class="pick">
+    <button type="button" class="lemon-key" id="hire" hidden>Hire</button>
+    <button type="button" class="pink-key" id="act">Turn the first card</button>
+  </div>
+  <div id="cards">{{first.cards}}</div>
+  <div id="player" hidden>
+    <p class="note" id="plan"></p>
+    {{player}}
+  </div>
+  <div class="tallies" id="panel">{{first.panel}}</div>
+</figure>
+
+<!-- static -->
+<p class="plan"><span><b>The plan:</b> pass over the first 7. Then hire the first who beats them all.</span></p>
+<figure>
+  {{last.cards}}
+  <div class="tallies">{{last.panel}}</div>
+  <figcaption>The last of 1,000 games by the plan, with the true ranks. Then one bulb for each game: lit when the plan hired the best, grey when it hired another, and empty when it hired nobody.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>You might expect far less. If you hire somebody at random, you get the best of the 20 only 1 time in 20, and here you cannot even go back to someone you liked. Still, the plan hires the best in 38% of games, which is more than 1 in 3.</p>
+<p>It works because the first 7 are a sample. They show you how good a candidate can be. Few of the others beat the best of those 7, so whoever does is often the best of all 20. The plan hires somebody in 65% of games, and in 59% of those it has found the best.</p>
+<p>The sample has a price. In 35% of games the best of the 20 is one of the first 7. Then nobody beats them, you pass everyone, and you end with nobody. In the other 27% of games you hire too early: somebody beats the first 7, but the best is still to come.</p>
+<p>If you pass over fewer, you hire too early more often. If you pass over more, the best has gone by more often. The chance is highest at 7:</p>
+<div>{{peak}}</div>
+<p>More candidates hardly make it harder. With 100, pass over the first 37, and you hire the best in 37% of games. With a million, a blind pick is all but hopeless. The plan passes over the first 37% of them and still hires the best in 37% of games.</p>
+<p>The puzzle seems to have been printed first in 1960, in Martin Gardner’s column in <i>Scientific American</i>. The astronomer Johannes Kepler had lived through something like it long before. In a letter of 1613 he described how he chose among eleven candidates for marriage. When he went back to the fourth, she turned him down.</p>
+
+<!-- changed-answer -->
+<div data-rule="0">
+  <p>If you pass over nobody, it is a blind pick. The first candidate is as likely to be the best as any other, so you hire the best 1 time in 20. You never end with nobody, but 19 times in 20 a better candidate was still to come.</p>
+</div>
+<div data-rule="2">
+  <p>If you pass over 2, the sample is small, and the better of the two is easy to beat. The plan ends with nobody in only 10% of games. But in 65% it hires too early, before the best has come. It hires the best in 25%.</p>
+</div>
+<div data-rule="14">
+  <p>If you pass over 14, the sample is large. When the plan then hires somebody, it has found the best of all 20 in 86% of cases. But in 70% of games the best is one of those 14, and you end with nobody. So the plan hires the best in only 26% of games, about as often as with 2.</p>
+</div>
+<div>{{bars}}</div>
+
+<!-- rules -->
+<p>Suppose you pass over fewer candidates first, or more. Let that plan play 1,000 games and see what goes wrong: does it hire too early, or end with nobody?</p>
+<fieldset class="live">
+  <legend>Pass over the first</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="pass" value="0"><span class="option">0</span></label>
+    <label class="choice"><input type="radio" name="pass" value="2"><span class="option">2</span></label>
+    <label class="choice"><input type="radio" name="pass" value="7" checked><span class="option">7</span></label>
+    <label class="choice"><input type="radio" name="pass" value="14"><span class="option">14</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Play again from the first card</a></p>
+</fieldset>

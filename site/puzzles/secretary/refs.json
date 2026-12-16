@@ -1,0 +1,27 @@
+[
+  {
+    "kind": "wikipedia",
+    "title": "Secretary problem",
+    "url": "https://en.wikipedia.org/wiki/Secretary_problem"
+  },
+  {
+    "kind": "primary",
+    "authors": "Ferguson, T. S.",
+    "year": 1989,
+    "title": "Who solved the secretary problem?",
+    "comment": "free to read; page 283 has the formula and the limit of 37%, and pages 284 and 285 tell how Kepler chose among eleven candidates for marriage",
+    "source": "Statistical Science",
+    "locator": "4(3), 282–289",
+    "doi": "10.1214/ss/1177012493"
+  },
+  {
+    "kind": "primary",
+    "authors": "Lindley, D. V.",
+    "year": 1961,
+    "title": "Dynamic programming and decision theory",
+    "comment": "by Ferguson’s account, this seems to be the first solution in a scientific journal",
+    "source": "Applied Statistics",
+    "locator": "10(1), 39–51",
+    "doi": "10.2307/2985407"
+  }
+]

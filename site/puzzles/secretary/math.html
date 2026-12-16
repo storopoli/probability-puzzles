@@ -1,0 +1,65 @@
+<p>There are $n$ candidates, and all $n!$ orders are equally likely. You win if you hire the best of all.</p>
+
+<h3>Why the best plan looks like this</h3>
+
+<p>Here is the argument in short. It is a sketch and leaves out some details.</p>
+
+<p>Only a candidate who is the best so far can be the best of all, so never hire anyone else. Suppose candidate $j$ is the best so far. They are the best of all if the best of the $n$ is among the first $j$, so you win by hiring them with probability</p>
+
+$$\frac{j}{n}$$
+
+<p>This grows with $j$. If you pass, you can only win later on. The chance to do so gets smaller, or stays the same, as $j$ grows: with fewer candidates to come, you have fewer choices left. It also does not depend on how the first $j$ ranked among each other, since that says nothing about when a new best will come.</p>
+
+<p>So one chance goes up and the other does not. Early on it is better to pass, and from some candidate on it is better to hire. That is the plan on this page: pass over the first few, then hire the first who is the best so far. What is left is to find how many to pass over.</p>
+
+<h3>The chance for one plan</h3>
+
+<p>Pass over the first $r - 1$ candidates, so that $r$ is the first you may hire. For $r = 1$ you hire the first candidate, who is the best with probability $\frac{1}{n}$. Now take $r \ge 2$.</p>
+
+<p>The best of all is candidate $k$ with probability $\frac{1}{n}$, for every $k$. If $k < r$, you have passed over the best and you lose. If $k \ge r$, you win exactly when you have hired nobody before $k$.</p>
+
+<p>Look at the $k - 1$ candidates before the best, and say Alice is the best of those. If Alice is among the first $r - 1$, nobody after them beats her until the best of all comes, and you hire the best. If she comes later, you hire her or somebody before her, and you lose. Alice is equally likely to stand in each of the $k - 1$ places, so you win with probability</p>
+
+$$\frac{r - 1}{k - 1}$$
+
+<h3>The sum</h3>
+
+<p>Add this up over every place $k$ where the best can stand:</p>
+
+$$\begin{aligned} P(r) &= \sum_{k=r}^{n} \frac{1}{n} \cdot \frac{r - 1}{k - 1} \\ &= \frac{r - 1}{n} \sum_{k=r}^{n} \frac{1}{k - 1} \end{aligned}$$
+
+<p>For $n = 20$ and $r = 8$, you pass over 7:</p>
+
+$$\begin{aligned} &\frac{7}{20} \left( \frac{1}{7} + \frac{1}{8} + \dots + \frac{1}{19} \right) \\ &= 0.3842 \end{aligned}$$
+
+<p>You end with nobody exactly when the best of all is among the first $r - 1$. That has probability $\frac{r - 1}{n}$, here $\frac{7}{20} = 0.35$.</p>
+
+<h3>Where the peak is</h3>
+
+<p>Passing over one more candidate, $r$ in place of $r - 1$, changes the chance by</p>
+
+$$\begin{aligned} &P(r + 1) - P(r) \\ &= \frac{1}{n} \left( \sum_{k=r+1}^{n} \frac{1}{k - 1} - 1 \right) \end{aligned}$$
+
+<p>The sum loses a term each time $r$ goes up by one. So the chance rises while the sum is above $1$ and falls once it is below $1$, and there is one peak. For $n = 20$ the sum passes $1$ between $r = 7$ and $r = 8$:</p>
+
+$$\begin{aligned} \frac{1}{7} + \frac{1}{8} + \dots + \frac{1}{19} &= 1.098 \\ \frac{1}{8} + \dots + \frac{1}{19} &= 0.955 \end{aligned}$$
+
+<p>So the chance still rises from $r = 7$ to $r = 8$ and falls after that. The best is $r = 8$, which passes over 7.</p>
+
+<h3>Many candidates</h3>
+
+<p>For large $n$ the sum is close to the area under the curve $1/t$ from $r$ to $n$, which is $\ln \frac{n}{r}$. Write $x = \frac{r}{n}$ for the share you pass over. Then</p>
+
+$$P(r) \approx \frac{r}{n} \ln \frac{n}{r} = -x \ln x$$
+
+<p>The slope of $-x \ln x$ is $-\ln x - 1$. It is zero when $\ln x = -1$, so the peak is at</p>
+
+$$x = \frac{1}{e} = 0.3679$$
+
+<p>The chance there is $-\frac{1}{e} \ln \frac{1}{e}$, which is $\frac{1}{e}$ again. So for many candidates you pass over about 37% of them, and you hire the best in about 37% of games. For $n = 100$ the exact numbers are 37 candidates and $0.3710$.</p>
+
+<h3>The answer</h3>
+
+<p>If you pass over the first $r - 1$ of $n$ candidates and then hire the first who is the best so far, you hire the best of all with probability</p>
+
+$$\begin{cases} \dfrac{1}{n} & \text{if } r = 1 \\[1em] \dfrac{r - 1}{n} \displaystyle\sum_{k=r}^{n} \frac{1}{k - 1} & \text{if } r \ge 2 \end{cases}$$

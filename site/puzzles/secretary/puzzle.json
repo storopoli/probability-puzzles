@@ -1,0 +1,18 @@
+{
+  "slug": "secretary",
+  "title": "Secretary problem",
+  "published": true,
+  "question": "Twenty candidates come one by one, in random order. Hire or pass on the spot: nobody comes back, and you can only compare those you have seen. How often does the best plan hire the best of the 20?",
+  "summary": "Twenty candidates, and no going back. Can you hire the best?",
+  "guess": {
+    "prompt": "How often does the plan hire the best?",
+    "options": [
+      { "num": 1, "den": 20 },
+      { "num": 1, "den": 5 },
+      { "num": 2, "den": 5 }
+    ]
+  },
+  "params": {
+    "pass": { "values": ["0", "2", "7", "14"], "initial": "7" }
+  }
+}
