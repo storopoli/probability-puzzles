@@ -1,5 +1,5 @@
 // The figure: the tanks of a raid, their numbers on a line, and the guesses of
-// three rules. Pure functions from the state to markup, for page and build.
+// three rules. Pure functions from the state to markup.
 
 import { ARMY, exact, RULES } from "./sim.js";
 import { words } from "./strings.en.js";

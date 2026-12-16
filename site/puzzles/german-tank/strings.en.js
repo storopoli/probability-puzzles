@@ -23,7 +23,7 @@ export const words = {
     return `${number}${largest > tanks[shown - 1] ? `. The largest is ${largest}` : " is the largest"}, so the best guess is ${Math.round(exact(largest, shown))} tanks.`;
   },
 
-  /** What a rule guesses, in this raid or on average. */
   guess: (guess, isAverage) => (isAverage ? `${tenth(guess)} on average` : Math.round(guess)),
   unit: (raids) => (raids > 1 ? "tanks on average" : "tanks, in one raid"),
+  tanks: "tanks",
 };
