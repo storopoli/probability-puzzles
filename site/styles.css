@@ -972,7 +972,7 @@ legend,
 }
 
 /* As wide for every label, so that the actions next to it keep their places. */
-:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"], [data-entry*="boy-or-girl"], [data-entry*="polya-urn"], [data-entry*="st-petersburg"], [data-entry*="secretary"]) #player .pink-key {
+:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"], [data-entry*="boy-or-girl"], [data-entry*="polya-urn"], [data-entry*="st-petersburg"], [data-entry*="secretary"], [data-entry*="penneys-game"]) #player .pink-key {
   min-width: 15rem;
 }
 
@@ -1676,7 +1676,7 @@ body:not(:has([name="bank"][value="1048576"]:checked)) [data-bank="1048576"] {
 
 /* "At 1,000 coins a game, you would be…" takes three lines on these phones. */
 @media (max-width: 23rem) {
-  [data-entry*="st-petersburg"] .status {
+  :is([data-entry*="st-petersburg"], [data-entry*="penneys-game"]) .status {
     min-height: 4.2em;
   }
 }
@@ -1882,6 +1882,204 @@ body:has([name="pass"][value="0"]:checked) [data-bar="0"] path,
 body:has([name="pass"][value="2"]:checked) [data-bar="2"] path,
 body:has([name="pass"][value="14"]:checked) [data-bar="14"] path {
   fill: var(--pink);
+}
+
+/* --- Penney's game ------------------------------------------------------------------- */
+
+/* Stripes in the colours of the two sides of the coin. */
+[data-entry*="penneys-game"] .awning .cherry:nth-child(4n + 1) {
+  fill: var(--violet);
+}
+
+[data-entry*="penneys-game"] figure {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+/* One rule at a time on the board, in the place that both share. */
+body:has([name="first"][value="bob"]:checked) [data-first="you"],
+body:not(:has([name="first"][value="bob"]:checked)) [data-first="bob"] {
+  visibility: hidden;
+}
+
+/* You over Bob: a name, three coins, and how many flips are still to come. */
+.race {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.race p {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.race p:nth-child(3n + 1) {
+  font: 1.25rem/1.2 var(--paint);
+}
+
+.race p:nth-child(3n) {
+  text-align: right;
+}
+
+.coins {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.coins button,
+.coins > svg {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+@media (max-width: 22rem) {
+  .race {
+    gap: 0.75rem 0.3rem;
+    font-size: 0.9375rem;
+  }
+
+  .race p:nth-child(3n + 1) {
+    font-size: 1.05rem;
+  }
+
+  .coins {
+    gap: 0.4rem;
+  }
+}
+
+/* Yours are candies to press. Bob's lie flat. */
+.coins button {
+  --candy-edge: var(--coal);
+  box-shadow: 0 0.2rem 0 var(--candy-edge);
+}
+
+.coins button:active {
+  box-shadow: none;
+}
+
+.coins svg {
+  display: block;
+  overflow: visible;
+}
+
+:is(#H, #T) circle {
+  stroke: var(--coal);
+  stroke-width: 1;
+}
+
+:is(#H, #T) text {
+  fill: var(--coal);
+  stroke: none;
+  font: 19px var(--paint);
+  text-anchor: middle;
+}
+
+/* The coins that the last flips fit, and the flips that count. */
+.coins .lit {
+  border-radius: 50%;
+  outline: 4px solid var(--pink);
+  outline-offset: 0;
+}
+
+#bob .lit {
+  outline-color: light-dark(var(--teal-edge), var(--teal));
+}
+
+.three {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.three.you {
+  fill: var(--pink);
+  stroke: var(--pink);
+}
+
+.three.bob,
+[data-entry*="penneys-game"] .field .fog {
+  stroke: light-dark(var(--teal-edge), var(--teal));
+}
+
+.three.bob {
+  fill: light-dark(var(--teal-edge), var(--teal));
+}
+
+/* Your games by hand and runs of 1,000 have one field, with room for both. */
+[data-entry*="penneys-game"] #panel:not(:empty) {
+  min-height: 17rem;
+}
+
+/* The score stands right over its bulbs, however many lines it takes. */
+[data-entry*="penneys-game"] #panel p {
+  display: grid;
+  align-content: end;
+  min-height: 2lh;
+}
+
+@media (max-width: 27rem) {
+  [data-entry*="penneys-game"] #panel:not(:empty) {
+    min-height: 15rem;
+  }
+
+  [data-entry*="penneys-game"] .strip text {
+    font-size: 17px;
+  }
+}
+
+/* With the exact chance, the score takes three lines on these phones. */
+@media (max-width: 24.9rem) {
+  [data-entry*="penneys-game"] #panel p {
+    min-height: 3lh;
+  }
+}
+
+/* Every pattern with an arrow to its best reply. */
+.loop {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  margin: 1rem auto;
+}
+
+.loop text {
+  fill: var(--ink);
+  font: 700 15px var(--talk);
+}
+
+.loop path {
+  fill: var(--ink);
+}
+
+.loop .shaft {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.loop .side {
+  fill: var(--stall);
+}
+
+.loop :is(.lemon, .side) text {
+  font: 18px var(--paint);
+  text-anchor: middle;
+}
+
+.loop .lemon text {
+  fill: var(--coal);
+}
+
+.replies {
+  font-family: var(--talk);
+  font-size: 1rem;
 }
 
 /* Room for the longest sentence, so the doors and the bulbs stay put between

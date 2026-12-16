@@ -252,11 +252,14 @@ describe("size budgets, in bytes as written", () => {
   // of a guess and of the exact average.
   // The secretary problem has a game played card by card, with the ranks so far
   // and then the true ones, and a plan that plays 1,000 games in four versions.
+  // Penney's game has a game played flip by flip with a pattern to choose, the
+  // same game with Bob first, runs of 1,000, and the exact chance of every pair.
   const EXCEPTIONS = {
     "monty-hall": 10.25 * KB,
     birthday: 14.5 * KB,
     "sticker-album": 13.25 * KB,
     "gamblers-ruin": 9.75 * KB,
+    "penneys-game": 10 * KB,
     "100-prisoners": 14.25 * KB,
     "polya-urn": 9.5 * KB,
     "st-petersburg": 11 * KB,
