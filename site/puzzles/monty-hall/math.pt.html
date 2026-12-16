@@ -1,0 +1,37 @@
+<p>Chame de porta 1 a porta que você escolheu. O apresentador abre a porta 3 e mostra uma cabra. Seja $C$ a porta com o carro e $H$ a porta que o apresentador abre. O carro tem a mesma probabilidade de estar atrás de cada porta, e queremos a probabilidade de ele estar atrás da porta 2, dado o que o apresentador fez.</p>
+
+<h3>O apresentador que sabe</h3>
+
+<p>Esse apresentador nunca abre a sua porta e nunca mostra o carro. A probabilidade de ele abrir a porta 3 depende de onde está o carro. Com o carro atrás da sua porta, as outras duas escondem cabras, e ele escolhe livremente entre elas. Com o carro atrás da porta 2, a porta 3 é a única que ele pode abrir.</p>
+
+$$P(H = 3 \mid C = c) = \begin{cases} 1/2 & \text{se } c = 1 \\ 1 & \text{se } c = 2 \\ 0 & \text{se } c = 3 \end{cases}$$
+
+<p>O teorema de Bayes dá a cada porta um peso, que é maior quanto melhor ela prevê o que vimos. Todas começam com a mesma probabilidade, $1/3$, que se cancela:</p>
+
+$$P(C = 2 \mid H = 3) = \frac{1}{1/2 + 1 + 0} = \frac{2}{3}.$$
+
+<p>A cabra pesa a favor da porta 2 o dobro do que pesa a favor da porta 1. Com o carro atrás da porta 2, o apresentador era obrigado a mostrar essa cabra. Com o carro atrás da porta 1, ele a mostrou por acaso.</p>
+
+<h3>O apresentador que chuta</h3>
+
+<p>Agora o apresentador joga uma moeda para decidir se abre a porta 2 ou a porta 3. Seja $G$ o evento de ele abrir a porta 3 e aparecer uma cabra.</p>
+
+$$P(G \mid C = c) = \begin{cases} 1/2 & \text{se } c = 1 \\ 1/2 & \text{se } c = 2 \\ 0 & \text{se } c = 3 \end{cases}$$
+
+<p>A cabra é tão provável com o carro atrás da porta 1 quanto com ele atrás da porta 2, então não favorece nenhuma das duas:</p>
+
+$$P(C = 2 \mid G) = \frac{1/2}{1/2 + 1/2 + 0} = \frac{1}{2}.$$
+
+<p>Você vê a mesma cabra atrás da mesma porta, mas a maneira como ela apareceu também faz parte da evidência.</p>
+
+<h3>Qualquer número de portas</h3>
+
+<p>Considere $n$ portas e um apresentador que abre todas, menos a sua e uma outra. Se ele sabe onde está o carro, trocar ganha sempre que a sua primeira escolha estava errada, o que tem probabilidade $(n - 1)/n$.</p>
+
+<p>Se ele chuta, uma primeira escolha errada só deixa a rodada valer quando a única outra porta fechada esconde, por acaso, o carro, o que tem probabilidade $1/(n - 1)$. Com a primeira escolha certa, a rodada sempre vale. Os dois casos acabam tendo a mesma probabilidade:</p>
+
+$$\underbrace{\frac{n - 1}{n} \cdot \frac{1}{n - 1}}_{\text{escolha errada}} = \underbrace{\frac{1}{n} \cdot 1}_{\text{escolha certa}}$$
+
+<p>Juntos, eles somam $2/n$ de todas as rodadas, e as outras $(n - 2)/n$ não valem. Então, em uma rodada que vale, trocar ganha com probabilidade</p>
+
+$$\begin{cases} (n - 1)/n & \text{se ele sabe,} \\ 1/2 & \text{se ele chuta.} \end{cases}$$

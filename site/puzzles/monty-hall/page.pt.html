@@ -1,0 +1,44 @@
+<!-- stage -->
+<p class="status" id="status" role="status">Escolha uma porta.</p>
+<figure aria-label="Três portas e uma lâmpada para cada rodada jogada">
+  <div class="doors" id="doors">{{first.doors}}</div>
+  <div class="controls moves">
+    <button type="button" class="lemon-key" id="stay" hidden>Ficar</button>
+    <button type="button" class="pink-key" id="switch" hidden>Trocar</button>
+  </div>
+  <div id="player" hidden>
+    <fieldset>
+      <legend>Nas próximas 1.000 rodadas</legend>
+      <div class="options">
+        <label class="choice"><input type="radio" name="strategy" value="switch" checked><span class="option">Sempre trocar</span></label>
+        <label class="choice"><input type="radio" name="strategy" value="stay"><span class="option">Sempre ficar</span></label>
+      </div>
+    </fieldset>
+    {{player}}
+  </div>
+  <div class="tallies" id="tallies" aria-live="polite">{{first.tallies}}</div>
+</figure>
+
+<!-- static -->
+<figure>
+  <div class="doors">{{last.doors}}</div>
+  <div class="tallies">{{last.tallies}}</div>
+  <figcaption>Duas mil rodadas, com uma lâmpada para cada uma. As acesas são as que ganharam o carro.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>Sua primeira escolha acerta 1 vez em 3, e nada do que o apresentador faz depois muda isso. Nas outras 2 vezes em 3, o carro está atrás de uma das duas portas que você deixou. O apresentador já mostrou qual delas esconde uma cabra, então quem troca ganha em todas essas rodadas.</p>
+
+<!-- changed-answer -->
+<p>Um apresentador que chuta mostra o carro em 1 de cada 3 rodadas, e em todas elas quem trocasse teria ganhado. Nas rodadas que sobram, sua primeira escolha acerta tanto quanto erra.</p>
+
+<!-- rules -->
+<p>Suponha que o apresentador tenha esquecido onde está o carro e abra uma das outras duas portas ao acaso. Se o carro estiver lá, a rodada não vale. Se aparecer uma cabra, você vê exatamente o que via antes. Ainda é melhor trocar?</p>
+<fieldset class="live">
+  <legend>O apresentador</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="host" value="knows" checked><span class="option">Sabe</span></label>
+    <label class="choice"><input type="radio" name="host" value="guesses"><span class="option">Chuta</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Voltar às portas e jogar de novo</a></p>
+</fieldset>
