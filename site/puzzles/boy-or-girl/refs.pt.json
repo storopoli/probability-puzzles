@@ -1,0 +1,12 @@
+{
+  "wikipedia": {
+    "title": "Boy or girl paradox",
+    "url": "https://en.wikipedia.org/wiki/Boy_or_girl_paradox",
+    "comment": "em inglês"
+  },
+  "notes": {
+    "https://archive.org/details/secondscientific0000mart": "no capítulo sobre paradoxos de probabilidade, o Sr. Smith diz que pelo menos um de seus dois filhos é menino; a resposta tentadora é 1 em 2, e a que o livro dá é 1 em 3",
+    "10.1016/0010-0277(82)90021-X": "sobre uma família de enigmas como este, e por que faz diferença como a informação foi obtida",
+    "10.1080/13546783.2011.613690": "sobre o filho nascido em uma terça-feira, e por que parece tão estranho que o dia faça diferença"
+  }
+}

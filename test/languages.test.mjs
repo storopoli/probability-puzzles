@@ -29,13 +29,16 @@ const TRANSLATED = PUBLISHED.filter((slug) => !missing(slug).length);
  * Words that are right in both languages, beside the names of people. Add one
  * here only when a Portuguese reader would write it the same way.
  */
-const SAME_WORDS = new Set(["monty", "hall", "alice", "carol", "dave", "bayes", "chance", "editor", "github", "link"]);
+const SAME_WORDS = new Set(["monty", "hall", "alice", "carol", "dave", "bayes", "chance", "editor", "github", "link", "smith"]);
 
 /**
  * Numbers that only one language writes in digits, by the place they are in,
  * such as "birthday/answer": ["23"]. Keep it empty if you can.
  */
 const NUMBER_EXCEPTIONS = {};
+
+/** Letters that stand for a word in a formula: boy and girl are menino and menina, M and F. */
+const LETTERS = { "boy-or-girl": { B: "M", G: "F" } };
 
 let dist;
 let files;
@@ -48,7 +51,7 @@ before(async () => {
 after(() => rmSync(dist, { recursive: true, force: true }));
 
 const decode = (text) =>
-  text.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
+  text.replaceAll("&nbsp;", " ").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&amp;", "&");
 /** What can be read in markup, with the names that a screen reader says. */
 const textOf = (markup) =>
   decode([markup.replace(/<[^>]*>/g, " "), ...attributes(markup, "aria-label")].join(" "));
@@ -164,11 +167,13 @@ describe("a translation", () => {
     const blocks = (source) => source.trim().split(/\n\n+/);
     const formulas = (block) => (block.match(FORMULA) ?? []).map((one) => one.replace(/\\text\{[^}]*\}/g, "\\text{}")).sort();
     for (const slug of TRANSLATED) {
+      const letters = LETTERS[slug] ?? {};
+      const translated = (formula) => formula.replace(/\b[A-Z]+\b/g, (name) => name.replace(/./g, (letter) => letters[letter] ?? letter));
       const [en, pt] = ["math.html", "math.pt.html"].map((file) => blocks(readText(SITE, "puzzles", slug, file)));
       assert.equal(pt.length, en.length, `${slug}: the derivation has other paragraphs`);
       en.forEach((block, i) => {
         const where = `${slug}/math/${i + 1}`;
-        assert.deepEqual(formulas(pt[i]), formulas(block), where);
+        assert.deepEqual(formulas(pt[i]), formulas(block).map(translated).sort(), where);
         assertSameNumbers(where, block.replace(FORMULA, " "), pt[i].replace(FORMULA, " "));
       });
     }

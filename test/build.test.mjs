@@ -282,6 +282,13 @@ describe("size budgets, in bytes as written", () => {
     "two-envelopes": 9.75 * KB,
   };
 
+  // The limit of a puzzle in Portuguese, where it does not fit in the same one.
+  // Its words run longer, and its copies name the modules of both languages by
+  // a longer path, which takes some 100 bytes of a puzzle.
+  const IN_PORTUGUESE = {
+    "boy-or-girl": 8.25 * KB,
+  };
+
   it("shared code is at most 24 KB in each language", () => {
     for (const language of ["en", "pt"]) {
       const size = sizeOf("lib", language);
@@ -293,7 +300,8 @@ describe("size budgets, in bytes as written", () => {
     for (const language of ["en", "pt"]) {
       for (const slug of PUBLISHED.filter((name) => hasPage(name, language))) {
         const size = sizeOf(`puzzles/${slug}`, language);
-        assert.ok(size > 0 && size <= (EXCEPTIONS[slug] ?? 8 * KB), `${slug} is ${size} bytes in ${language}`);
+        const limit = (language === "pt" && IN_PORTUGUESE[slug]) || (EXCEPTIONS[slug] ?? 8 * KB);
+        assert.ok(size > 0 && size <= limit, `${slug} is ${size} bytes in ${language}`);
       }
     }
   });
