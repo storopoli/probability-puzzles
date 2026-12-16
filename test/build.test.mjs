@@ -250,6 +250,8 @@ describe("size budgets, in bytes as written", () => {
   // The St. Petersburg paradox has a game played flip by flip, runs of 1,000
   // and of a million games, and the paths of 20 other players with the levels
   // of a guess and of the exact average.
+  // The secretary problem has a game played card by card, with the ranks so far
+  // and then the true ones, and a plan that plays 1,000 games in four versions.
   const EXCEPTIONS = {
     "monty-hall": 10.25 * KB,
     birthday: 14.5 * KB,
@@ -258,6 +260,7 @@ describe("size budgets, in bytes as written", () => {
     "100-prisoners": 14.25 * KB,
     "polya-urn": 9.5 * KB,
     "st-petersburg": 11 * KB,
+    secretary: 10.5 * KB,
   };
 
   it("shared code is at most 24 KB", () => {

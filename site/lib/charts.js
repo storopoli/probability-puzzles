@@ -36,16 +36,19 @@ function rowsFor(count, height) {
  * @param {number} field.hits successes
  * @param {number} field.trials trials
  * @param {string} field.tone the colour of a success: pink, lemon or fog
+ * @param {number} [field.also] trials of a second kind, in plain fog after the lit ones
  * @param {number[]} field.marks shares to mark, between 0 and 1
  * @param {number} [field.room] the trials there will be when a run under way
  *   has ended. The field is that tall from the start, so the page below it
  *   keeps still while the run plays.
  */
-export function dotField({ hits, trials, tone, marks, room = trials }) {
+export function dotField({ hits, also = 0, trials, tone, marks, room = trials }) {
   const isShort = isTally(room);
   const dots = Math.min(trials, DOT_LIMIT);
   const height = ROW * (isShort ? 1 : room < 100 ? 2 : 4);
-  const filled = trials > dots ? Math.round((hits / trials) * dots) : hits;
+  const dotsFor = (n) => (trials > dots ? Math.round((n / trials) * dots) : n);
+  const filled = dotsFor(hits);
+  const unlit = dotsFor(hits + also);
   const rows = isShort ? 1 : rowsFor(dots, height);
   const pitch = Math.min(ROW, WIDTH / Math.ceil(dots / rows));
   const size = 0.8 * pitch;
@@ -81,8 +84,9 @@ export function dotField({ hits, trials, tone, marks, room = trials }) {
       : `<path class="mark" d="${marks.map((m) => `M${round(m * WIDTH)} 0V${height}`).join("")}"/>${marks.map(label).join("")}`,
     path(`${tone} rim`, size, columns(0, filled)),
     path(tone, size - 2 * outline, columns(0, filled)),
-    path("ring", size, columns(filled, dots)),
-    path("gap", size - 2 * outline, columns(filled, dots)),
+    path("fog", size, columns(filled, unlit)),
+    path("ring", size, columns(unlit, dots)),
+    path("gap", size - 2 * outline, columns(unlit, dots)),
     "</svg>",
   ].join("");
 }

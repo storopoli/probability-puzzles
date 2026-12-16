@@ -972,7 +972,7 @@ legend,
 }
 
 /* As wide for every label, so that the actions next to it keep their places. */
-:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"], [data-entry*="boy-or-girl"], [data-entry*="polya-urn"], [data-entry*="st-petersburg"]) #player .pink-key {
+:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"], [data-entry*="boy-or-girl"], [data-entry*="polya-urn"], [data-entry*="st-petersburg"], [data-entry*="secretary"]) #player .pink-key {
   min-width: 15rem;
 }
 
@@ -1716,6 +1716,172 @@ body:not(:has([name="bank"][value="1048576"]:checked)) [data-bank="1048576"] {
   .tally b {
     font-size: 1.15rem;
   }
+}
+
+/* --- The secretary problem ---------------------------------------------------------- */
+
+[data-entry*="secretary"] .awning .cherry:nth-child(4n + 1) {
+  fill: var(--tangerine);
+}
+
+[data-entry*="secretary"] .awning .cherry:nth-child(4n + 3) {
+  fill: var(--violet);
+}
+
+[data-entry*="secretary"] figure {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+/* The game's rule and the plans stand in one place on the board. */
+.away {
+  visibility: hidden;
+}
+
+/* Hire and Next share one row, which keeps its place and its height. */
+.pick {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.75rem 0 1.1rem;
+}
+
+/* By id, as the rule for #act is, so that the two are alike. */
+.pick :is(#hire, #act) {
+  flex: 0 1 14rem;
+  min-width: 0;
+  min-height: 3rem;
+  margin: 0;
+}
+
+.cards,
+.odds {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.cards text,
+.odds text {
+  font: 18px var(--paint);
+  text-anchor: middle;
+}
+
+.cards .so,
+.odds text {
+  font: 700 14px var(--talk);
+}
+
+.cards .back {
+  fill: var(--violet);
+}
+
+.cards .face {
+  fill: var(--boards);
+}
+
+.cards .top {
+  fill: var(--lemon);
+}
+
+.cards .late {
+  fill: var(--stall);
+  stroke: var(--fog);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.cards text {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.cards :is(.back, .top) text {
+  fill: var(--coal);
+}
+
+.cards .framed use:first-child {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+/* Over a corner of the best card, on either ground. */
+#top .star {
+  fill: var(--pink);
+  stroke: var(--stall);
+  stroke-width: 1.5;
+}
+
+.check {
+  fill: none;
+  stroke: var(--coal);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Your games and the 1,000 of the plan take turns in one place. */
+[data-entry*="secretary"] #panel:not(:empty) {
+  min-height: 17rem;
+}
+
+[data-entry*="secretary"] #plan {
+  min-height: 2lh;
+}
+
+/* Room for all the counts of a run, so that the bulbs under them keep still. */
+[data-entry*="secretary"] #panel > p:has(+ .field) {
+  min-height: 2lh;
+}
+
+@media (max-width: 27rem) {
+  [data-entry*="secretary"] #panel:not(:empty) {
+    min-height: 15.5rem;
+  }
+
+  .cards .so,
+  .odds text {
+    font-size: 16px;
+  }
+
+  [data-entry*="secretary"] #panel > p:has(+ .field) {
+    min-height: 3lh;
+  }
+}
+
+.score {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.4rem 0.75rem;
+}
+
+.tallies .score p {
+  margin: 0;
+}
+
+/* One bar for every number to pass over, with the peak and yours in colour. */
+.odds {
+  max-width: 28rem;
+  margin: 1rem auto;
+}
+
+.odds path {
+  fill: var(--rim);
+}
+
+.odds text {
+  fill: var(--ink);
+}
+
+.odds .peak path {
+  fill: var(--teal);
+}
+
+body:has([name="pass"][value="0"]:checked) [data-bar="0"] path,
+body:has([name="pass"][value="2"]:checked) [data-bar="2"] path,
+body:has([name="pass"][value="14"]:checked) [data-bar="14"] path {
+  fill: var(--pink);
 }
 
 /* Room for the longest sentence, so the doors and the bulbs stay put between
