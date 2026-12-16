@@ -3,6 +3,7 @@
 import { formatNumber } from "../../strings.en.js";
 import { createGame } from "./game.js";
 import { exact, waits } from "./sim.js";
+import { drawn } from "./static.en.mjs";
 import { words } from "./strings.en.js";
 import { album, packet, progress } from "./view.js";
 
@@ -18,7 +19,7 @@ function result(n, size) {
   const wait = waits(n, size);
   const packets = (x) => formatNumber(Math.round(x));
   const share = Math.round((100 * wait[n - 10]) / wait[0]);
-  return `On average the first half of the album takes ${packets(wait[0] - wait[n / 2])} packets. The last 10 slots take ${packets(wait[n - 10])}, or ${share}% of all you buy.`;
+  return drawn.result(packets(wait[0] - wait[n / 2]), packets(wait[n - 10]), share);
 }
 
 /** The figure before a run, the album that seed 1 fills, and the answers. */
@@ -26,7 +27,7 @@ export function staticParts() {
   const game = createGame(1);
   const first = figure(game.state);
   while (!game.isFull()) game.openPacket();
-  const answer = (n, size) => ({ num: Math.round(exact(n, size)), unit: `packets ${words.average}` });
+  const answer = (n, size) => ({ num: Math.round(exact(n, size)), unit: `${words.one} ${words.average}` });
   return {
     first,
     last: { ...figure(game.state), tally: words.tally(game.state) },

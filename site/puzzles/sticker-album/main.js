@@ -1,6 +1,7 @@
 // The sticker album on the page: passes taps to the game and draws its state.
 
 import { openPage, setText, wirePlayer } from "../../lib/page.js";
+import { readGuess } from "../../lib/url.js";
 import { formatNumber } from "../../strings.en.js";
 import { createGame, TICKETS } from "./game.js";
 import { words } from "./strings.en.js";
@@ -40,9 +41,7 @@ export function start(document, window) {
     setText($("tally"), albums.length ? words.tally(state) : "");
     $("player").hidden = !state.unlocked;
 
-    for (const answer of document.querySelectorAll("[data-rule]")) {
-      answer.hidden = answer.dataset.rule !== rule;
-    }
+    for (const text of document.querySelectorAll("[data-rule]")) text.hidden = text.dataset.rule !== rule;
     for (const [i, ticket] of $("guess").querySelectorAll("input").entries()) {
       ticket.value = TICKETS[rule][i];
       setText(ticket.nextElementSibling, formatNumber(ticket.value));
@@ -75,6 +74,6 @@ export function start(document, window) {
   page.onChoice("guess", move(game.guess));
   page.onReveal(move(game.reveal));
   page.onNewSeed(move((seed) => game.restart({ seed })));
-  if (state.rule === "980/7") game.guess(page.guess);
+  game.guess(readGuess(window.location.search, TICKETS[state.rule].map(String)));
   player.draw();
 }
