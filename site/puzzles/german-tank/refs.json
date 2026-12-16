@@ -1,0 +1,37 @@
+[
+  {
+    "kind": "wikipedia",
+    "title": "German tank problem",
+    "url": "https://en.wikipedia.org/wiki/German_tank_problem"
+  },
+  {
+    "kind": "primary",
+    "authors": "Ruggles, R., & Brodie, H.",
+    "year": 1947,
+    "title": "An empirical approach to economic intelligence in World War II",
+    "comment": "by its abstract, the story of how the marks on captured tires, tanks and rockets became estimates of German production, with a check against the official German figures",
+    "source": "Journal of the American Statistical Association",
+    "locator": "42(237), 72–91",
+    "doi": "10.1080/01621459.1947.10501915"
+  },
+  {
+    "kind": "primary",
+    "authors": "Goodman, L. A.",
+    "year": 1952,
+    "title": "Serial number analysis",
+    "comment": "by Höhle and Held’s account below, it shows that of all the rules that are right on average, the one on this page varies least",
+    "source": "Journal of the American Statistical Association",
+    "locator": "47(260), 622–634",
+    "doi": "10.1080/01621459.1952.10483442"
+  },
+  {
+    "kind": "primary",
+    "authors": "Höhle, M., & Held, L.",
+    "year": 2006,
+    "title": "Bayesian estimation of the size of a population",
+    "comment": "free to read; works out the Bayesian answer, and tries it on the account numbers of a bank that failed in 1885",
+    "source": "Sonderforschungsbereich 386, Discussion Paper",
+    "locator": "499",
+    "url": "https://epub.ub.uni-muenchen.de/2094/"
+  }
+]

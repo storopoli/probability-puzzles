@@ -73,7 +73,11 @@ export function renderMath(source) {
       .replace(/ (?:style|class)="[^"]*"/g, "");
   return source
     .replace(/\$\$([^$]+)\$\$/g, (_, latex) => `<div class="math-block">${toMathml(latex, true)}</div>`)
-    .replace(/\$([^$]+)\$/g, (_, latex) => toMathml(latex, false));
+    .replace(/(\(?)\$([^$]+)\$([,.;:)]*)/g, (_, open, latex, marks) => {
+      const math = toMathml(latex, false);
+      // A bracket or a comma next to a formula stays on its line.
+      return open || marks ? `<span class="unbroken">${open}${math}${marks}</span>` : math;
+    });
 }
 
 export function renderReference(ref) {

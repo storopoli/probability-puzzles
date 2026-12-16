@@ -1,0 +1,109 @@
+<!-- art -->
+<svg hidden>
+  <g id="tank">
+    <path class="barrel" d="M14-22H40V-14H14Z"/>
+    <path d="M-22-10V-17Q-22-29-10-29H9Q20-29 20-17V-10Z"/>
+    <path d="M-30-12H30Q37-12 38-4L40 14H-40L-38-4Q-37-12-30-12Z"/>
+    <rect class="pupil" x="-42" y="11" width="84" height="17" rx="8.500"/>
+    <g class="wheels"><circle cx="-31" cy="19.500" r="4.500"/><circle cx="-10.500" cy="19.500" r="4.500"/><circle cx="10.500" cy="19.500" r="4.500"/><circle cx="31" cy="19.500" r="4.500"/></g>
+  </g>
+  <g id="flag"><path class="pole" d="M-9-28V-50"/><path class="pink" d="M-9-51L11-44L-9-37Z"/></g>
+  <g id="scale">
+    <path class="guide" d="M10 42H350M12.300 37V47M123.300 37V47M236.700 37V47M350 37V47M10 130H350M10 198H350M10 266H350"/>
+    <text x="12" y="64" text-anchor="middle">1</text>
+    <text x="123" y="64" text-anchor="middle">50</text>
+    <text x="237" y="64" text-anchor="middle">100</text>
+    <text x="350" y="64" text-anchor="end">150</text>
+  </g>
+  <g id="lanes">
+    <text x="10" y="90">The largest</text>
+    <text x="10" y="158">The largest plus a gap</text>
+    <text x="10" y="226">Twice the largest</text>
+    <g id="stub-60"><path d="M316 75H350V81A4 4 0 0 0 350 89V95H316V89A4 4 0 0 0 316 81Z"/><text x="333" y="90">60</text></g>
+    <g id="stub-74"><path d="M316 143H350V149A4 4 0 0 0 350 157V163H316V157A4 4 0 0 0 316 149Z"/><text x="333" y="158">74</text></g>
+    <g id="stub-120"><path d="M316 211H350V217A4 4 0 0 0 350 225V231H316V225A4 4 0 0 0 316 217Z"/><text x="333" y="226">120</text></g>
+  </g>
+  <g id="truth">
+    <path d="M177.700 18V276"/>
+    <text x="177.700" y="13">the army: 74 tanks</text>
+  </g>
+  <g id="tip"><circle r="6"/></g>
+</svg>
+
+<!-- emblem -->
+<svg class="emblem" viewBox="0 0 96 76" aria-hidden="true">
+  <path class="pupil" d="M60 20H92V28H60Z"/>
+  <path class="teal" d="M24 34V24Q24 10 38 10H54Q68 10 68 24V34Z"/>
+  <path class="teal" d="M16 30H76Q84 30 85 38L88 56H6L8 38Q9 30 16 30Z"/>
+  <rect class="pupil" x="4" y="50" width="86" height="20" rx="10"/>
+  <circle class="lemon" cx="17" cy="60" r="5.500"/>
+  <circle class="lemon" cx="37" cy="60" r="5.500"/>
+  <circle class="lemon" cx="57" cy="60" r="5.500"/>
+  <circle class="lemon" cx="77" cy="60" r="5.500"/>
+  <circle class="cloth" cx="46" cy="32" r="13"/>
+  <path class="pink" d="M46 22L48.800 28.800L56 29.300L50.500 34L52.200 41L46 37.200L39.800 41L41.500 34L36 29.300L43.200 28.800Z"/>
+</svg>
+
+<!-- stage -->
+<p class="plan">
+  <span data-caught="2"><b>The rule:</b> the army numbers its tanks 1, 2, 3 and so on. You capture two at random and read their numbers.</span>
+  <span data-caught="4"><b>The rule:</b> the army numbers its tanks 1, 2, 3 and so on. You capture four at random and read their numbers.</span>
+  <span data-caught="10"><b>The rule:</b> the army numbers its tanks 1, 2, 3 and so on. You capture ten at random and read their numbers.</span>
+</p>
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="The tanks of this raid with their numbers, the same numbers on a line from 1 to 150, and on that scale the guesses of three rules: the largest number, the largest plus the average gap, and twice the largest">
+  <div id="tanks">{{first.tanks}}</div>
+  <button type="button" class="pink-key" id="act">Capture a tank</button>
+  <div id="chart">{{first.chart}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+</figure>
+
+<!-- static -->
+<p class="plan"><span><b>The rule:</b> the army numbers its tanks 1, 2, 3 and so on. You capture four at random and read their numbers.</span></p>
+<figure>
+  {{last.tanks}}
+  {{last.chart}}
+  <figcaption>One raid, with a flag on the tank that has the largest number. Then the guesses of three rules from 1,000 raids, in piles, with a ball at the average of each. The ticket next to a rule is the guess it makes when the largest number is 60.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>The army in the stall has 74 tanks, and 74 is also the best guess when the largest of your four numbers is 60. You might have said 60, since the army cannot be smaller than that. But the largest number you capture can only be right or too low. It is right when you happen to capture the last tank, in about 1 raid out of 19. In all the other raids it falls short.</p>
+<p>Each ticket stands for a rule that starts from the largest number. Over many raids on this army, the rule guesses the number on its ticket, on average:</p>
+<div>
+  <table class="adds guesses">
+    <tr><th scope="col">Guess</th><th scope="col">Average</th><th scope="col">Too low</th><th scope="col">Too high</th></tr>
+    <tr><th scope="row">The largest</th><td>60</td><td>95%</td><td>never</td></tr>
+    <tr><th scope="row">The largest plus a gap</th><td>74</td><td>40%</td><td>58%</td></tr>
+    <tr><th scope="row">Twice the largest</th><td>120</td><td>5%</td><td>94%</td></tr>
+  </table>
+</div>
+<p>The gap comes from the tanks you did not capture. On average your four numbers are 15, 30, 45 and 60, and they split the other 70 tanks into five groups of 14:</p>
+<div>{{gaps}}</div>
+<p>You cannot see how many tanks are above your largest number, but you can count the missing ones below it. With a largest number of 60, four are captured and 56 are missing, in four gaps of 14 on average. Add one more gap of 14, and you get 74. The rule never uses the size of the army, and it is right on average for any size.</p>
+<p>A single raid can still be far off. With four tanks, the best rule lands within 10 tanks of the truth in 49% of raids, and its guesses have a standard deviation of about 15 tanks.</p>
+<p>If every size was equally likely before the raid, then 60 is the most likely size after it. But the chance of exactly 60 is only 5%, and all the other possible sizes are larger. The chance that the army has 75 tanks or more is 50%, and the chance of 160 or more is still 5%.</p>
+<p>In early 1943, the American Embassy in London began to estimate German war production from the marks and serial numbers on captured equipment. It started with tires and went on to tanks, guns and rockets. For tanks, the estimates were much more accurate than the numbers from Allied intelligence, which were often wildly exaggerated.</p>
+
+<!-- changed-answer -->
+<div data-rule="2">
+  <p>With two tanks, the best rule still guesses 74 on average, but its guesses spread much wider. They land within 10 tanks of the truth in only 24% of raids, against 49% with four tanks. The standard deviation goes up from 15 tanks to 26.</p>
+  <p>The largest of two numbers is only 50 on average, so the rule behind the 60 ticket now guesses 50 on average, and the rule behind the 120 ticket guesses 100. The best rule still gets to 74, because the average gap has grown from 14 tanks to 24.</p>
+</div>
+<div data-rule="10">
+  <p>With ten tanks, the best rule still guesses 74 on average, and now its guesses sit close together. They land within 10 tanks of the truth in 91% of raids, against 49% with four tanks. The standard deviation goes down from 15 tanks to 6.</p>
+  <p>The largest of ten numbers is 68 on average, so the rule behind the 60 ticket now guesses 68 on average, and it is still too low in 86% of raids. The rule behind the 120 ticket guesses 136 on average, and it is almost always too high.</p>
+</div>
+
+<!-- rules -->
+<p>Suppose you capture only two tanks from the same army, or ten. Raid it 1,000 times, and compare how far the guesses spread.</p>
+<fieldset class="live">
+  <legend>Tanks you capture</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="caught" value="2"><span class="option">2</span></label>
+    <label class="choice"><input type="radio" name="caught" value="4" checked><span class="option">4</span></label>
+    <label class="choice"><input type="radio" name="caught" value="10"><span class="option">10</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Play again from the first tank</a></p>
+</fieldset>

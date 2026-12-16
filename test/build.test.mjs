@@ -254,6 +254,8 @@ describe("size budgets, in bytes as written", () => {
   // and then the true ones, and a plan that plays 1,000 games in four versions.
   // Penney's game has a game played flip by flip with a pattern to choose, the
   // same game with Bob first, runs of 1,000, and the exact chance of every pair.
+  // The German tank problem has a raid made tank by tank, its numbers and gaps
+  // on a line, and under it the guesses of three rules from 1,000 raids in piles.
   const EXCEPTIONS = {
     "monty-hall": 10.25 * KB,
     birthday: 14.5 * KB,
@@ -264,6 +266,7 @@ describe("size budgets, in bytes as written", () => {
     "polya-urn": 9.5 * KB,
     "st-petersburg": 11 * KB,
     secretary: 10.5 * KB,
+    "german-tank": 10 * KB,
   };
 
   it("shared code is at most 24 KB", () => {
@@ -298,6 +301,15 @@ describe("build helpers", () => {
     assert.match(html, /^<p><math><mi>x<\/mi><\/math><\/p> <div class="math-block"><math display="block">/);
     assert.doesNotMatch(html, /style=|class="(?!math-block)/);
     assert.throws(() => renderMath("$\\frac{1$"));
+  });
+
+  it("keep a formula on one line with the bracket or the comma that touches it", () => {
+    const html = renderMath("<p>from $1$ to $m - 1$, whatever ($k$) and $N$ is</p>");
+    assertWellFormed(html);
+    assert.equal(html.match(/<span class="unbroken">/g).length, 2);
+    assert.match(html, /<span class="unbroken"><math>.*?<\/math>,<\/span> whatever/);
+    assert.match(html, /<span class="unbroken">\(<math><mi>k<\/mi><\/math>\)<\/span> and <math>/);
+    assert.match(html, /^<p>from <math><mn>1<\/mn><\/math> to /);
   });
 
   it("list pages for offline reading by their address", () => {

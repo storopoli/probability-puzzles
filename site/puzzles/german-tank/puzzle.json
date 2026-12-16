@@ -1,0 +1,14 @@
+{
+  "slug": "german-tank",
+  "title": "German tank problem",
+  "published": true,
+  "question": "An army numbers its tanks 1, 2, 3 and so on. You capture four of them at random, and the largest number you find is 60. What is the best guess for how many tanks the army has?",
+  "summary": "Capture four tanks, read their numbers. How big is the army?",
+  "guess": {
+    "prompt": "How many tanks does the army have?",
+    "options": [{ "num": 60 }, { "num": 74 }, { "num": 120 }]
+  },
+  "params": {
+    "caught": { "values": ["2", "4", "10"], "initial": "4" }
+  }
+}

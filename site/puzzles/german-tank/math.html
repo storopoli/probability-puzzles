@@ -1,0 +1,105 @@
+<p>The army has $N$ tanks, numbered from $1$ to $N$. You capture $k$ of them at random, so every set of $k$ tanks is equally likely. Let $M$ be the largest number you find.</p>
+
+<h3>How likely each largest number is</h3>
+
+<p>There are $\binom{N}{k}$ sets of $k$ tanks. A set with $m$ as its largest number has tank $m$ in it, and the other $k - 1$ come from the $m - 1$ tanks below it. So</p>
+
+$$P(M = m) = \frac{\binom{m - 1}{k - 1}}{\binom{N}{k}}$$
+
+<p>for every $m$ from $k$ to $N$. With $N = 74$ and $k = 4$, the largest number is the last tank with probability</p>
+
+$$P(M = 74) = \frac{\binom{73}{3}}{\binom{74}{4}} = \frac{4}{74}$$
+
+<h3>The average of the largest number</h3>
+
+<p>The probabilities add up to 1, which means that</p>
+
+$$\sum_{m=k}^{N} \binom{m - 1}{k - 1} = \binom{N}{k}$$
+
+<p>This is true for any $N$ and $k$, and it is called the hockey-stick identity. It also gives the average. First write out the binomial coefficients to see that</p>
+
+$$m \binom{m - 1}{k - 1} = k \binom{m}{k}$$
+
+<p>Then use the identity again, with $N + 1$ and $k + 1$ in place of $N$ and $k$:</p>
+
+$$\begin{aligned} E(M) &= \frac{k}{\binom{N}{k}} \sum_{m=k}^{N} \binom{m}{k} \\ &= \frac{k \binom{N + 1}{k + 1}}{\binom{N}{k}} \\ &= \frac{k\,(N + 1)}{k + 1} \end{aligned}$$
+
+<p>With $N = 74$ and $k = 4$ the average is $\frac{4 \cdot 75}{5} = 60$.</p>
+
+<h3>The same with gaps</h3>
+
+<p>Your $k$ tanks split the $N - k$ others into $k + 1$ groups: those below your smallest number, those between two neighbours, and those above $M$. A set of $k$ tanks is the same thing as a list of $k + 1$ group sizes that add up to $N - k$, and every list is equally likely. If you swap two groups in a list, you get another list that is just as likely. So all the groups have the same average size:</p>
+
+$$\frac{N - k}{k + 1}$$
+
+<p>For 74 tanks and four captured, that is $\frac{70}{5} = 14$.</p>
+
+<p>The group above $M$ is the one you cannot see. The other $k$ groups have $M - k$ tanks together, so their average size in your raid is</p>
+
+$$\frac{M - k}{k} = \frac{M}{k} - 1$$
+
+<p>On average this is the size of the group above $M$ too. Add it to $M$, and you have the rule.</p>
+
+<h3>Right on average, for any army</h3>
+
+<p>Check it with the average of $M$:</p>
+
+$$\begin{aligned} &E\left(M + \frac{M}{k} - 1\right) \\ &= \frac{k + 1}{k} \cdot \frac{k\,(N + 1)}{k + 1} - 1 \\ &= N \end{aligned}$$
+
+<p>A rule that is right on average for every $N$ is called unbiased. The largest number alone gives $60$ on average for our army, and twice the largest gives $120$.</p>
+
+<p>The misses are lopsided, though. With $N = 74$ and $k = 4$, the guess is too high in 58% of raids and too low in 40%. When it is too low, it misses by more.</p>
+
+<h3>How far off one raid can be</h3>
+
+<p>The same steps as for $E(M)$ give the average of $M(M + 1)$, which is</p>
+
+$$\frac{k\,(N + 1)(N + 2)}{k + 2}$$
+
+<p>From this and $E(M)$ follows the variance of $M$. The rule multiplies $M$ by $\frac{k + 1}{k}$, so its own variance is $\left(\frac{k + 1}{k}\right)^2$ times as large:</p>
+
+$$\frac{(N - k)(N + 1)}{k\,(k + 2)}$$
+
+<p>With $N = 74$ and $k = 4$ it is $218.75$, a standard deviation of $14.8$ tanks. With two tanks the standard deviation is $26.0$, and with ten it is $6.3$.</p>
+
+<h3>Why this rule is the best</h3>
+
+<p>There are other unbiased rules. Bob takes twice the average of his numbers, minus 1. With 19, 40, 42 and 60 he guesses 79.5. His variance is</p>
+
+$$\frac{(N - k)(N + 1)}{3k}$$
+
+<p>which is a standard deviation of $20.9$ tanks for four out of 74. His guess can even be smaller than a number he holds.</p>
+
+<p>No unbiased rule has a smaller variance than ours. Once you know that $M = m$, the other $k - 1$ numbers are a random choice from $1$ to $m - 1$, whatever $N$ is, so they tell you nothing more about $N$. Take any unbiased rule, and replace its guess by the average of its guesses over all the raids with the same $M$. The rule stays unbiased, and its variance cannot go up.</p>
+
+<p>What is left is an unbiased rule that uses only $M$, and there is just one. If $N = k$, then $M$ is always $k$, so the rule must guess $k$ there. If $N = k + 1$, then $M$ is $k$ or $k + 1$, and the first guess is fixed, so the average fixes the second. Go on like this, and every guess is fixed.</p>
+
+<h3>The Bayesian answer</h3>
+
+<p>Alice works out how likely each size of the army is, given that $M = m$. She takes every size to be equally likely before the raid. Then a size $n$ has a probability proportional to $P(M = m)$ for an army of $n$ tanks, which is proportional to $1/\binom{n}{k}$, for every $n$ from $m$ on.</p>
+
+<p>For $k \ge 2$ the sum over all $n$ is finite, because each term is a difference:</p>
+
+$$\begin{aligned} &\frac{1}{\binom{n}{k}} = \\ &\frac{k}{k - 1} \left( \frac{1}{\binom{n - 1}{k - 1}} - \frac{1}{\binom{n}{k - 1}} \right) \end{aligned}$$
+
+<p>Add these up from $n = m$. All but the first one cancel, so</p>
+
+$$\begin{aligned} &P(N = n \mid m) \\ &= \frac{k - 1}{k} \cdot \frac{\binom{m - 1}{k - 1}}{\binom{n}{k}} \end{aligned}$$
+
+<p>Added up from any other $n$, they give</p>
+
+$$P(N \ge n \mid m) = \frac{\binom{m - 1}{k - 1}}{\binom{n - 1}{k - 1}}$$
+
+<p>For $m = 60$ and $k = 4$, the most likely size is $60$, with probability $0.05$. The probability of 75 tanks or more is $0.50$, so the middle of the distribution is almost where our rule puts its guess. The probability of 160 or more is $0.05$.</p>
+
+<p>The average adds up $P(N \ge n \mid m)$ over every $n$ from $1$. The first $m - 1$ terms are $1$. The others add up in the same way as before, which takes $k \ge 3$:</p>
+
+$$\begin{aligned} &E(N \mid m) \\ &= (m - 1) + \frac{m - 1}{k - 2} \\ &= \frac{(m - 1)(k - 1)}{k - 2} \end{aligned}$$
+
+<p>That is $88.5$ for $m = 60$ and $k = 4$. It is larger than $74$ because a few very large armies remain possible, and they pull the average up.</p>
+
+<h3>The answer</h3>
+
+<p>From $k$ tanks with a largest number of $m$, the best guess for the size of the army is</p>
+
+$$m + \frac{m}{k} - 1$$
