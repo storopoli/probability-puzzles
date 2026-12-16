@@ -3211,6 +3211,17 @@ footer {
   text-decoration: none;
 }
 
+/* "Petersburgo" and "prisioneiros" on one line of the narrowest ticket. */
+@media (max-width: 22rem) {
+  :lang(pt) .puzzles div {
+    padding-right: 0.5rem;
+  }
+
+  :lang(pt) .puzzles a {
+    font-size: 1.0625rem;
+  }
+}
+
 .puzzles a::after {
   position: absolute;
   inset: 0;
