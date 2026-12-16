@@ -972,7 +972,7 @@ legend,
 }
 
 /* As wide for every label, so that the actions next to it keep their places. */
-:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"], [data-entry*="boy-or-girl"], [data-entry*="polya-urn"], [data-entry*="st-petersburg"], [data-entry*="secretary"], [data-entry*="penneys-game"]) #player .pink-key {
+:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"], [data-entry*="boy-or-girl"], [data-entry*="polya-urn"], [data-entry*="st-petersburg"], [data-entry*="secretary"], [data-entry*="penneys-game"], [data-entry*="german-tank"]) #player .pink-key {
   min-width: 15rem;
 }
 
@@ -1069,7 +1069,10 @@ legend,
 
 .curve text,
 #ends text,
-#levels text {
+#levels text,
+#scale text,
+#lanes text,
+#truth text {
   fill: var(--ink);
   font-size: 14px;
   font-weight: 600;
@@ -1484,8 +1487,13 @@ body:not(:has([name="pool"][value="first"]:checked)) [data-pool="first"] {
 /* On a phone the figure is small, and there is room for larger words in it. */
 @media (max-width: 25rem) {
   #levels text,
-  [data-entry*="polya-urn"] .curve text {
+  :is([data-entry*="polya-urn"], [data-entry*="german-tank"]) .curve text,
+  :is(#scale, #lanes, #truth) text {
     font-size: 16px;
+  }
+
+  [data-entry*="german-tank"] .curve .guess {
+    font-size: 15px;
   }
 }
 
@@ -1676,7 +1684,7 @@ body:not(:has([name="bank"][value="1048576"]:checked)) [data-bank="1048576"] {
 
 /* "At 1,000 coins a game, you would be…" takes three lines on these phones. */
 @media (max-width: 23rem) {
-  :is([data-entry*="st-petersburg"], [data-entry*="penneys-game"]) .status {
+  :is([data-entry*="st-petersburg"], [data-entry*="penneys-game"], [data-entry*="german-tank"]) .status {
     min-height: 4.2em;
   }
 }
@@ -2080,6 +2088,184 @@ body:not(:has([name="first"][value="bob"]:checked)) [data-first="bob"] {
 .replies {
   font-family: var(--talk);
   font-size: 1rem;
+}
+
+/* --- The German tank problem ------------------------------------------------------------- */
+
+[data-entry*="german-tank"] .awning .cherry {
+  fill: var(--teal);
+}
+
+[data-entry*="german-tank"] .awning .cherry:nth-child(4n + 1) {
+  fill: var(--lemon);
+}
+
+[data-entry*="german-tank"] figure {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+/* One rule at a time on the board, in the place that all three share. */
+body:not(:has([name="caught"][value="2"]:checked)) [data-caught="2"],
+body:not(:has([name="caught"][value="4"]:checked)) [data-caught="4"],
+body:not(:has([name="caught"][value="10"]:checked)) [data-caught="10"] {
+  visibility: hidden;
+}
+
+.tanks,
+.gaps {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+#tank {
+  stroke: var(--coal);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.wheels {
+  fill: var(--white);
+}
+
+.tanks text {
+  fill: var(--coal);
+  font: 20px var(--paint);
+  text-anchor: middle;
+}
+
+/* Still out there. */
+.unseen {
+  opacity: 0.4;
+}
+
+.pole {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* From each number to the next, and one more gap that is their average. */
+.hop {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.hop.more {
+  stroke: var(--pink);
+  stroke-width: 3;
+  stroke-dasharray: 5 3;
+}
+
+[data-entry*="german-tank"] .curve circle {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+/* The words stand on a strip of the wall, where the size of the army crosses them. */
+[data-entry*="german-tank"] .curve text {
+  paint-order: stroke;
+  stroke: var(--stall);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+#truth {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  text-anchor: middle;
+}
+
+#truth text,
+[data-entry*="german-tank"] .curve .guess {
+  font-weight: 800;
+}
+
+#truth text {
+  stroke: none;
+}
+
+[data-entry*="german-tank"] .curve .guess {
+  text-anchor: end;
+}
+
+/* The ticket of each rule, green if it is yours, as in the booth. A <use>
+   passes down only what is inherited, so the colour goes by a property. */
+#stub-60 {
+  fill: var(--rule-60, var(--lemon));
+}
+
+#stub-74 {
+  fill: var(--rule-74, var(--lemon));
+}
+
+#stub-120 {
+  fill: var(--rule-120, var(--lemon));
+}
+
+body:has([name="guess"][value="60"]:checked) {
+  --rule-60: var(--teal);
+}
+
+body:has([name="guess"][value="74"]:checked) {
+  --rule-74: var(--teal);
+}
+
+body:has([name="guess"][value="120"]:checked) {
+  --rule-120: var(--teal);
+}
+
+#lanes g text {
+  fill: var(--coal);
+  stroke: none;
+  font-size: 14px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.guesses th[scope="col"]:not(:first-child) {
+  padding-left: 0.25rem;
+  text-align: center;
+}
+
+.guesses th[scope="row"] {
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.gaps {
+  max-width: 28rem;
+  margin: 1rem auto;
+}
+
+.gaps text {
+  fill: var(--ink);
+  font: 700 15px var(--talk);
+  text-anchor: middle;
+}
+
+.gaps circle {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+/* A dot for each tank that was not captured: no length, with round ends. */
+.others {
+  fill: none;
+  stroke: var(--fog);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 4.63;
+}
+
+.others.above {
+  stroke: var(--pink);
+}
+
+.gaps .above {
+  font-weight: 900;
 }
 
 /* Room for the longest sentence, so the doors and the bulbs stay put between
@@ -2492,7 +2678,7 @@ h2[tabindex] {
   }
 
   /* A birthday drops onto its day, and a match jumps out of the calendar. */
-  :is(.calendar, .urn, .strip) .new {
+  :is(.calendar, .urn, .strip, .tanks) .new {
     transform-box: fill-box;
     transform-origin: center;
     animation: drop 300ms cubic-bezier(0.3, 1.6, 0.5, 1);
