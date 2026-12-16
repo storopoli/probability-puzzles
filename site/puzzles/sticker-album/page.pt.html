@@ -1,0 +1,56 @@
+<!-- stage -->
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="Um pacotinho de figurinhas, o álbum com seus espaços e uma curva dos espaços preenchidos conforme os pacotinhos são abertos">
+  <div id="packet">{{first.packet}}</div>
+  <button type="button" class="pink-key" id="open">Abrir um pacotinho</button>
+  <div id="album">{{first.album}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+  <div id="progress">{{first.progress}}</div>
+  <p id="tally" aria-live="polite"></p>
+</figure>
+
+<!-- static -->
+<figure>
+  {{last.album}}
+  {{last.progress}}
+  <figcaption>Um álbum completo. {{last.tally}}</figcaption>
+</figure>
+
+<!-- answer -->
+<p>Sem figurinhas repetidas, 140 pacotinhos bastariam. Mas, quanto mais cheio o álbum, mais figurinhas de cada pacotinho você já tem. Quando falta um espaço só, apenas 1 pacotinho em 140 traz a figurinha de que você precisa.</p>
+<p>{{results.main}}</p>
+<p>Isso é uma média. Um álbum pode muito bem levar 200 pacotinhos a mais, ou 200 a menos.</p>
+
+<!-- changed-answer -->
+<div data-rule="50/7">
+  <p>Um álbum de 50 leva {{averages.small}} pacotinhos de 7, em média. Sem repetidas, 8 bastariam.</p>
+  <p>{{results.small}}</p>
+</div>
+<div data-rule="980/1">
+  <p>Com uma figurinha de cada vez, 980 espaços levam {{averages.singles}} pacotinhos em média. São quase exatamente tantas figurinhas quanto em pacotinhos de 7. Um pacotinho nunca traz duas figurinhas iguais, mas isso quase não ajuda.</p>
+  <p>{{results.singles}}</p>
+</div>
+<div data-rule="50/1">
+  <p>Com uma figurinha de cada vez, um álbum de 50 leva {{averages.both}} pacotinhos em média.</p>
+  <p>{{results.both}}</p>
+</div>
+
+<!-- rules -->
+<p>Pegue um álbum de 50, que é pequeno e dá para completar na mão. Ou compre as figurinhas uma de cada vez. De quantos pacotinhos você precisa agora?</p>
+<fieldset class="live">
+  <legend>Espaços no álbum</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="n" value="980" checked><span class="option">980</span></label>
+    <label class="choice"><input type="radio" name="n" value="50"><span class="option">50</span></label>
+  </div>
+</fieldset>
+<fieldset class="live">
+  <legend>Figurinhas por pacotinho</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="size" value="7" checked><span class="option">7</span></label>
+    <label class="choice"><input type="radio" name="size" value="1"><span class="option">1</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Voltar ao álbum vazio e jogar de novo</a></p>
+</fieldset>

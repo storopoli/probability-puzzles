@@ -1,0 +1,8 @@
+{
+  "title": "Álbum de figurinhas",
+  "question": "Um álbum da Copa do Mundo tem 980 espaços. Cada pacotinho traz 7 figurinhas diferentes, todas igualmente comuns, e você não troca com ninguém. Quando o álbum fica completo?",
+  "summary": "980 espaços, 7 figurinhas por pacotinho. Quando ele fica completo?",
+  "guess": {
+    "prompt": "Cerca de quantos pacotinhos, em média?"
+  }
+}

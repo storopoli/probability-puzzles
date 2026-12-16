@@ -29,7 +29,7 @@ const TRANSLATED = PUBLISHED.filter((slug) => !missing(slug).length);
  * Words that are right in both languages, beside the names of people. Add one
  * here only when a Portuguese reader would write it the same way.
  */
-const SAME_WORDS = new Set(["monty", "hall", "alice", "carol", "dave", "bayes", "chance", "editor", "github", "link", "smith"]);
+const SAME_WORDS = new Set(["monty", "hall", "alice", "carol", "dave", "bayes", "chance", "editor", "github", "link", "smith", "total"]);
 
 /**
  * Numbers that only one language writes in digits, by the place they are in,
@@ -289,13 +289,17 @@ describe("the two editions", () => {
       .map((file) => readText(SITE, file).replace(/^\s*(\/\/|\/?\*).*$/gm, ""))
       .join("");
     const pages = portuguesePages().map(read);
-    const talk = letters + played + pages.map((html) => textOf(withoutMath(html))).join("");
+    // The references are in the fonts of the proof.
+    const withoutSources = (html) => html.replace(/<ul class="proof">[\s\S]*?<\/ul>/, "");
+    const talk = letters + played + pages.map((html) => textOf(withoutSources(withoutMath(html)))).join("");
     // No Latin file has ≈, which comes from the reader's own fonts in English too.
     for (const name of ["chango", "figtree"]) assert.deepEqual(lacks(name, talk), ["≈"], name);
 
     const proofs = TRANSLATED.map((slug) => detailsOf(read(`pt/${slug}/index.html`), "math"));
-    const prose = letters + proofs.map((html) => textOf(withoutMath(html))).join("");
-    for (const name of ["stix-two-text", "stix-two-text-italic"]) assert.deepEqual(lacks(name, prose), [], name);
+    const sources = TRANSLATED.map((slug) => detailsOf(read(`pt/${slug}/index.html`), "reading"));
+    const prose = letters + [...proofs, ...sources].map((html) => textOf(withoutMath(html))).join("");
+    // Nor has one the ő of Erdős, in the references of both languages.
+    for (const name of ["stix-two-text", "stix-two-text-italic"]) assert.deepEqual(lacks(name, prose), ["ő"], name);
     const formulas = proofs.flatMap((html) => html.match(/<math[\s\S]*?<\/math>/g)).map(textOf).join("");
     assert.deepEqual(lacks("stix-two-math", letters + formulas), []);
   });

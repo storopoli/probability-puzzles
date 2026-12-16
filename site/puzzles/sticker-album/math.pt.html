@@ -1,0 +1,51 @@
+<p>Um álbum tem $n$ espaços. Todas as figurinhas são impressas na mesma quantidade, então cada uma tem a mesma probabilidade de aparecer. Um pacotinho traz $s$ figurinhas, todas diferentes, e ninguém troca. Queremos o número médio de pacotinhos que completa o álbum.</p>
+
+<h3>Uma figurinha de cada vez</h3>
+
+<p>Comece com $s = 1$. Alice já preencheu $k$ espaços, e $n - k$ ainda estão vazios. A próxima figurinha é nova com probabilidade</p>
+
+$$p = \frac{n - k}{n}$$
+
+<p>Seja $w$ o número médio de figurinhas que ela compra até aparecer uma nova. Uma ela sempre compra. Com probabilidade $1 - p$ essa figurinha é repetida, e Alice volta ao ponto em que estava. Isso dá uma equação para $w$, e a solução dela:</p>
+
+$$\begin{aligned} w &= 1 + (1 - p)\,w \\ w &= \frac{1}{p} = \frac{n}{n - k} \end{aligned}$$
+
+<p>A primeira figurinha é sempre nova, e o álbum fica completo depois das esperas para $k = 0, 1, \dots, n - 1$. As médias se somam, então o álbum inteiro leva</p>
+
+$$\begin{aligned} &\frac{n}{n} + \frac{n}{n - 1} + \dots + \frac{n}{2} + \frac{n}{1} \\ &\quad = n\left(1 + \frac{1}{2} + \dots + \frac{1}{n}\right) = n H_n \end{aligned}$$
+
+<p>A soma $H_n$ se chama número harmônico. Para 980 espaços ela é de cerca de $7.465$, o que dá 7.316 figurinhas.</p>
+
+<h3>Por que as últimas demoram tanto</h3>
+
+<p>As esperas crescem à medida que o álbum enche. O último espaço, sozinho, leva $n/1 = 980$ figurinhas, tantas quantas há no álbum. Os dez últimos levam</p>
+
+$$980\left(1 + \frac{1}{2} + \dots + \frac{1}{10}\right) \approx 2870$$
+
+<p>Isso é 39% do total. A primeira metade do álbum, com 490 espaços, leva só</p>
+
+$$980\left(\frac{1}{491} + \dots + \frac{1}{980}\right) \approx 679$$
+
+<p>o que fica perto de $980 \ln 2$ e é 9% do total.</p>
+
+<h3>Um álbum só não é a média</h3>
+
+<p>Uma espera com probabilidade $p$ tem variância $(1 - p)/p^2$. As esperas não dependem umas das outras, então as variâncias também se somam. A soma é um pouco menor que $n^2 \pi^2 / 6$, e sua raiz quadrada é a distância típica até a média: cerca de 1.250 figurinhas para 980 espaços. Em pacotinhos de 7, são cerca de 180 pacotinhos.</p>
+
+<h3>Pacotinhos</h3>
+
+<p>Dividir por 7 dá $7316/7 \approx 1045$ pacotinhos. O número verdadeiro é um pouco menor, porque um pacotinho nunca traz duas vezes a mesma figurinha.</p>
+
+<p>Alice está de novo com $k$ espaços preenchidos e abre um pacotinho de $s$. De todos os pacotinhos possíveis, conte os que têm exatamente $j$ figurinhas novas: $j$ vêm das $n - k$ que faltam a ela, e as outras $s - j$ vêm das $k$ que ela já tem.</p>
+
+$$p_{k,j} = \frac{\binom{n - k}{j}\binom{k}{s - j}}{\binom{n}{s}}$$
+
+<p>Seja $E_k$ o número médio de pacotinhos que ainda falta comprar. Alice abre um pacotinho e fica com $k + j$ espaços preenchidos:</p>
+
+$$E_k = 1 + \sum_{j=0}^{s} p_{k,j}\,E_{k+j}$$
+
+<p>O termo com $j = 0$ contém $E_k$ de novo, então ele passa para a esquerda. Um álbum completo não precisa de mais nada, e por isso $E_n = 0$. A partir daí, voltamos um espaço de cada vez até o álbum vazio:</p>
+
+$$E_k = \frac{1 + \displaystyle\sum_{j=1}^{s} p_{k,j}\,E_{k+j}}{1 - p_{k,0}}$$
+
+<p>Para $n = 980$ e $s = 7$, a resposta é $E_0 \approx 1042.4$ pacotinhos. Para $s = 1$, a fórmula dá $n H_n$ de novo.</p>
