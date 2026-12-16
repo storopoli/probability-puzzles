@@ -6,7 +6,12 @@ const numbers = new Intl.NumberFormat("en");
 /** 1000 becomes "1,000". */
 export const formatNumber = (n) => numbers.format(n);
 
+/** A share in words, such as 2 in 3. */
+const ratio = (num, den) => `${num} in ${den}`;
+
 export const strings = {
+  ratio,
+  language: "Language",
   siteName: "Probability puzzles",
   siteDescription:
     "Probability questions that fool almost everyone. Play each one in the browser before you read why.",
@@ -24,7 +29,7 @@ export const strings = {
   exact: "Exact",
   noGuess: "no guess",
   noRun: "not played",
-  about: ({ num, den }) => `≈ ${num} in ${den}`,
+  about: ({ num, den }) => `≈ ${ratio(num, den)}`,
   changeRules: "Change the rules",
   changedAnswer: "The answer under the new rules",
   math: "The math",

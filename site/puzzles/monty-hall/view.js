@@ -32,8 +32,8 @@ export function tallies({ rounds, voided, stay, switch: switched, queued = 0, au
     return dotRow(caption, { hits: won, trials: played, tone, marks: MARKS, room });
   };
   return [
-    row(words.tally("Switched", switched), switched, "pink", "switch"),
-    row(words.tally("Stayed", stay), stay, "lemon", "stay"),
+    row(words.tally(words.switched, switched), switched, "pink", "switch"),
+    row(words.tally(words.stayed, stay), stay, "lemon", "stay"),
     // Either strategy can meet a host who shows the car.
     row(words.voided(voided), { won: voided, played: voided && rounds }, "fog", auto),
   ].join("");

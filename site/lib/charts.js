@@ -2,6 +2,7 @@
 // in Node for readers without JavaScript; the page runs the same code live.
 // Colours come from the stylesheet through the class names.
 
+import { strings } from "../strings.en.js";
 import { nearestFraction } from "./stats.js";
 
 const WIDTH = 360;
@@ -74,7 +75,7 @@ export function dotField({ hits, also = 0, trials, tone, marks, room = trials })
   // Under each mark, the share it stands for: "1 in 3".
   const label = (m) => {
     const { num, den } = nearestFraction(m);
-    return `<text x="${round(m * WIDTH)}" y="${height + 17}" text-anchor="middle">${num} in ${den}</text>`;
+    return `<text x="${round(m * WIDTH)}" y="${height + 17}" text-anchor="middle">${strings.ratio(num, den)}</text>`;
   };
 
   return [
@@ -164,5 +165,5 @@ export function fraction({ num, den, unit, words }, format = String) {
   const under = unit ? ` <span class="about">${unit}</span>` : "";
   if (!den) return `<span class="fraction">${words ?? format(num)}</span>${under}`;
   const [top, bottom] = [format(num), format(den)];
-  return `<span class="fraction" role="img" aria-label="${top} in ${bottom}"><span>${top}</span><span>${bottom}</span></span>${under}`;
+  return `<span class="fraction" role="img" aria-label="${strings.ratio(top, bottom)}"><span>${top}</span><span>${bottom}</span></span>${under}`;
 }
