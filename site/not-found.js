@@ -13,7 +13,8 @@ export function start(document, window) {
   if (!isPortuguese) return;
 
   document.documentElement.lang = "pt-BR";
-  // English comes first on the sign, now as the link to the other language.
+  // English stays the first name on the button, now as the link to the other
+  // language: styles.css tells from that which flag to light.
   [current.textContent, other.textContent] = [other.textContent, current.textContent];
   [current.lang, other.lang] = [other.lang, current.lang];
   other.hreflang = other.lang;

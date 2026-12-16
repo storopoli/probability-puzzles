@@ -176,59 +176,126 @@ header {
 
 /* The site's name leaves the corner to the languages, and may take two lines. */
 header .home {
-  max-width: calc(100% - 5.1rem);
+  max-width: calc(100% - 3.6rem);
   line-height: 1.2;
 }
 
-/* A sign with the two languages, the page's own one lit. It hangs in the
-   corner, so it moves nothing, and all of it is the link to the other one. */
+/* One button for the two languages: their flags, cut along the diagonal. It
+   hangs in the corner, so it moves nothing. */
 .languages {
   position: absolute;
   top: 0.625rem;
   right: 0.75rem;
-  width: 5.25rem;
+  width: 3.75rem;
   min-height: 2.75rem;
-  padding: 0.2rem;
+  padding: 0.25rem;
   border-radius: 0.75rem;
   background: var(--stall);
   box-shadow: 0 0.2rem 0 var(--rim);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  line-height: 1.375rem;
-  text-align: center;
 }
 
-.languages > * {
-  display: block;
-  border-radius: 0.55rem;
+/* The names of the languages are for a screen reader. The name of the other
+   one is the link, and it lies over the whole button. */
+.languages > [aria-current] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.languages [aria-current] {
-  background: var(--lemon);
-  color: var(--coal);
-}
-
-.languages a::after {
+.languages > a {
   position: absolute;
   inset: 0;
-  border-radius: 0.75rem;
-  content: "";
+  overflow: hidden;
+  border-radius: inherit;
+  text-indent: 100%;
+  white-space: nowrap;
 }
 
-.languages a:focus-visible {
-  outline: none;
+.flags {
+  display: block;
+  overflow: visible;
 }
 
-.languages a:focus-visible::after {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
+.flags .snow {
+  fill: var(--white);
 }
 
-/* A few stars over the fair, next to the sign where there is room for them. */
+.flags .red {
+  fill: #d4213d;
+}
+
+.flags .navy {
+  fill: #23307a;
+}
+
+.flags .green {
+  fill: #0aa64b;
+}
+
+.flags .gold {
+  fill: var(--lemon);
+}
+
+.flags .globe {
+  fill: #1c3f9e;
+}
+
+.flags .dots,
+.flags .band,
+.flags .cut,
+.flags .tick path {
+  fill: none;
+  stroke: var(--white);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.flags .dots {
+  stroke-width: 1.4;
+}
+
+.flags .cut {
+  stroke: var(--stall);
+  stroke-width: 1.2;
+}
+
+.flags .ground {
+  fill: var(--stall);
+}
+
+/* The tick of a chosen ticket, on the corner of the flag. */
+.flags .tick circle {
+  fill: var(--teal);
+  stroke: var(--stall);
+  stroke-width: 1.2;
+}
+
+.flags .tick path {
+  stroke: var(--coal);
+  stroke-width: 1.2;
+}
+
+/* English is always the first name. Where it is the page's own, Brazil's flag
+   is pale and has no tick; where it is the link, the other flag is. */
+.languages > [aria-current]:first-child ~ .flags .br,
+.languages > a:first-child ~ .flags .us {
+  opacity: 0.4;
+  filter: saturate(0.5);
+}
+
+.languages > [aria-current]:first-child ~ .flags .br-tick,
+.languages > a:first-child ~ .flags .us-tick {
+  display: none;
+}
+
+/* A few stars over the fair, next to the button where there is room for them. */
 .stars {
   position: absolute;
   top: 0.75rem;
-  right: 6.5rem;
+  right: 5rem;
   width: 6.5rem;
   pointer-events: none;
 }

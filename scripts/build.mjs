@@ -179,8 +179,36 @@ function renderPlayer(strings) {
 }
 
 /**
- * Both languages by their own names, with the page's own marked and a link to
- * the other. It is a sign with two lines, and all of it is the link.
+ * The flags of the two languages, cut along the diagonal of one button: the
+ * United States above the cut, with its stars in their corner, and Brazil
+ * below it, on a ground that hides the stripes when Brazil is pale. Each flag has a tick, and styles.css shows the tick of the page's
+ * own language and makes the other flag pale.
+ */
+const FLAGS = `<svg class="flags" viewBox="0 0 26 18" aria-hidden="true"><clipPath id="flags-frame"><rect width="26" height="18" rx="3"/></clipPath><clipPath id="flags-cut"><path d="M26 0V18H0Z"/></clipPath><g clip-path="url(#flags-frame)"><g class="us"><path class="snow" d="M0 0H26V18H0Z"/><path class="red" d="M0 0H26V2.57H0ZM0 5.14H26V7.71H0ZM0 10.29H26V12.86H0ZM0 15.43H26V18H0Z"/><path class="navy" d="M0 0H11V10.29H0Z"/><path class="dots" d="${[
+  [2.7, 2.6],
+  [5.6, 2.6],
+  [8.5, 2.6],
+  [4.15, 5.2],
+  [7.05, 5.2],
+  [2.7, 7.8],
+  [5.6, 7.8],
+  [8.5, 7.8],
+]
+  .map(([x, y]) => `M${x} ${y}h.01`)
+  .join("")}"/></g><g clip-path="url(#flags-cut)"><path class="ground" d="M0 0H26V18H0Z"/><g class="br"><path class="green" d="M0 0H26V18H0Z"/><path class="gold" d="M2.2 9L13 1.5L23.8 9L13 16.5Z"/><circle class="globe" cx="13" cy="9" r="4.1"/><path class="band" d="M8.96 8.29A8 8 0 0 1 16.72 10.73"/></g></g><path class="cut" d="M0 18L26 0"/></g>${[
+  ["us-tick", -0.6, -0.6],
+  ["br-tick", 26.6, 18.6],
+]
+  .map(
+    ([flag, x, y]) =>
+      `<g class="tick ${flag}" transform="translate(${x} ${y})"><circle r="3"/><path d="M-1.4 .1L-.4 1.1L1.4-1"/></g>`,
+  )
+  .join("")}</svg>`;
+
+/**
+ * One button for both languages. Their names are there for a screen reader,
+ * English first, with the page's own marked and the other as the link, which
+ * covers the button; what shows is the two flags.
  *
  * @param {object} edition the language of the page
  * @param {string} href the same page in the other language
@@ -193,7 +221,7 @@ function renderLanguages({ strings, tag }, href, isTwin = false) {
       ? `<span lang="${tag}" aria-current="true">${language.name}</span>`
       : `<a${isTwin ? ' id="twin"' : ""} href="${href}" lang="${language.tag}" hreflang="${language.tag}">${language.name}</a>`,
   );
-  return `<nav class="languages" aria-label="${strings.language}">${names.join("")}</nav>`;
+  return `<nav class="languages" aria-label="${strings.language}">${names.join("")}${FLAGS}</nav>`;
 }
 
 /**

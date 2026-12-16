@@ -234,7 +234,7 @@ describe("the two editions", () => {
     }
   });
 
-  it("link to each other, in the head and from the sign in the header", () => {
+  it("link to each other, in the head and from the button in the header", () => {
     const pairs = [["index.html", "pt/index.html"], ...TRANSLATED.map((slug) => [`${slug}/index.html`, `pt/${slug}/index.html`])];
     for (const [en, pt] of [...pairs, ...pairs.map(([a, b]) => [b, a])]) {
       const html = read(en);
@@ -260,6 +260,19 @@ describe("the two editions", () => {
       assert.match(header, new RegExp(`<a [^>]*lang="[^"]+"[^>]*>${theirs}</a>`), page);
       assert.ok(header.indexOf("English") < header.indexOf("Português"), page);
     }
+  });
+
+  it("draw both flags on the one button, with the tick on the flag of the page's own language", () => {
+    for (const page of files.filter((file) => file.endsWith(".html"))) {
+      const sign = read(page).match(/<nav class="languages"[\s\S]*?<\/nav>/)[0];
+      // The drawing comes after the two names, and says nothing to a screen reader.
+      assert.match(sign, /<\/(?:a|span)><svg class="flags"[^>]*aria-hidden="true">/, page);
+      for (const part of ["us", "br", "tick us-tick", "tick br-tick"]) assert.equal(sign.split(`class="${part}"`).length, 2, page);
+    }
+    // English is the first name, so its place says which flag is the page's own.
+    const css = readText(SITE, "styles.css");
+    assert.match(css, /\.languages > \[aria-current\]:first-child ~ \.flags \.br,\n\.languages > a:first-child ~ \.flags \.us \{\s*opacity: 0\.\d+;/);
+    assert.match(css, /\.languages > \[aria-current\]:first-child ~ \.flags \.br-tick,\n\.languages > a:first-child ~ \.flags \.us-tick \{\s*display: none;/);
   });
 
   it("send a puzzle without a translation to the Portuguese landing page", () => {
@@ -391,7 +404,7 @@ describe("the page for an address that is missing", () => {
     }
   });
 
-  it("speaks Portuguese under pt/, with English still first on the sign", () => {
+  it("speaks Portuguese under pt/, with English still the first name on the button", () => {
     for (const path of ["pt/typo", "pt/typo/"]) {
       const page = open(path);
       assert.deepEqual([page.lang, page.title, page.home], ["pt-BR", portuguese.notFoundTitle, `${HOME}pt/`]);
