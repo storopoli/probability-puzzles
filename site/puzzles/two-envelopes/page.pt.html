@@ -1,0 +1,102 @@
+<!-- art -->
+<svg hidden>
+  <g id="flap"><path class="inside" d="M-62-26L-6-58Q0-61 6-58L62-26V0H-62Z"/></g>
+  <g id="front">
+    <rect class="cloth" x="-62" y="-28" width="124" height="80" rx="7"/>
+    <rect class="stripes" x="-57.500" y="-23.500" width="115" height="71" rx="4"/>
+    <rect class="stripes teals" x="-57.500" y="-23.500" width="115" height="71" rx="4"/>
+  </g>
+  <g id="shut">
+    <path class="crease" d="M-52-18L-5 16Q0 19 5 16L52-18"/>
+    <circle class="cherry" cy="16" r="14"/>
+    <path class="cloth" d="M0 25Q-13 14-7 9.500Q-3 7 0 12Q3 7 7 9.500Q13 14 0 25Z"/>
+  </g>
+  <g id="coin"><circle class="lemon" r="15"/><circle class="milling" r="11.500"/></g>
+  <g id="won">
+    <circle class="pink" cx="55" cy="-27" r="15"/>
+    <path class="cloth" d="M55-38L58.200-31.400L65.500-30.400L60.200-25.300L61.500-18.100L55-21.500L48.500-18.100L49.800-25.300L44.500-30.400L51.800-31.400Z"/>
+  </g>
+  <g id="sides">
+    <text x="0" y="14">Ganho da troca, pelas moedas que você tinha</text>
+    <text x="0" y="239">Perda da troca</text>
+  </g>
+</svg>
+
+<!-- stage -->
+<p class="plan">
+  <span data-swap="64"><b>A regra:</b> Bob põe 1, 2, 4, 8, 16 ou 32 moedas em um envelope, todos os valores com a mesma chance, e o dobro no outro. Você pega um ao acaso.</span>
+  <span data-swap="32"><b>A regra:</b> Bob põe 1, 2, 4, 8, 16 ou 32 moedas em um envelope, todos os valores com a mesma chance, e o dobro no outro. Você pega um ao acaso. O jogo longo troca com 32 ou menos.</span>
+  <span data-swap="8"><b>A regra:</b> Bob põe 1, 2, 4, 8, 16 ou 32 moedas em um envelope, todos os valores com a mesma chance, e o dobro no outro. Você pega um ao acaso. O jogo longo troca com 8 ou menos.</span>
+</p>
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="Dois envelopes, o seu e o outro. Embaixo, para cada valor que você pode ter, de 1 a 64 moedas, uma barra com as moedas que a troca ganhou ou perdeu ali. A barra sobe para um ganho e desce para uma perda.">
+  <div id="letters">{{first.letters}}</div>
+  <div class="pick">
+    <button type="button" class="pink-key" id="act">Abrir um envelope</button>
+    <button type="button" class="lemon-key" id="keep" hidden>Ficar</button>
+    <button type="button" class="pink-key" id="swap" hidden>Trocar</button>
+  </div>
+  <div class="tally away" id="tally">
+    <p><b id="kept">0</b> moedas ficando</p>
+    <p><b id="swapped">0</b> moedas trocando</p>
+  </div>
+  <div id="chart">{{first.chart}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+</figure>
+
+<!-- static -->
+<p class="plan"><span><b>A regra:</b> Bob põe 1, 2, 4, 8, 16 ou 32 moedas em um envelope, todos os valores com a mesma chance, e o dobro no outro. Você pega um ao acaso.</span></p>
+<figure>
+  {{last.letters}}
+  <div class="tally">
+    <p><b>{{last.kept}}</b> moedas ficando</p>
+    <p><b>{{last.swapped}}</b> moedas trocando</p>
+  </div>
+  {{last.chart}}
+  <figcaption>Uma rodada, com uma estrela no envelope com que você termina. Depois, 1.000 rodadas: as moedas ganhas por quem sempre fica e por quem sempre troca, e o que a troca ganhou ou perdeu em cada valor que você pode ter.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>Trocar não rende nada a mais. Em muitas rodadas, sempre trocar e sempre ficar rendem em média as mesmas 15,75 moedas por rodada.</p>
+<p>Seria de esperar um quarto a mais, e com a maioria dos valores isso está certo. Se você tem 8 moedas, o outro envelope tem 4 ou 16, e os dois casos são igualmente prováveis. Isso dá 10 moedas em média, um quarto a mais que 8. O mesmo vale com 2, 4, 16 e 32 moedas, e com 1 moeda o outro envelope sempre tem o dobro.</p>
+<p>O argumento falha com 64 moedas. Bob nunca põe 128 moedas num envelope, então o outro com certeza tem 32, e você perde metade. Você tem 64 moedas em só 1 de cada 12 rodadas, mas metade de 64 é mais do que você perde com qualquer outro valor. Bob tem seis maneiras de encher os envelopes e você pode pegar qualquer um dos dois, o que dá doze rodadas igualmente prováveis. Se você joga cada uma delas uma vez, a troca soma estas moedas:</p>
+<div>
+  <table class="adds cases">
+    <tr><th scope="col">Você tem</th><th scope="col">O outro tem</th><th scope="col">A troca soma</th></tr>
+    <tr><th scope="row">1</th><td>2</td><td>+1</td></tr>
+    <tr><th scope="row">2</th><td>1 ou 4</td><td>−1 + 2 = +1</td></tr>
+    <tr><th scope="row">4</th><td>2 ou 8</td><td>−2 + 4 = +2</td></tr>
+    <tr><th scope="row">8</th><td>4 ou 16</td><td>−4 + 8 = +4</td></tr>
+    <tr><th scope="row">16</th><td>8 ou 32</td><td>−8 + 16 = +8</td></tr>
+    <tr><th scope="row">32</th><td>16 ou 64</td><td>−16 + 32 = +16</td></tr>
+    <tr><th scope="row">64</th><td>32</td><td>−32</td></tr>
+  </table>
+</div>
+<p>Os seis ganhos somam 32 moedas, e a perda com 64 também é de 32 moedas. Eles se cancelam, então trocar não acrescenta nada em média.</p>
+<p>O seu jogo raramente vai mostrar 0% exato. Depois de 1.000 rodadas, sempre trocar termina a até 3% de sempre ficar cerca de duas vezes em três, na frente ou atrás por acaso. Uma vantagem de 25% está muito além do que o acaso consegue aqui.</p>
+<p>Bob poderia encher os envelopes de outro jeito, até sem um maior valor. Mas nenhum jeito de enchê-los torna metade e dobro igualmente prováveis com todos os valores. Para isso, cada valor teria que ser tão provável quanto o seu dobro, sem fim, e aí as chances somariam mais que 1.</p>
+<p>Num livro de 1942, Maurice Kraitchik contou um enigma parecido, de duas pessoas que comparam gravatas. Quem tem a mais fina precisa dá-la ao outro, e cada um acha que a aposta é boa para si. Barry Nalebuff levou a versão com envelopes aos leitores de uma revista de economia em 1988, e escreveu que a reação foi avassaladora.</p>
+
+<!-- changed-answer -->
+<div data-rule="32">
+  <p>Trocar com 32 moedas ou menos rende 17% a mais que sempre ficar: 18,4 moedas por rodada em média, contra 15,75. Você ainda troca com todo valor em que o outro envelope tem mais em média. E fica com as 64 moedas, o único valor em que trocar perde em média.</p>
+  <p>Olhar o seu envelope ajuda aqui porque você sabe como Bob enche os dois. Com 64, você sabe que o seu é o valor maior. Se você sempre troca, dá essas 64 moedas em troca de 32.</p>
+</div>
+<div data-rule="8">
+  <p>Trocar com 8 moedas ou menos rende 4% a mais que sempre ficar: 16,4 moedas por rodada em média, contra 15,75. Você evita a perda com 64 moedas, mas também fica com 16 e com 32 moedas, em que o outro envelope tem um quarto a mais em média.</p>
+  <p>Esses dois valores trazem três quartos de tudo o que a troca pode ganhar. Por isso esta regra acrescenta só um quarto do que acrescenta trocar com 32 moedas ou menos.</p>
+</div>
+
+<!-- rules -->
+<p>Se você sempre troca, nem precisa olhar o seu envelope. Mas você olha, e sabe como Bob enche os dois. Suponha que o jogo longo só troque quando você tem poucas moedas. Isso rende mais?</p>
+<fieldset class="live">
+  <legend>Quando o jogo longo troca</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="swap" value="64" checked><span class="option">Sempre</span></label>
+    <label class="choice"><input type="radio" name="swap" value="32"><span class="option">Com 32 ou menos</span></label>
+    <label class="choice"><input type="radio" name="swap" value="8"><span class="option">Com 8 ou menos</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Jogar de novo desde o primeiro envelope</a></p>
+</fieldset>

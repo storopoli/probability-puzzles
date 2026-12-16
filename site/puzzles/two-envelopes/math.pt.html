@@ -1,0 +1,73 @@
+<p>Você tem $a$ moedas, e o outro envelope tem $b$. O argumento a favor da troca diz que $b$ é $\frac{a}{2}$ ou $2a$, cada um com probabilidade $\frac{1}{2}$, de modo que a média de $b$ é</p>
+
+$$\frac{1}{2} \cdot \frac{a}{2} + \frac{1}{2} \cdot 2a = \frac{5}{4}\,a$$
+
+<p>A conta está certa se as duas probabilidades estão certas. O enigma não diz que elas são $\frac{1}{2}$ para todo $a$. Elas dependem de como Bob enche os envelopes.</p>
+
+<h3>Os envelopes desta página</h3>
+
+<p>O valor menor é $2^k$ para $k = 0, 1, \dots, 5$, cada um com probabilidade $\frac{1}{6}$, e você pega qualquer um dos envelopes com probabilidade $\frac{1}{2}$. Isso dá doze casos, cada um com probabilidade $\frac{1}{12}$.</p>
+
+<p>Você tem 1 moeda em um caso, quando pega o envelope menor de 1 e 2. Você tem 64 em um caso, quando pega o envelope maior de 32 e 64. Todo valor $a$ de 2 a 32 aparece em dois casos. Em um ele é o valor maior e $b = \frac{a}{2}$, no outro ele é o menor e $b = 2a$. Então, para esses valores, o argumento tem as probabilidades certas, e</p>
+
+$$E(b \mid a) = \frac{5}{4}\,a$$
+
+<p>Nas duas pontas, não tem. Você tem $b = 2$ com certeza quando $a = 1$, e $b = 32$ com certeza quando $a = 64$.</p>
+
+<h3>O que a troca acrescenta</h3>
+
+<p>Multiplique o ganho médio em cada valor pela frequência com que você o tem. Para $a$ de 2 a 32, o ganho é $\frac{a}{4}$ com probabilidade $\frac{1}{6}$, então uma rodada recebe</p>
+
+$$\frac{1}{6} \cdot \frac{a}{4} = \frac{a}{24}$$
+
+<p>Os outros dois valores acrescentam $\frac{1}{12} \cdot 1$ e $\frac{1}{12} \cdot (-32)$. Juntando tudo:</p>
+
+$$\begin{aligned} &\frac{1}{12} + \frac{2 + 4 + \cdots + 32}{24} - \frac{32}{12} \\ &= \frac{1}{12} + \frac{31}{12} - \frac{32}{12} \\ &= 0 \end{aligned}$$
+
+<p>Há um jeito mais curto de ver isso. Cada envelope tem a mesma probabilidade de ser o seu, então $a$ e $b$ têm a mesma média. Os dois têm juntos $3 \cdot 2^k$ moedas, e cada um tem metade disso em média. Então a média de um envelope é</p>
+
+$$\begin{aligned} &\frac{1}{6} \cdot \frac{3}{2}\,(1 + 2 + \cdots + 32) \\ &= \frac{63}{4} = 15.75 \end{aligned}$$
+
+<h3>Quanto um jogo pode se afastar</h3>
+
+<p>Em uma rodada, $b - a$ é $2^k$ ou $-2^k$ com a mesma probabilidade. A média é 0, e a variância é a média de $4^k$:</p>
+
+$$\frac{1 + 4 + \cdots + 1024}{6} = \frac{455}{2}$$
+
+<p>Em 1.000 rodadas, o total de $b - a$ tem um desvio padrão de $\sqrt{227{,}500} \approx 477$ moedas. Ficar rende cerca de $15{,}750$ moedas nessas rodadas, e $477$ é $3.0\%$ disso.</p>
+
+<h3>Trocar só com valores pequenos</h3>
+
+<p>Agora troque quando você tem $t$ moedas ou menos, em que $t$ é um de 1, 2, 4, 8, 16 e 32. Então só contam os ganhos até $t$, e eles somam</p>
+
+$$\begin{aligned} &\frac{1}{12} + \frac{2 + 4 + \cdots + t}{24} \\ &= \frac{1}{12} + \frac{2t - 2}{24} \\ &= \frac{t}{12} \end{aligned}$$
+
+<p>moedas por rodada. Com $t = 32$, isso dá $2\frac{2}{3}$ moedas a mais que as $15.75$ de quem fica.</p>
+
+<h3>Outras maneiras de encher os envelopes</h3>
+
+<p>Suponha que não haja um maior valor. Bob põe $2^k$ moedas no envelope menor com probabilidade proporcional a $q^k$, para $k = 0, 1, 2$ e assim por diante. As probabilidades só somam 1 se $q \lt 1$, e então elas são $(1 - q)\,q^k$.</p>
+
+<p>Se você tem $2^k$ moedas e $k \ge 1$, o valor menor era $2^k$ ou $2^{k-1}$. As probabilidades deles estão na razão $q : 1$, então o outro envelope tem o dobro com probabilidade</p>
+
+$$\frac{q}{1 + q}$$
+
+<p>que fica abaixo de $\frac{1}{2}$ para todo $q \lt 1$. O argumento precisa de $q = 1$, em que todos os valores são igualmente prováveis. Mas aí as probabilidades não somam 1. O mesmo vale para qualquer maneira de encher. Se metade e dobro fossem igualmente prováveis com todos os valores, então $a$, $2a$, $4a$ e assim por diante seriam todos igualmente prováveis como valor menor, e eles não acabam nunca.</p>
+
+<p>A média do outro envelope é</p>
+
+$$\begin{aligned} E(b \mid a) &= \frac{q \cdot 2a + \frac{a}{2}}{1 + q} \\ &= \frac{1 + 4q}{2\,(1 + q)}\,a \end{aligned}$$
+
+<p>Para $q = \frac{1}{3}$, ela é $0.875\,a$, e trocar perde com todos os valores menos 1. Para $q = \frac{1}{2}$, ela é exatamente $a$. Para $q = \frac{2}{3}$, ela é $1.1\,a$, então trocar parece melhor com qualquer valor que você possa ter.</p>
+
+<p>Alice e Carol pegam cada uma um dos dois envelopes de Bob. Com $q = \frac{2}{3}$, as duas olham dentro e as duas querem trocar. Para ver como isso é possível, calcule a média de um envelope. O valor menor e o maior têm média $\frac{3}{2} \cdot 2^k$, então ela é</p>
+
+$$\begin{aligned} &\frac{3}{2} \sum_{k=0}^{\infty} (1 - q)\,q^k\,2^k \\ &= \frac{3\,(1 - q)}{2\,(1 - 2q)} \end{aligned}$$
+
+<p>quando $q \lt \frac{1}{2}$, o que dá $3$ moedas para $q = \frac{1}{3}$. A partir de $q = \frac{1}{2}$, a soma é infinita. Qualquer valor que você encontre é então menor que a média do envelope que você não abriu. Se a média é finita, $E(b) - E(a) = 0$, e os ganhos e as perdas se cancelam como nos envelopes desta página. Se ela é infinita, essa diferença não tem valor, então ela não pode dizer para você trocar antes de olhar. O <a href="../st-petersburg/">paradoxo de São Petersburgo</a> também é um jogo com média infinita.</p>
+
+<h3>A resposta</h3>
+
+<p>Divida o ganho de trocar com $t$ moedas ou menos pelas $\frac{63}{4}$ moedas de quem fica. Para $t = 64$, que significa sempre, a perda de $\frac{32}{12}$ cancela o ganho. Então trocar rende isto a mais que ficar, como proporção:</p>
+
+$$\begin{cases} \dfrac{t}{189} & \text{se } t \le 32 \\ 0 & \text{se } t = 64 \end{cases}$$

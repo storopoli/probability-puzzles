@@ -292,6 +292,7 @@ describe("size budgets, in bytes as written", () => {
     "penneys-game": 10.5 * KB,
     "100-prisoners": 14.5 * KB,
     secretary: 10.75 * KB,
+    "two-envelopes": 10 * KB,
     "polya-urn": 9.75 * KB,
   };
 

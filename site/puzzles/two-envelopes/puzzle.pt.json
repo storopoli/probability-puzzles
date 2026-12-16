@@ -1,0 +1,8 @@
+{
+  "title": "Dois envelopes",
+  "question": "Bob enche dois envelopes, um com o dobro do dinheiro do outro. Você pega um. O outro tem metade ou o dobro do seu, então trocar parece render um quarto a mais em média. Quanto a mais a troca rende?",
+  "summary": "Um tem o dobro do outro. Adianta trocar?",
+  "guess": {
+    "prompt": "Quanto a mais a troca rende?"
+  }
+}
