@@ -36,10 +36,11 @@ words: every claim, number and name stays, and none is added.
 | puzzle | enigma | The site is "Enigmas de probabilidade" |
 | guess (the reader's) | palpite | "Antes, um palpite" |
 | to guess at random | chutar | The host who guesses "chuta"; keep it apart from "palpite" |
-| run (of 1,000) | jogo, or what is played: "1.000 rodadas" | "Seu jogo" is the reader's run in the answer |
+| run (of 1,000) | jogo, or what is played: "1.000 rodadas" | |
+| your run (in the answer) | simulação | "Simulação" on the ticket, "não simulou" when nothing was played |
 | round | rodada | |
 | a round is void | a rodada não vale | |
-| seed | semente | |
+| seed | Seed aleatória | "Seed" stays in English, with its capital: "Nova Seed aleatória" |
 | rules | regras | "Mude as regras" |
 | answer | resposta | |
 | exact | exato | |
