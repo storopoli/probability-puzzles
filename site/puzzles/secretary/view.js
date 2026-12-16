@@ -1,5 +1,5 @@
 // The figure: a card for every candidate, and a bulb for every game. Pure
-// functions from the state to markup, for the page and the build.
+// functions from the state to markup, for page and build.
 
 import { dotField, dotRow } from "../../lib/charts.js";
 import { N, rankSoFar } from "./sim.js";
@@ -18,7 +18,7 @@ export function cards({ order, seen, hired }, isPlaying) {
     const isTop = rank === 1 && (isEnd || i === last);
     const isLate = isEnd && i > last;
     const look = isTop ? "top" : isLate ? "late" : "face";
-    const text = `<text y="3">${words.rank(rank)}</text><text class="so" y="20">${isEnd ? "of all" : "so far"}</text>`;
+    const text = `<text y="3">${words.rank(rank)}</text><text class="so" y="20">${words.so[+isEnd]}</text>`;
     const marks = `${isTop ? '<use href="#top"/>' : ""}${isEnd && i === hired ? '<use href="#tick"/>' : ""}`;
     return `${place} class="${look}${i === last && hired !== -1 ? " framed" : ""}"><g${i >= last ? ' class="popup"' : ""}><use href="#card"/>${text}${marks}</g></g>`;
   };

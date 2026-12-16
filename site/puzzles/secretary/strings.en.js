@@ -33,6 +33,7 @@ export const words = {
   },
 
   rank: (rank) => (rank > 1 ? ordinal(rank) : "best"),
+  so: ["so far", "of all"],
   kinds: ["The best", "Another", "Nobody"],
   yours: "Hired in your games",
   plans(...counts) {
