@@ -256,6 +256,8 @@ describe("size budgets, in bytes as written", () => {
   // same game with Bob first, runs of 1,000, and the exact chance of every pair.
   // The German tank problem has a raid made tank by tank, its numbers and gaps
   // on a line, and under it the guesses of three rules from 1,000 raids in piles.
+  // The two envelopes have a game of keeping and swapping played by hand, and
+  // the rounds of a run by what you held, under three rules for when to swap.
   const EXCEPTIONS = {
     "monty-hall": 10.25 * KB,
     birthday: 14.5 * KB,
@@ -267,6 +269,7 @@ describe("size budgets, in bytes as written", () => {
     "st-petersburg": 11 * KB,
     secretary: 10.5 * KB,
     "german-tank": 10 * KB,
+    "two-envelopes": 9.75 * KB,
   };
 
   it("shared code is at most 24 KB", () => {

@@ -1,0 +1,118 @@
+<!-- art -->
+<svg hidden>
+  <g id="flap"><path class="inside" d="M-62-26L-6-58Q0-61 6-58L62-26V0H-62Z"/></g>
+  <g id="front">
+    <rect class="cloth" x="-62" y="-28" width="124" height="80" rx="7"/>
+    <rect class="stripes" x="-57.500" y="-23.500" width="115" height="71" rx="4"/>
+    <rect class="stripes teals" x="-57.500" y="-23.500" width="115" height="71" rx="4"/>
+  </g>
+  <g id="shut">
+    <path class="crease" d="M-52-18L-5 16Q0 19 5 16L52-18"/>
+    <circle class="cherry" cy="16" r="14"/>
+    <path class="cloth" d="M0 25Q-13 14-7 9.500Q-3 7 0 12Q3 7 7 9.500Q13 14 0 25Z"/>
+  </g>
+  <g id="coin"><circle class="lemon" r="15"/><circle class="milling" r="11.500"/></g>
+  <g id="won">
+    <circle class="pink" cx="55" cy="-27" r="15"/>
+    <path class="cloth" d="M55-38L58.200-31.400L65.500-30.400L60.200-25.300L61.500-18.100L55-21.500L48.500-18.100L49.800-25.300L44.500-30.400L51.800-31.400Z"/>
+  </g>
+  <g id="sides">
+    <text x="0" y="14">What swapping won, by the coins you held</text>
+    <text x="0" y="239">What swapping lost</text>
+  </g>
+</svg>
+
+<!-- emblem -->
+<svg class="emblem" viewBox="0 0 96 76" aria-hidden="true">
+  <g transform="rotate(-8 34 30)">
+    <rect class="teal" x="4" y="10" width="60" height="40" rx="5"/>
+    <path class="cloth" d="M10 10H58L36 28Q34 29.500 32 28Z"/>
+  </g>
+  <g transform="rotate(5 60 50)">
+    <circle class="lemon" cx="50" cy="28" r="9"/>
+    <circle class="lemon" cx="62" cy="25" r="9"/>
+    <circle class="lemon" cx="74" cy="28" r="9"/>
+    <rect class="violet" x="30" y="30" width="62" height="42" rx="5"/>
+    <path class="cloth" d="M36 30H86L63 49Q61 50.500 59 49Z"/>
+    <circle class="pink" cx="61" cy="50" r="7"/>
+  </g>
+</svg>
+
+<!-- stage -->
+<p class="plan">
+  <span data-swap="64"><b>The rule:</b> Bob puts 1, 2, 4, 8, 16 or 32 coins in one envelope, each as likely as the others, and twice as much in the other. You pick one at random.</span>
+  <span data-swap="32"><b>The rule:</b> Bob puts 1, 2, 4, 8, 16 or 32 coins in one envelope, each as likely as the others, and twice as much in the other. You pick one at random. The long run swaps at 32 or less.</span>
+  <span data-swap="8"><b>The rule:</b> Bob puts 1, 2, 4, 8, 16 or 32 coins in one envelope, each as likely as the others, and twice as much in the other. You pick one at random. The long run swaps at 8 or less.</span>
+</p>
+<p class="status" id="status" role="status">{{first.status}}</p>
+<figure aria-label="Two envelopes, yours and the other. Under them, for each amount you can hold from 1 to 64 coins, a bar for the coins that swapping has won or lost there. The bar goes up for a gain and down for a loss.">
+  <div id="letters">{{first.letters}}</div>
+  <div class="pick">
+    <button type="button" class="pink-key" id="act">Open an envelope</button>
+    <button type="button" class="lemon-key" id="keep" hidden>Keep</button>
+    <button type="button" class="pink-key" id="swap" hidden>Swap</button>
+  </div>
+  <div class="tally away" id="tally">
+    <p><b id="kept">0</b> coins by keeping</p>
+    <p><b id="swapped">0</b> coins by swapping</p>
+  </div>
+  <div id="chart">{{first.chart}}</div>
+  <div id="player" hidden>
+    {{player}}
+  </div>
+</figure>
+
+<!-- static -->
+<p class="plan"><span><b>The rule:</b> Bob puts 1, 2, 4, 8, 16 or 32 coins in one envelope, each as likely as the others, and twice as much in the other. You pick one at random.</span></p>
+<figure>
+  {{last.letters}}
+  <div class="tally">
+    <p><b>{{last.kept}}</b> coins by keeping</p>
+    <p><b>{{last.swapped}}</b> coins by swapping</p>
+  </div>
+  {{last.chart}}
+  <figcaption>One round, with a star on the envelope you end with. Then 1,000 rounds: the coins won by always keeping and by always swapping, and what swapping won or lost at each amount you can hold.</figcaption>
+</figure>
+
+<!-- answer -->
+<p>Swapping wins nothing extra. Over many rounds, always swapping and always keeping both win 15.75 coins a round on average.</p>
+<p>You might expect a quarter more, and at most amounts that is right. If you hold 8 coins, the other envelope has 4 or 16, and both are equally likely. That is 10 coins on average, a quarter more than 8. The same is true at 2, 4, 16 and 32 coins, and at 1 coin the other envelope always has double.</p>
+<p>The argument fails at 64 coins. Bob never puts 128 coins in an envelope, so the other one has 32 for certain, and you lose half. You hold 64 coins in only 1 round out of 12, but half of 64 is more than you lose at any other amount. Bob has six ways to fill the envelopes and you can pick either one, which makes twelve equally likely rounds. If you play each of them once, swapping adds this many coins:</p>
+<div>
+  <table class="adds cases">
+    <tr><th scope="col">You hold</th><th scope="col">The other has</th><th scope="col">Swapping adds</th></tr>
+    <tr><th scope="row">1</th><td>2</td><td>+1</td></tr>
+    <tr><th scope="row">2</th><td>1 or 4</td><td>−1 + 2 = +1</td></tr>
+    <tr><th scope="row">4</th><td>2 or 8</td><td>−2 + 4 = +2</td></tr>
+    <tr><th scope="row">8</th><td>4 or 16</td><td>−4 + 8 = +4</td></tr>
+    <tr><th scope="row">16</th><td>8 or 32</td><td>−8 + 16 = +8</td></tr>
+    <tr><th scope="row">32</th><td>16 or 64</td><td>−16 + 32 = +16</td></tr>
+    <tr><th scope="row">64</th><td>32</td><td>−32</td></tr>
+  </table>
+</div>
+<p>The six gains add up to 32 coins, and the loss at 64 is 32 coins too. They cancel, so swapping adds nothing on average.</p>
+<p>Your run will seldom show exactly 0%. After 1,000 rounds, always swapping ends within 3% of always keeping about two times in three, ahead or behind by chance. A lead of 25% is far outside what chance can do here.</p>
+<p>Bob could fill the envelopes in some other way, even with no largest amount. But no way of filling them makes half and double equally likely at every amount. For that, every amount would have to be as likely as its double, without end, and then the chances would add up to more than 1.</p>
+<p>In a book of 1942, Maurice Kraitchik told a similar puzzle about two people who compare neckties. Whoever has the finer one must give it to the other, and each of them thinks the bet is a good one. Barry Nalebuff put the version with envelopes to the readers of an economics journal in 1988, and wrote that the response was overwhelming.</p>
+
+<!-- changed-answer -->
+<div data-rule="32">
+  <p>Swapping at 32 coins or less wins 17% more than always keeping: 18.4 coins a round on average, against 15.75. You still swap at every amount where the other envelope has more on average. You keep the 64 coins, the only amount where swapping loses on average.</p>
+  <p>Looking in your envelope helps here because you know how Bob fills them. At 64 you know that yours is the larger amount. If you always swap, you trade those 64 coins for 32.</p>
+</div>
+<div data-rule="8">
+  <p>Swapping at 8 coins or less wins 4% more than always keeping: 16.4 coins a round on average, against 15.75. You avoid the loss at 64 coins, but you also keep 16 and 32 coins, where the other envelope has a quarter more on average.</p>
+  <p>Those two amounts bring in three quarters of everything that swapping can gain. So this rule adds only a quarter of what swapping at 32 coins or less adds.</p>
+</div>
+
+<!-- rules -->
+<p>If you always swap, you need not look in your envelope at all. But you do look, and you know how Bob fills them. Suppose the long run swaps only when you hold few enough coins. Does that win more?</p>
+<fieldset class="live">
+  <legend>When the long run swaps</legend>
+  <div class="options">
+    <label class="choice"><input type="radio" name="swap" value="64" checked><span class="option">Always</span></label>
+    <label class="choice"><input type="radio" name="swap" value="32"><span class="option">At 32 or less</span></label>
+    <label class="choice"><input type="radio" name="swap" value="8"><span class="option">At 8 or less</span></label>
+  </div>
+  <p><a class="skip" href="#stage">Play again from the first envelope</a></p>
+</fieldset>

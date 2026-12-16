@@ -1,0 +1,18 @@
+{
+  "slug": "two-envelopes",
+  "title": "Two envelopes",
+  "published": true,
+  "question": "Bob fills two envelopes, one with twice as much money as the other. You pick one. The other holds half or double yours, so swapping seems to win a quarter more on average. How much more does swapping win?",
+  "summary": "One holds twice as much as the other. Does it help to swap?",
+  "guess": {
+    "prompt": "How much more does swapping win?",
+    "options": [
+      { "num": 0, "label": "0%" },
+      { "num": 10, "label": "10%" },
+      { "num": 25, "label": "25%" }
+    ]
+  },
+  "params": {
+    "swap": { "values": ["64", "32", "8"], "initial": "64" }
+  }
+}

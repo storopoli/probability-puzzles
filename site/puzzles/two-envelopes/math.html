@@ -1,0 +1,73 @@
+<p>You hold $a$ coins, and the other envelope has $b$. The argument for swapping says that $b$ is $\frac{a}{2}$ or $2a$, each with probability $\frac{1}{2}$, so that the average of $b$ is</p>
+
+$$\frac{1}{2} \cdot \frac{a}{2} + \frac{1}{2} \cdot 2a = \frac{5}{4}\,a$$
+
+<p>The sum is right if the two probabilities are right. The puzzle does not say that they are $\frac{1}{2}$ at every $a$. They depend on how Bob fills the envelopes.</p>
+
+<h3>The envelopes in the stall</h3>
+
+<p>The smaller amount is $2^k$ for $k = 0, 1, \dots, 5$, each with probability $\frac{1}{6}$, and you pick either envelope with probability $\frac{1}{2}$. That makes twelve cases, each with probability $\frac{1}{12}$.</p>
+
+<p>You hold 1 coin in one case, when you have the smaller envelope of 1 and 2. You hold 64 in one case, when you have the larger envelope of 32 and 64. Every amount $a$ from 2 to 32 comes up in two cases. In one it is the larger amount and $b = \frac{a}{2}$, in the other it is the smaller and $b = 2a$. So for these amounts the argument has the right probabilities, and</p>
+
+$$E(b \mid a) = \frac{5}{4}\,a$$
+
+<p>At the two ends it does not. You have $b = 2$ for certain when $a = 1$, and $b = 32$ for certain when $a = 64$.</p>
+
+<h3>What swapping adds</h3>
+
+<p>Multiply the average gain at each amount by how often you hold it. For $a$ from 2 to 32 the gain is $\frac{a}{4}$ with probability $\frac{1}{6}$, so a round gets</p>
+
+$$\frac{1}{6} \cdot \frac{a}{4} = \frac{a}{24}$$
+
+<p>The other two amounts add $\frac{1}{12} \cdot 1$ and $\frac{1}{12} \cdot (-32)$. Together:</p>
+
+$$\begin{aligned} &\frac{1}{12} + \frac{2 + 4 + \cdots + 32}{24} - \frac{32}{12} \\ &= \frac{1}{12} + \frac{31}{12} - \frac{32}{12} \\ &= 0 \end{aligned}$$
+
+<p>There is a shorter way to see it. Each envelope is as likely to be yours as the other, so $a$ and $b$ have the same average. The two hold $3 \cdot 2^k$ coins together, and each has half of that on average. So the average of one envelope is</p>
+
+$$\begin{aligned} &\frac{1}{6} \cdot \frac{3}{2}\,(1 + 2 + \cdots + 32) \\ &= \frac{63}{4} = 15.75 \end{aligned}$$
+
+<h3>How far off a run can be</h3>
+
+<p>In one round, $b - a$ is $2^k$ or $-2^k$ with the same probability. Its average is 0, and its variance is the average of $4^k$:</p>
+
+$$\frac{1 + 4 + \cdots + 1024}{6} = \frac{455}{2}$$
+
+<p>Over 1,000 rounds, the total of $b - a$ has a standard deviation of $\sqrt{227{,}500} \approx 477$ coins. Keeping wins about $15{,}750$ coins in those rounds, and $477$ is $3.0\%$ of that.</p>
+
+<h3>Swapping at small amounts only</h3>
+
+<p>Now swap when you hold $t$ coins or less, where $t$ is one of 1, 2, 4, 8, 16 and 32. Then only the gains up to $t$ count, and they add up to</p>
+
+$$\begin{aligned} &\frac{1}{12} + \frac{2 + 4 + \cdots + t}{24} \\ &= \frac{1}{12} + \frac{2t - 2}{24} \\ &= \frac{t}{12} \end{aligned}$$
+
+<p>coins a round. With $t = 32$ that is $2\frac{2}{3}$ coins more than the $15.75$ from keeping.</p>
+
+<h3>Other ways to fill the envelopes</h3>
+
+<p>Let there be no largest amount. Bob puts $2^k$ coins in the smaller envelope with a probability proportional to $q^k$, for $k = 0, 1, 2$ and so on. The probabilities add up to 1 only if $q \lt 1$, and then they are $(1 - q)\,q^k$.</p>
+
+<p>If you hold $2^k$ coins and $k \ge 1$, the smaller amount was $2^k$ or $2^{k-1}$. These have probabilities in the ratio $q : 1$, so the other envelope has double with probability</p>
+
+$$\frac{q}{1 + q}$$
+
+<p>which is below $\frac{1}{2}$ for every $q \lt 1$. The argument needs $q = 1$, where every amount is as likely as every other. But then the probabilities do not add up to 1. The same holds for any filling. If half and double were equally likely at every amount, then $a$, $2a$, $4a$ and so on would all be equally likely as the smaller amount, and there is no end to them.</p>
+
+<p>The average of the other envelope is</p>
+
+$$\begin{aligned} E(b \mid a) &= \frac{q \cdot 2a + \frac{a}{2}}{1 + q} \\ &= \frac{1 + 4q}{2\,(1 + q)}\,a \end{aligned}$$
+
+<p>For $q = \frac{1}{3}$ this is $0.875\,a$, and swapping loses at every amount but 1. For $q = \frac{1}{2}$ it is exactly $a$. For $q = \frac{2}{3}$ it is $1.1\,a$, so swapping looks better at every amount you can hold.</p>
+
+<p>Alice and Carol each pick one of Bob’s two envelopes. With $q = \frac{2}{3}$, both of them look inside and both want to swap. To see how that can be, take the average of one envelope. The smaller amount and the larger one average $\frac{3}{2} \cdot 2^k$, so it is</p>
+
+$$\begin{aligned} &\frac{3}{2} \sum_{k=0}^{\infty} (1 - q)\,q^k\,2^k \\ &= \frac{3\,(1 - q)}{2\,(1 - 2q)} \end{aligned}$$
+
+<p>when $q \lt \frac{1}{2}$, which gives $3$ coins for $q = \frac{1}{3}$. From $q = \frac{1}{2}$ on, the sum is infinite. Any amount you find is then less than the average of the envelope you did not open. If the average is finite, $E(b) - E(a) = 0$, and the gains and losses cancel as they do in the stall. If it is infinite, that difference has no value, so it cannot tell you to swap before you look. The <a href="../st-petersburg/">St. Petersburg paradox</a> is a game with an infinite average too.</p>
+
+<h3>The answer</h3>
+
+<p>Divide the gain from swapping at $t$ coins or less by the $\frac{63}{4}$ coins from keeping. For $t = 64$, which means always, the loss of $\frac{32}{12}$ cancels the gain. So swapping wins this much more than keeping, as a share:</p>
+
+$$\begin{cases} \dfrac{t}{189} & \text{if } t \le 32 \\ 0 & \text{if } t = 64 \end{cases}$$

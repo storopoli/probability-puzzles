@@ -1,0 +1,37 @@
+[
+  {
+    "kind": "wikipedia",
+    "title": "Two envelopes problem",
+    "url": "https://en.wikipedia.org/wiki/Two_envelopes_problem"
+  },
+  {
+    "kind": "primary",
+    "authors": "Nalebuff, B.",
+    "year": 1989,
+    "title": "Puzzles: The other person’s envelope is always greener",
+    "comment": "free to read; goes through the solutions his readers sent in, and has the neckties, the largest amount, and fillings without one",
+    "source": "Journal of Economic Perspectives",
+    "locator": "3(1), 171–181",
+    "doi": "10.1257/jep.3.1.171"
+  },
+  {
+    "kind": "primary",
+    "authors": "Broome, J.",
+    "year": 1995,
+    "title": "The two-envelope paradox",
+    "comment": "by Chalmers’s account below, it shows that swapping can look better at every amount when the average is infinite",
+    "source": "Analysis",
+    "locator": "55(1), 6–11",
+    "doi": "10.1093/analys/55.1.6"
+  },
+  {
+    "kind": "primary",
+    "authors": "Chalmers, D. J.",
+    "year": 2002,
+    "title": "The St. Petersburg two-envelope paradox",
+    "comment": "three pages, free to read on the author’s site; fills each envelope by a St. Petersburg game, to show where the argument breaks when the average is infinite",
+    "source": "Analysis",
+    "locator": "62(2), 155–157",
+    "doi": "10.1093/analys/62.2.155"
+  }
+]

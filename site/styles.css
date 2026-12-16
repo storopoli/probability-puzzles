@@ -972,7 +972,7 @@ legend,
 }
 
 /* As wide for every label, so that the actions next to it keep their places. */
-:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"], [data-entry*="boy-or-girl"], [data-entry*="polya-urn"], [data-entry*="st-petersburg"], [data-entry*="secretary"], [data-entry*="penneys-game"], [data-entry*="german-tank"]) #player .pink-key {
+:is([data-entry*="sticker-album"], [data-entry*="gamblers-ruin"], [data-entry*="boy-or-girl"], [data-entry*="polya-urn"], [data-entry*="st-petersburg"], [data-entry*="secretary"], [data-entry*="penneys-game"], [data-entry*="german-tank"], [data-entry*="two-envelopes"]) #player .pink-key {
   min-width: 15rem;
 }
 
@@ -1072,7 +1072,8 @@ legend,
 #levels text,
 #scale text,
 #lanes text,
-#truth text {
+#truth text,
+#sides text {
   fill: var(--ink);
   font-size: 14px;
   font-weight: 600;
@@ -1487,8 +1488,8 @@ body:not(:has([name="pool"][value="first"]:checked)) [data-pool="first"] {
 /* On a phone the figure is small, and there is room for larger words in it. */
 @media (max-width: 25rem) {
   #levels text,
-  :is([data-entry*="polya-urn"], [data-entry*="german-tank"]) .curve text,
-  :is(#scale, #lanes, #truth) text {
+  :is([data-entry*="polya-urn"], [data-entry*="german-tank"], [data-entry*="two-envelopes"]) .curve text,
+  :is(#scale, #lanes, #truth, #sides) text {
     font-size: 16px;
   }
 
@@ -1755,7 +1756,7 @@ body:not(:has([name="bank"][value="1048576"]:checked)) [data-bank="1048576"] {
 }
 
 /* By id, as the rule for #act is, so that the two are alike. */
-.pick :is(#hire, #act) {
+.pick :is(#hire, #act, #keep, #swap) {
   flex: 0 1 14rem;
   min-width: 0;
   min-height: 3rem;
@@ -2268,6 +2269,117 @@ body:has([name="guess"][value="120"]:checked) {
   font-weight: 900;
 }
 
+/* --- The two envelopes -------------------------------------------------------------------- */
+
+[data-entry*="two-envelopes"] .awning .cherry {
+  fill: var(--teal);
+}
+
+[data-entry*="two-envelopes"] .awning .cherry:nth-child(4n + 1) {
+  fill: var(--tangerine);
+}
+
+[data-entry*="two-envelopes"] figure {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+/* One rule at a time on the board, in the place that all three share. */
+body:not(:has([name="swap"][value="64"]:checked)) [data-swap="64"],
+body:not(:has([name="swap"][value="32"]:checked)) [data-swap="32"],
+body:not(:has([name="swap"][value="8"]:checked)) [data-swap="8"] {
+  visibility: hidden;
+}
+
+.letters {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* Airmail paper, which is white at night too. */
+#front .cloth {
+  stroke: var(--coal);
+  stroke-width: 1.5;
+}
+
+.stripes {
+  fill: none;
+  stroke: var(--cherry);
+  stroke-width: 6;
+  stroke-dasharray: 9 21;
+}
+
+.teals {
+  stroke: var(--teal);
+  stroke-dashoffset: -15;
+}
+
+.inside {
+  fill: var(--rim);
+  stroke: var(--coal);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.crease {
+  fill: none;
+  stroke: var(--fog);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.letters text {
+  fill: var(--coal);
+  font: 34px var(--paint);
+  text-anchor: middle;
+}
+
+.letters .whose {
+  fill: var(--ink);
+  font: 700 15px var(--talk);
+}
+
+#coin .lemon {
+  stroke: var(--edge, var(--coal));
+  stroke-width: var(--thick, 1.5);
+}
+
+#coin .milling {
+  stroke-width: 1;
+}
+
+/* The tile of a run says over how many rounds, on two lines or three. */
+[data-entry*="two-envelopes"] .fractions dd {
+  min-height: 7.25rem;
+}
+
+/* What a run came to takes three lines on a phone. */
+@media (max-width: 24rem) {
+  [data-entry*="two-envelopes"] .status {
+    min-height: 4.2em;
+  }
+}
+
+.gains text {
+  text-anchor: middle;
+}
+
+#sides text {
+  text-anchor: start;
+}
+
+.gains .amount text {
+  fill: var(--coal);
+  font-weight: 800;
+}
+
+/* What you hold now, or held last. */
+.held {
+  --edge: var(--ink);
+  --thick: 4;
+}
+
 /* Room for the longest sentence, so the doors and the bulbs stay put between
    rounds. A short sentence stands in the middle of it. */
 .status {
@@ -2678,7 +2790,7 @@ h2[tabindex] {
   }
 
   /* A birthday drops onto its day, and a match jumps out of the calendar. */
-  :is(.calendar, .urn, .strip, .tanks) .new {
+  :is(.calendar, .urn, .strip, .tanks, .letters) .new {
     transform-box: fill-box;
     transform-origin: center;
     animation: drop 300ms cubic-bezier(0.3, 1.6, 0.5, 1);
