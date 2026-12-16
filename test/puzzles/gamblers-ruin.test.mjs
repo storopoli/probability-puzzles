@@ -364,7 +364,7 @@ describe("Gambler's ruin: the words", () => {
   it("give the numbers of the exact answers", () => {
     const html = read("page.html").replace(/\s+/g, " ");
     const [main] = html.match(/<!-- answer -->.*?<!-- changed-answer -->/);
-    assert.match(main, /A game takes 900 flips on average, but half of them are over within 220\./);
+    assert.match(main, /A game takes 900 flips on average, but half of all games are over within 220\./);
     let flips = 0;
     for (const odds of spread(10, 90, 0.5)) {
       if (odds[0] + odds.at(-1) >= 0.5) break;
