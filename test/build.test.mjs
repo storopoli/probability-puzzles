@@ -231,10 +231,20 @@ describe("landing page", () => {
 
 describe("size budgets, in bytes as written", () => {
   const KB = 1024;
-  const sizeOf = (folder) =>
-    readdirSync(join(SITE, folder))
-      .filter((name) => name.endsWith(".js"))
-      .reduce((sum, name) => sum + statSync(join(SITE, folder, name)).size, 0);
+
+  /**
+   * The size of a folder's scripts for a reader of one language: the copies
+   * under pt/ stand in for the modules they were made from, and the rest of
+   * the folder is the same file for both.
+   */
+  const sizeOf = (folder, language) => {
+    const scripts = (path) => files.filter((file) => posix.dirname(file) === path && file.endsWith(".js"));
+    const original = (copy) => copy.slice("pt/".length).replace("strings.pt.js", "strings.en.js");
+    const copies = language === "pt" ? scripts(`pt/${folder}`) : [];
+    const shared = scripts(folder).filter((file) => !copies.map(original).includes(file));
+    return [...shared, ...copies].reduce((sum, file) => sum + statSync(join(dist, file)).size, 0);
+  };
+  const hasPage = (slug, language) => files.includes(`${language === "pt" ? "pt/" : ""}${slug}/index.html`);
 
   // Puzzles allowed over the budget, with the limit each was given.
   // Birthday has a figure in two parts, three kinds of day and two players,
@@ -272,15 +282,19 @@ describe("size budgets, in bytes as written", () => {
     "two-envelopes": 9.75 * KB,
   };
 
-  it("shared code is at most 24 KB", () => {
-    const size = sizeOf("lib");
-    assert.ok(size <= 24 * KB, `site/lib is ${size} bytes`);
+  it("shared code is at most 24 KB in each language", () => {
+    for (const language of ["en", "pt"]) {
+      const size = sizeOf("lib", language);
+      assert.ok(size > 0 && size <= 24 * KB, `lib is ${size} bytes in ${language}`);
+    }
   });
 
-  it("a puzzle is at most 8 KB", () => {
-    for (const slug of PUBLISHED) {
-      const size = sizeOf(`puzzles/${slug}`);
-      assert.ok(size <= (EXCEPTIONS[slug] ?? 8 * KB), `${slug} is ${size} bytes`);
+  it("a puzzle is at most 8 KB in each language", () => {
+    for (const language of ["en", "pt"]) {
+      for (const slug of PUBLISHED.filter((name) => hasPage(name, language))) {
+        const size = sizeOf(`puzzles/${slug}`, language);
+        assert.ok(size > 0 && size <= (EXCEPTIONS[slug] ?? 8 * KB), `${slug} is ${size} bytes in ${language}`);
+      }
     }
   });
 });

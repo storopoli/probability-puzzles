@@ -166,18 +166,69 @@ a,
 }
 
 .mark {
+  flex: none;
   width: 2.5rem;
 }
 
-/* A few stars over the fair, in the corner that no text needs. */
 header {
   position: relative;
 }
 
+/* The site's name leaves the corner to the languages, and may take two lines. */
+header .home {
+  max-width: calc(100% - 5.1rem);
+  line-height: 1.2;
+}
+
+/* A sign with the two languages, the page's own one lit. It hangs in the
+   corner, so it moves nothing, and all of it is the link to the other one. */
+.languages {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.75rem;
+  width: 5.25rem;
+  min-height: 2.75rem;
+  padding: 0.2rem;
+  border-radius: 0.75rem;
+  background: var(--stall);
+  box-shadow: 0 0.2rem 0 var(--rim);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.375rem;
+  text-align: center;
+}
+
+.languages > * {
+  display: block;
+  border-radius: 0.55rem;
+}
+
+.languages [aria-current] {
+  background: var(--lemon);
+  color: var(--coal);
+}
+
+.languages a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  content: "";
+}
+
+.languages a:focus-visible {
+  outline: none;
+}
+
+.languages a:focus-visible::after {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* A few stars over the fair, next to the sign where there is room for them. */
 .stars {
   position: absolute;
   top: 0.75rem;
-  right: 0.75rem;
+  right: 6.5rem;
   width: 6.5rem;
   pointer-events: none;
 }
@@ -416,9 +467,11 @@ legend,
   .option::after {
     left: 0.5rem;
   }
+}
 
+@media (max-width: 29.99rem) {
   .stars {
-    width: 4.5rem;
+    display: none;
   }
 }
 
@@ -548,6 +601,19 @@ legend,
 @media (min-width: 24.01rem) {
   .booth .option {
     font-size: 1.25rem;
+  }
+}
+
+/* "1 em 16" is wider than "1 in 16", and its row is as short. */
+@media (max-width: 22rem) {
+  :lang(pt) .booth .option {
+    padding-inline: 2rem 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  /* "Trocou 2.001 vezes, ganhou 1.335." on one line. */
+  :lang(pt) .tallies p {
+    font-size: 0.9375rem;
   }
 }
 
@@ -2401,6 +2467,13 @@ body:not(:has([name="swap"][value="8"]:checked)) [data-swap="8"] {
   }
 }
 
+/* Portuguese takes three lines on every phone this narrow. */
+@media (max-width: 25.6rem) {
+  :lang(pt) .status {
+    min-height: 4.2em;
+  }
+}
+
 /* The boards the doors stand on. They are a plain edge until there is
    something to decide; from the first round on they keep their height, so that
    what is below them stays where it is while Stay and Switch come and go. */
@@ -3160,6 +3233,11 @@ footer {
 }
 
 /* --- No such page ----------------------------------------------------------- */
+
+/* Nothing but the sign is in this header. */
+header:has(+ .lost) {
+  min-height: 3.9rem;
+}
 
 .lost {
   text-align: center;
