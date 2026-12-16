@@ -50,7 +50,7 @@ export function start(document, window) {
       isRevealed: state.revealed,
       isChanged: first === "bob",
       run: games ? { num: won.you, den: games, about: words.percent(won.you / games) } : null,
-      exact: answer(first),
+      exact: { ...answer(first), unit: words.best },
     });
     // Once open, the rules stay, also when you return to the first.
     hasRules ||= !$("more").hidden;

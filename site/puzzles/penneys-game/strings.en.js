@@ -37,5 +37,6 @@ export const words = {
     const score = `Games won: you ${formatNumber(won.you)}, Bob ${formatNumber(won.bob)}.`;
     return revealed && you !== bob ? `${score} Exact: with ${you} against ${bob}, you win ${num} in ${den}.` : score;
   },
+  best: "at best",
   percent: (share) => `≈ ${Math.round(100 * share)}%`,
 };
