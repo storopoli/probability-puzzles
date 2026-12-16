@@ -1,4 +1,4 @@
-// Pólya's urn on the page: passes taps to the game and draws its state.
+// The page: passes taps to the game and draws it.
 
 import { openPage, setText, wirePlayer } from "../../lib/page.js";
 import { createGame } from "./game.js";
@@ -12,7 +12,7 @@ export function start(document, window) {
   const game = createGame(page.seed, Number(page.values.start), page.values.pool);
   const { state } = game;
 
-  /** Confetti is for 75 pink balls, in your urn or in one of the crowd. */
+  /** Confetti is for 75 pink balls, in your urn or in the crowd. */
   const party = () => {
     if (hitsIn(state.isCrowd ? state.ends : [state.path])) page.celebrate($("chart"));
   };
