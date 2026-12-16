@@ -418,6 +418,13 @@ describe("St. Petersburg: the words", () => {
     assert.deepEqual([...html.matchAll(/name="bank" value="(\w+)"/g)].map(([, bank]) => bank), readJson("puzzle.json").params.bank.values);
   });
 
+  it("ask for a price in the booth, as the question does, and say what the paradox is", () => {
+    const { question, guess } = readJson("puzzle.json");
+    assert.match(question, /What is a fair price for one game\?$/);
+    assert.equal(guess.prompt, "What would you pay for one game?");
+    assert.match(read("page.html"), /That is the paradox: /);
+  });
+
   it("end the derivation with the formula that exact() has", () => {
     const end = read("math.html").split("<h3>The answer</h3>")[1];
     assert.match(end, /\$\$L \+ 1\$\$/);

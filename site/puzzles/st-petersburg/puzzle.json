@@ -5,7 +5,7 @@
   "question": "A fair coin is flipped until it lands heads. Heads on the first flip pays you 2 coins, on the second 4, on the third 8, doubling every time. What is a fair price for one game?",
   "summary": "Every tails doubles the prize. What would you pay to play?",
   "guess": {
-    "prompt": "What does a game pay on average?",
+    "prompt": "What would you pay for one game?",
     "options": [
       { "num": 4 },
       { "num": 20 },
