@@ -208,7 +208,8 @@ const FLAGS = `<svg class="flags" viewBox="0 0 26 18" aria-hidden="true"><clipPa
 /**
  * One button for both languages. Their names are there for a screen reader,
  * English first, with the page's own marked and the other as the link, which
- * covers the button; what shows is the two flags.
+ * covers the button. What shows is the two flags, with the code of each
+ * language on its side: a flag names a country, and the code names the words.
  *
  * @param {object} edition the language of the page
  * @param {string} href the same page in the other language
@@ -221,7 +222,8 @@ function renderLanguages({ strings, tag }, href, isTwin = false) {
       ? `<span lang="${tag}" aria-current="true">${language.name}</span>`
       : `<a${isTwin ? ' id="twin"' : ""} href="${href}" lang="${language.tag}" hreflang="${language.tag}">${language.name}</a>`,
   );
-  return `<nav class="languages" aria-label="${strings.language}">${names.join("")}${FLAGS}</nav>`;
+  const [en, pt] = [ENGLISH, PORTUGUESE].map(({ code }) => `<span class="code ${code}" aria-hidden="true">${code.toUpperCase()}</span>`);
+  return `<nav class="languages" aria-label="${strings.language}">${names.join("")}${en}${FLAGS}${pt}</nav>`;
 }
 
 /**

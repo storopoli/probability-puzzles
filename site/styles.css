@@ -176,19 +176,21 @@ header {
 
 /* The site's name leaves the corner to the languages, and may take two lines. */
 header .home {
-  max-width: calc(100% - 3.6rem);
+  max-width: calc(100% - 6.75rem);
   line-height: 1.2;
 }
 
-/* One button for the two languages: their flags, cut along the diagonal. It
-   hangs in the corner, so it moves nothing. */
+/* One button for the two languages: their flags, cut along the diagonal, and
+   the code of each on its side. It hangs in the corner, so it moves nothing. */
 .languages {
   position: absolute;
   top: 0.625rem;
   right: 0.75rem;
-  width: 3.75rem;
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
   min-height: 2.75rem;
-  padding: 0.25rem;
+  padding: 0.25rem 0.45rem;
   border-radius: 0.75rem;
   background: var(--stall);
   box-shadow: 0 0.2rem 0 var(--rim);
@@ -216,7 +218,15 @@ header .home {
 
 .flags {
   display: block;
+  flex: none;
+  width: 2.75rem;
   overflow: visible;
+}
+
+.languages .code {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .flags .snow {
@@ -279,11 +289,17 @@ header .home {
 }
 
 /* English is always the first name. Where it is the page's own, Brazil's flag
-   is pale and has no tick; where it is the link, the other flag is. */
+   is pale and has no tick; where it is the link, the other flag is. The code
+   of the other language fades less than its flag, so that it can be read. */
 .languages > [aria-current]:first-child ~ .flags .br,
 .languages > a:first-child ~ .flags .us {
   opacity: 0.4;
   filter: saturate(0.5);
+}
+
+.languages > [aria-current]:first-child ~ .pt,
+.languages > a:first-child ~ .en {
+  opacity: 0.65;
 }
 
 .languages > [aria-current]:first-child ~ .flags .br-tick,
@@ -295,7 +311,7 @@ header .home {
 .stars {
   position: absolute;
   top: 0.75rem;
-  right: 5rem;
+  right: 8rem;
   width: 6.5rem;
   pointer-events: none;
 }
@@ -3314,6 +3330,34 @@ footer {
 .emblem {
   width: 5.25rem;
   margin: auto;
+}
+
+/* On a wide screen the list stands beside the first stall, each in a column
+   as wide as a page, and the sky between them. */
+@media (min-width: 76rem) {
+  body:has(> .landing) > :is(header, main, footer) {
+    max-width: 75rem;
+  }
+
+  /* The last row takes up what the list is longer, so that the things on the
+     left keep their spacing. */
+  .landing {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto) 1fr;
+    column-gap: 4rem;
+    align-items: start;
+  }
+
+  .landing > :not(:last-child) {
+    grid-column: 1;
+  }
+
+  .landing > :last-child {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin-top: 1.25rem;
+  }
 }
 
 /* --- No such page ----------------------------------------------------------- */
