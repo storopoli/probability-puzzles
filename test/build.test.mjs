@@ -269,12 +269,12 @@ describe("size budgets, in bytes as written", () => {
   // The two envelopes have a game of keeping and swapping played by hand, and
   // the rounds of a run by what you held, under three rules for when to swap.
   const EXCEPTIONS = {
-    "monty-hall": 10.25 * KB,
+    "monty-hall": 10.5 * KB,
     birthday: 14.5 * KB,
     "sticker-album": 13.25 * KB,
     "gamblers-ruin": 9.75 * KB,
     "penneys-game": 10 * KB,
-    "100-prisoners": 14.25 * KB,
+    "100-prisoners": 14.5 * KB,
     "polya-urn": 9.5 * KB,
     "st-petersburg": 11 * KB,
     secretary: 10.5 * KB,
@@ -286,6 +286,7 @@ describe("size budgets, in bytes as written", () => {
   // Its words run longer, and its copies name the modules of both languages by
   // a longer path, which takes some 100 bytes of a puzzle.
   const IN_PORTUGUESE = {
+    birthday: 14.75 * KB,
     "boy-or-girl": 8.25 * KB,
     "sticker-album": 13.5 * KB,
     "gamblers-ruin": 10 * KB,

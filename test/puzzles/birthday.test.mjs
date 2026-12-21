@@ -183,6 +183,8 @@ describe("Birthday: the game", () => {
     assert.deepEqual([state.n, state.days, state.revealed], [7, 30, false]);
     game.restart();
     assert.deepEqual([state.n, state.days, state.seed], [7, 30, 2]);
+    game.restart({ days: 365 });
+    assert.deepEqual([state.n, state.revealed], [23, true], "or the rules would close under the finger that changed them");
   });
 
   it("keeps a guess for the room it was made for", () => {
