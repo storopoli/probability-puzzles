@@ -331,7 +331,7 @@ describe("Two envelopes: the page", () => {
     assert.deepEqual(boards.map((board) => Number(board[1])), LIMITS);
     const filling = "Bob puts 1, 2, 4, 8, 16 or 32 coins in one envelope, each as likely as the others, and twice as much in the other. You pick one at random.";
     for (const [, limit, rule] of boards) {
-      assert.equal(rule, limit === "64" ? filling : `${filling} The long run swaps at ${limit} or less.`);
+      assert.equal(rule, limit === "64" ? filling : `${filling} Swapping now means swapping only at ${limit} or less.`);
     }
     assert.ok(part("static").includes(filling));
   });

@@ -25,8 +25,8 @@
 <!-- stage -->
 <p class="plan">
   <span data-swap="64"><b>A regra:</b> Bob põe 1, 2, 4, 8, 16 ou 32 moedas em um envelope, todos os valores com a mesma chance, e o dobro no outro. Você pega um ao acaso.</span>
-  <span data-swap="32"><b>A regra:</b> Bob põe 1, 2, 4, 8, 16 ou 32 moedas em um envelope, todos os valores com a mesma chance, e o dobro no outro. Você pega um ao acaso. O jogo longo troca com 32 ou menos.</span>
-  <span data-swap="8"><b>A regra:</b> Bob põe 1, 2, 4, 8, 16 ou 32 moedas em um envelope, todos os valores com a mesma chance, e o dobro no outro. Você pega um ao acaso. O jogo longo troca com 8 ou menos.</span>
+  <span data-swap="32"><b>A regra:</b> Bob põe 1, 2, 4, 8, 16 ou 32 moedas em um envelope, todos os valores com a mesma chance, e o dobro no outro. Você pega um ao acaso. Trocar agora quer dizer trocar só com 32 ou menos.</span>
+  <span data-swap="8"><b>A regra:</b> Bob põe 1, 2, 4, 8, 16 ou 32 moedas em um envelope, todos os valores com a mesma chance, e o dobro no outro. Você pega um ao acaso. Trocar agora quer dizer trocar só com 8 ou menos.</span>
 </p>
 <p class="status" id="status" role="status">{{first.status}}</p>
 <figure aria-label="Dois envelopes, o seu e o outro. Embaixo, para cada valor que você pode ter, de 1 a 64 moedas, uma barra com as moedas que a troca ganhou ou perdeu ali. A barra sobe para um ganho e desce para uma perda.">
@@ -90,9 +90,9 @@
 </div>
 
 <!-- rules -->
-<p>Se você sempre troca, nem precisa olhar o seu envelope. Mas você olha, e sabe como Bob enche os dois. Suponha que o jogo longo só troque quando você tem poucas moedas. Isso rende mais?</p>
+<p>Se você sempre troca, nem precisa olhar o seu envelope. Mas você olha, e sabe como Bob enche os dois. Suponha que você só troque quando tem poucas moedas. Isso rende mais?</p>
 <fieldset class="live">
-  <legend>Quando o jogo longo troca</legend>
+  <legend>Quando trocar</legend>
   <div class="options">
     <label class="choice"><input type="radio" name="swap" value="64" checked><span class="option">Sempre</span></label>
     <label class="choice"><input type="radio" name="swap" value="32"><span class="option">Com 32 ou menos</span></label>

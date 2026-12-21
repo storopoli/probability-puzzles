@@ -41,8 +41,8 @@
 <!-- stage -->
 <p class="plan">
   <span data-swap="64"><b>The rule:</b> Bob puts 1, 2, 4, 8, 16 or 32 coins in one envelope, each as likely as the others, and twice as much in the other. You pick one at random.</span>
-  <span data-swap="32"><b>The rule:</b> Bob puts 1, 2, 4, 8, 16 or 32 coins in one envelope, each as likely as the others, and twice as much in the other. You pick one at random. The long run swaps at 32 or less.</span>
-  <span data-swap="8"><b>The rule:</b> Bob puts 1, 2, 4, 8, 16 or 32 coins in one envelope, each as likely as the others, and twice as much in the other. You pick one at random. The long run swaps at 8 or less.</span>
+  <span data-swap="32"><b>The rule:</b> Bob puts 1, 2, 4, 8, 16 or 32 coins in one envelope, each as likely as the others, and twice as much in the other. You pick one at random. Swapping now means swapping only at 32 or less.</span>
+  <span data-swap="8"><b>The rule:</b> Bob puts 1, 2, 4, 8, 16 or 32 coins in one envelope, each as likely as the others, and twice as much in the other. You pick one at random. Swapping now means swapping only at 8 or less.</span>
 </p>
 <p class="status" id="status" role="status">{{first.status}}</p>
 <figure aria-label="Two envelopes, yours and the other. Under them, for each amount you can hold from 1 to 64 coins, a bar for the coins that swapping has won or lost there. The bar goes up for a gain and down for a loss.">
@@ -106,9 +106,9 @@
 </div>
 
 <!-- rules -->
-<p>If you always swap, you need not look in your envelope at all. But you do look, and you know how Bob fills them. Suppose the long run swaps only when you hold few enough coins. Does that win more?</p>
+<p>If you always swap, you need not look in your envelope at all. But you do look, and you know how Bob fills them. Suppose you swap only when you hold few enough coins. Does that win more?</p>
 <fieldset class="live">
-  <legend>When the long run swaps</legend>
+  <legend>When to swap</legend>
   <div class="options">
     <label class="choice"><input type="radio" name="swap" value="64" checked><span class="option">Always</span></label>
     <label class="choice"><input type="radio" name="swap" value="32"><span class="option">At 32 or less</span></label>
