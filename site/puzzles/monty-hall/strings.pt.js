@@ -21,7 +21,7 @@ export const words = {
       return `${shown}: uma cabra. Ficar com a ${pick + 1} ou trocar pela ${closed + 1}?`;
     }
     if (outcome === "void") {
-      return `${shown}: o carro. Não valeu! Escolha uma porta de novo.`;
+      return `${shown}: o carro. Esta rodada não vale. Escolha uma porta de novo.`;
     }
     const move = strategy === "switch" ? "trocou pela" : "ficou com a";
     const prize = outcome === "won" ? "ganhou o carro" : "levou uma cabra";
