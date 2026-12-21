@@ -35,7 +35,7 @@ export function validatePuzzle(puzzle, slug) {
   check(Array.isArray(options) && options.length >= 2, `${where}: guess.options needs two or more`);
   const isFraction = ({ num, den }) =>
     Number.isInteger(num) && Number.isInteger(den) && num >= 0 && num <= den && den > 0;
-  // A count starts at 1, unless the ticket has words of its own, such as "0%".
+  // A count starts at 1, unless the ticket has a label of its own, such as "0%".
   const isCount = (option) =>
     Number.isInteger(option.num) && option.num >= (isText(option.label) ? 0 : 1) && !("den" in option);
   check(
@@ -116,7 +116,7 @@ export function translateRefs(refs, { wikipedia, notes }, slug) {
   );
   const known = refs.filter((ref) => isPrimary(ref) && ref.comment).map(nameOf);
   for (const name of known) check(isText(notes?.[name]), `${where}: notes needs "${name}"`);
-  for (const name of Object.keys(notes)) check(known.includes(name), `${where}: refs.json has no note for "${name}"`);
+  for (const name of Object.keys(notes ?? {})) check(known.includes(name), `${where}: refs.json has no note for "${name}"`);
   return refs.map((ref) =>
     isPrimary(ref) ? { ...ref, comment: notes[nameOf(ref)] } : { kind: ref.kind, ...wikipedia },
   );

@@ -43,7 +43,7 @@ Every address in the built site is relative, so it works in either place.
 | `site/template.html` | The page that every puzzle fills in |
 | `site/styles.css` | The one stylesheet |
 | `site/strings.en.js`, `site/strings.pt.js` | The words that all pages share, in each language |
-| `site/lib/` | Shared code: seeded generator, player, charts, confetti, page wiring |
+| `site/lib/` | Shared code: seeded generator, statistics, addresses, player, charts, confetti, page wiring |
 | `site/puzzles/<slug>/` | Everything that belongs to one puzzle |
 | `scripts/` | The build, the development server, the checks and the icons |
 | `test/` | The tests; those of a puzzle are in `test/puzzles/<slug>.test.mjs` |
@@ -58,8 +58,10 @@ library is sent to the reader. The fonts are self-hosted; see
 
 ## Adding a puzzle
 
-A puzzle is a folder in `site/puzzles/`, named by its slug, and a test file.
-Nothing else needs to change.
+A puzzle is a folder in `site/puzzles/`, named by its slug, a test file, and
+its slug in `puzzles.json`, where it takes its place in the order of the site.
+If its scripts come to more than 8 KB, it also needs a limit of its own in
+`test/build.test.mjs`.
 
 | File | What it holds |
 |---|---|
@@ -68,6 +70,7 @@ Nothing else needs to change.
 | `math.html` | The derivation, with LaTeX between `$…$` and `$$…$$` |
 | `refs.json` | A Wikipedia article and at least one primary source with a DOI or a URL. A source that is only in print takes `"online": false` and a `locator` |
 | `sim.js` | The simulator and `exact()`, both without the page |
+| `game.js` | The run a reader plays: a state, and the moves that change it |
 | `view.js` | Functions from the state to SVG |
 | `strings.en.js` | The words that change during play |
 | `main.js` | `start(document, window)`, which connects all of it |

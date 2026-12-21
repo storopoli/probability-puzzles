@@ -35,8 +35,9 @@ jobs:
       - name: Build site
         run: npm run build
 
-      # 404.html names its files twice, once for each depth it may be served
-      # at (see scripts/build.mjs), so half of them lead out of dist/.
+      # 404.html names its stylesheet and script at three depths, one for each
+      # depth it may be served at (see scripts/build.mjs), so some of them lead
+      # out of dist/.
       - name: Check internal links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
