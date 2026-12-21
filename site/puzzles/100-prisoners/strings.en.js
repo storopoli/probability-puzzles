@@ -46,6 +46,6 @@ export const words = {
     plan === "follow" ? "The same boxes, loop by loop" : isCount ? "Each square is now a prisoner" : "No loops now, only luck",
   mark: (n, isAll) => (isAll ? `all ${n}` : `${n / 2} tries`),
   tally: ({ prisons, freed }) => `${formatNumber(prisons)} prisons, ${formatNumber(freed)} went free.`,
-  percent: (share) => (share ? `≈ ${Math.round(100 * share) || (100 * share).toFixed(1)}%` : "never"),
+  percent: (share) => (share ? `≈ ${Math.round(100 * share) || Math.max(100 * share, 0.1).toFixed(1)}%` : "never"),
   zero: "or nearly",
 };

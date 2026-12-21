@@ -294,6 +294,8 @@ describe("Monty Hall: the game", () => {
     assert.equal(game.state.revealed, true);
     game.restart({ host: "guesses" });
     assert.equal(game.state.revealed, false);
+    game.restart({ host: "knows" });
+    assert.equal(game.state.revealed, true, "or the rules would close under the finger that changed them");
   });
 });
 

@@ -446,7 +446,7 @@ describe("100 prisoners: the words", () => {
   });
 
   it("never give a run of none a number it does not have", () => {
-    assert.deepEqual([0.31, 0.001, 0].map(words.percent), ["≈ 31%", "≈ 0.1%", "never"]);
+    assert.deepEqual([0.31, 0.001, 1 / 2001, 0].map(words.percent), ["≈ 31%", "≈ 0.1%", "≈ 0.1%", "never"]);
   });
 
   it("give the numbers of the exact answers", () => {
