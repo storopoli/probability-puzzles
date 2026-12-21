@@ -303,7 +303,7 @@ describe("size budgets, in bytes as written", () => {
     }
   });
 
-  it("a puzzle is at most 8 KB in each language", () => {
+  it("a puzzle keeps to its budget, 8 KB unless listed, in each language", () => {
     for (const language of ["en", "pt"]) {
       for (const slug of PUBLISHED.filter((name) => hasPage(name, language))) {
         const size = sizeOf(`puzzles/${slug}`, language);
