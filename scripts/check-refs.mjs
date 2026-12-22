@@ -4,10 +4,15 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 
 import { validateRefs } from "./validate.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
+
+// Crossref allows 5 lookups a second, one at a time, and answers 429 above that.
+const PAUSE = 250;
+const RETRY_WAITS = [2000, 4000, 8000];
 
 const plain = (text) =>
   text
@@ -32,6 +37,30 @@ export function compare(ref, record) {
   return problems;
 }
 
+/**
+ * The Crossref record of a DOI, or the problem in words. An answer that says
+ * nothing about the reference (429, 5xx, no connection) is asked for again.
+ */
+export async function lookUp(doi, { get = fetch, wait = sleep } = {}) {
+  const url = `https://api.crossref.org/works/${encodeURIComponent(doi)}`;
+  for (let attempt = 0; ; attempt += 1) {
+    await wait(PAUSE);
+    let trouble;
+    let retry = true;
+    try {
+      const response = await get(url, { signal: AbortSignal.timeout(10_000) });
+      if (response.ok) return { record: (await response.json()).message };
+      if (response.status === 404) return { problem: "Crossref does not know this DOI" };
+      trouble = `Crossref answered ${response.status}`;
+      retry = response.status === 429 || response.status >= 500;
+    } catch (error) {
+      trouble = error.cause?.message ?? error.message;
+    }
+    if (!retry || attempt === RETRY_WAITS.length) return { problem: `could not be checked: ${trouble}` };
+    await wait(RETRY_WAITS[attempt]);
+  }
+}
+
 async function main() {
   let failures = 0;
   for (const slug of JSON.parse(readFileSync(resolve(ROOT, "puzzles.json"), "utf8"))) {
@@ -39,10 +68,8 @@ async function main() {
     if (!existsSync(path)) continue;
     for (const ref of validateRefs(JSON.parse(readFileSync(path, "utf8")), slug)) {
       if (!ref.doi) continue;
-      const response = await fetch(`https://api.crossref.org/works/${encodeURIComponent(ref.doi)}`);
-      const problems = response.ok
-        ? compare(ref, (await response.json()).message)
-        : [`Crossref answered ${response.status}`];
+      const { record, problem } = await lookUp(ref.doi);
+      const problems = record ? compare(ref, record) : [problem];
       if (problems.length) failures += 1;
       console.log(`${problems.length ? "FAIL" : "ok  "} ${slug}: ${ref.doi} ${problems.join("; ")}`);
     }
